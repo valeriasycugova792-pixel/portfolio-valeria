@@ -1064,6 +1064,28 @@ header{box-shadow:0 12px 34px -20px rgba(111,90,143,.5)}
 .w .v{box-shadow:0 36px 70px -38px #29233055,0 10px 24px -14px #29233033,inset 0 1px 0 #fff9}
 .status{box-shadow:0 14px 26px -16px #6f5a8f88}
 form{box-shadow:inset 0 1px 0 #fff,0 2px 6px #6f5a8f2a,0 50px 80px -38px #6f5a8fbb}
+/* ===== Мобильная версия: футер и карточки «О себе» ===== */
+@media(max-width:700px){
+ .fg nav{justify-content:flex-start;gap:14px 26px}
+ .fg nav a{font-size:15px;padding:4px 0}
+ .fg p{margin-top:10px}
+ .facts{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px;margin-top:32px}
+ .facts div{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;padding:18px 20px;border-radius:18px;font-size:14px;line-height:1.55}
+ .facts span{margin:0}
+}
+/* ===== Мобильная версия кейсов: круги, метаданные, шар ===== */
+@media(max-width:700px){
+ .vc-hero{min-height:auto;padding:100px 0 60px}
+ .vc-hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px}
+ .vc-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 22px}
+ .vc-meta div{font-size:14px;overflow-wrap:break-word}
+ .vc-bub i{scale:.4}
+ .vc-orbwrap{justify-content:center;padding-right:0}
+ .vc-orbwrap .vo2{width:min(270px,74vw)}
+ .vc-orbwrap .vo2-chip{font-size:10px;padding:7px 13px}
+ .vel-orbbox{width:min(100%,300px)}
+ .vel-res{gap:46px}
+}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
