@@ -35,7 +35,7 @@ nav ul a:hover::after{width:100%}
 .burger{display:none;background:none;border:0;min-width:44px;height:44px;font:500 14px Montserrat;cursor:pointer;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:99px;border:1px solid var(--ink);font:500 14px Montserrat;cursor:pointer;transition:.3s;background:transparent;color:var(--ink)}
 .btn.fill{background:var(--ink);color:var(--bg);box-shadow:0 14px 26px -12px #292330aa,inset 0 1px 0 #ffffff33}
-.btn:hover{background:linear-gradient(135deg,#dcc8ff,#f3bdf0);border-color:transparent;color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(190,140,240,.75)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--ink);transform:translateY(-2px);box-shadow:4px 8px 16px -6px rgba(70,50,110,.4)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--mut);outline-offset:3px}
 /* hero */
 .hero{display:flex;align-items:center;padding:130px 0 clamp(40px,6vw,80px);overflow:hidden;background:radial-gradient(900px 600px at 85% 20%,var(--lav),transparent 70%)}
@@ -1020,7 +1020,6 @@ footer{padding:64px 0 44px;font-size:14px;background:#0b0a0d;color:#fff}
 .vc.mera .vel-stp h3,.vc.mera .vel-c h3,.vc.mera .vel-rl h3{font-family:"Cormorant Garamond",serif!important;font-style:italic;font-weight:500;font-size:25px!important;letter-spacing:.01em}
 .vc.mera .vel-rl h3{font-size:22px!important}
 .vc.mera .vc-phone .sc{background:#0c0807}
-.vc.mera .vc-phone .sc img{height:176cqw;object-fit:cover;object-position:top}
 @media(max-width:900px){.vc.mera .vc-q{margin-top:0}}
 
 /* структура: сплошная линия и подсветка при наведении */
@@ -1172,6 +1171,118 @@ form{box-shadow:inset 0 1px 0 #fff,0 2px 6px #6f5a8f2a,0 50px 80px -38px #6f5a8f
 .vc.mera p,.vc.mera .vel-sub,.vc.mera .vel-stp p,.vc.mera .vp-st p,.vc.mera .vel-c p,.vc.mera .vel-rl p{color:#2a1d16!important}
 .vc.mera .vel-lead,.vc.mera .vc-q .vc-big{color:#1f140e!important}
 .vc.mera .vc-hero p,.vc.mera .vc-hero .vc-meta div{color:#f6efe4!important}
+/* MERÀ: телефон сам листает весь мобильный сайт */
+.msc{animation:merascroll 110s linear infinite alternate;will-change:transform}
+.msc .mera-ph{position:relative;inset:auto;aspect-ratio:390/855}
+.msc-img{overflow:hidden;aspect-ratio:390/9993;background:#0c0807}
+.msc-img img{display:block;width:100%;height:auto;margin-top:-191%}
+.vc-phone:hover .msc{animation-play-state:paused}
+@keyframes merascroll{0%,4%{transform:translateY(0)}96%,100%{transform:translateY(-92.1%)}}
+/* ===== Свет и тени: один источник света сверху слева ===== */
+:root{--sh:70,50,110}
+/* глобально: свет слева сверху, тени падают вправо и вниз */
+.w .v{box-shadow:2px 3px 5px rgba(var(--sh),.1),14px 22px 32px -14px rgba(var(--sh),.28),38px 58px 82px -36px rgba(var(--sh),.4),inset 1px 1px 0 rgba(255,255,255,.75)}
+.w:hover .v{box-shadow:3px 5px 8px rgba(var(--sh),.1),22px 36px 50px -16px rgba(var(--sh),.32),58px 88px 104px -40px rgba(var(--sh),.45),inset 1px 1px 0 rgba(255,255,255,.75)}
+.w .fr{box-shadow:3px 5px 8px -3px rgba(var(--sh),.3),16px 26px 40px -18px rgba(20,10,30,.55)}
+.w .pn{box-shadow:0 0 0 2px #dcd9e3,0 0 0 3.5px #7f7b8b,12px 22px 34px -14px rgba(20,10,30,.7)}
+.photo{box-shadow:3px 4px 6px rgba(var(--sh),.12),20px 30px 44px -18px rgba(var(--sh),.5),48px 70px 80px -40px rgba(var(--sh),.45),inset 1px 1px 0 rgba(255,255,255,.7)}
+.cap{box-shadow:4px 8px 16px -8px rgba(var(--sh),.5),inset 1px 1px 0 rgba(255,255,255,.9)}
+.facts div{box-shadow:2px 3px 4px rgba(var(--sh),.1),10px 16px 26px -10px rgba(var(--sh),.32),24px 36px 44px -22px rgba(var(--sh),.3),inset 1px 1px 0 #fff}
+.extra span,.status{box-shadow:3px 6px 10px -4px rgba(var(--sh),.4),inset 1px 1px 0 #fff}
+.rows{box-shadow:inset 1px 1px 0 #fff,2px 4px 6px rgba(var(--sh),.14),22px 34px 50px -22px rgba(var(--sh),.55),50px 76px 90px -44px rgba(var(--sh),.5)}
+.st{box-shadow:inset 1px 1px 0 #fff,2px 4px 6px rgba(var(--sh),.16),16px 26px 38px -16px rgba(var(--sh),.55),36px 56px 64px -30px rgba(var(--sh),.45)}
+.st.in:hover{box-shadow:inset 1px 1px 0 #fff,3px 6px 8px rgba(var(--sh),.16),24px 40px 56px -16px rgba(var(--sh),.6),52px 80px 90px -36px rgba(var(--sh),.5)}
+form{box-shadow:inset 1px 1px 0 #fff,2px 4px 6px rgba(var(--sh),.16),24px 36px 52px -22px rgba(var(--sh),.6),52px 80px 90px -40px rgba(var(--sh),.5)}
+header{box-shadow:4px 12px 30px -18px rgba(var(--sh),.5)}
+.sk>div{box-shadow:inset 1px 1px 0 rgba(255,255,255,.32),inset -1px -1px 0 rgba(0,0,0,.25),6px 10px 14px rgba(0,0,0,.28),24px 38px 56px -22px rgba(0,0,0,.8)}
+.chips span{box-shadow:inset 1px 1px 0 rgba(255,255,255,.2),3px 5px 8px -3px rgba(0,0,0,.5)}
+/* свет: яркое пятно слева сверху, мягкая тень в правом нижнем углу */
+.hero{background:radial-gradient(900px 620px at 0 0,rgba(255,255,255,.7),transparent 70%),radial-gradient(900px 600px at 85% 20%,var(--lav),transparent 70%),radial-gradient(760px 520px at 100% 68%,rgba(140,110,190,.28),transparent 70%)}
+#work{background:radial-gradient(820px 560px at 0 0,rgba(255,255,255,.75),transparent 70%),radial-gradient(760px 560px at 100% 68%,rgba(150,120,200,.3),transparent 70%)}
+#process{background-image:radial-gradient(820px 560px at 0 0,rgba(255,255,255,.7),transparent 70%),radial-gradient(760px 560px at 100% 68%,rgba(150,120,200,.36),transparent 70%)!important}
+#services{background:radial-gradient(820px 560px at 0 0,rgba(255,255,255,.65),transparent 70%),radial-gradient(760px 560px at 100% 68%,rgba(150,120,200,.28),transparent 70%),linear-gradient(180deg,var(--bg) 0,#E4D8F6 60%,#E9DFF8 100%)}
+.contact{background:radial-gradient(820px 560px at 0 0,rgba(255,255,255,.6),transparent 70%),radial-gradient(720px 520px at 100% 68%,rgba(130,100,185,.45),transparent 70%),#D5C5EF}
+#skills{background:radial-gradient(820px 560px at 0 0,rgba(166,139,200,.3),transparent 70%),var(--ink)}
+#why{background:radial-gradient(820px 560px at 0 0,rgba(166,139,200,.3),transparent 70%),var(--ink)}
+/* ===== Velora: 3D-орбита, шрифты попроще, отступы ===== */
+.vo3{--s:430px;position:relative;width:var(--s);height:var(--s);perspective:1100px;max-width:100%}
+.vo3-gnd{position:absolute;left:18%;right:4%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,60,180,.38),transparent);filter:blur(10px)}
+.vo3-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(0deg);animation:vo3sway 14s ease-in-out infinite alternate}
+@keyframes vo3sway{from{transform:rotateX(-20deg) rotateY(-24deg)}to{transform:rotateX(-10deg) rotateY(24deg)}}
+.vo3-core{position:absolute;left:50%;top:50%;width:calc(var(--s)*.3);height:calc(var(--s)*.3);margin:calc(var(--s)*-.15) 0 0 calc(var(--s)*-.15);transform-style:preserve-3d}
+.vo3-core i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffe9f7 0,#ff8bd4 22%,#c23aa8 50%,#52167f 78%,#1a0733 100%);box-shadow:0 0 calc(var(--s)*.12) calc(var(--s)*.02) rgba(255,70,185,.55),inset calc(var(--s)*-.03) calc(var(--s)*-.04) calc(var(--s)*.06) rgba(15,0,35,.75),inset calc(var(--s)*.012) calc(var(--s)*.012) calc(var(--s)*.03) rgba(255,255,255,.55);animation:vo3pulse 5s ease-in-out infinite alternate}
+@keyframes vo3pulse{to{filter:brightness(1.15);transform:scale(1.04)}}
+.vo3-pl{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateZ(var(--tz)) rotateX(var(--tx))}
+.vo3-ring{position:absolute;left:50%;top:50%;width:calc(var(--s)*var(--k)*2);height:calc(var(--s)*var(--k)*2);margin:calc(var(--s)*var(--k)*-1) 0 0 calc(var(--s)*var(--k)*-1);border-radius:50%;border:1.5px solid rgba(255,125,212,.6);box-shadow:0 0 22px rgba(255,80,190,.3),inset 0 0 22px rgba(255,80,190,.18)}
+.vo3-spin{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:vo3spin var(--T) linear infinite}
+.vo3-chip{position:absolute;left:0;top:0;translate:-50% -50%;padding:9px 16px;border-radius:99px;font:600 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#fff;background:linear-gradient(150deg,rgba(80,28,90,.92),rgba(36,12,52,.92));border:1px solid rgba(255,150,215,.55);box-shadow:0 10px 26px -8px rgba(255,80,190,.7),inset 1px 1px 0 rgba(255,255,255,.25);animation:vo3face var(--T) linear infinite}
+@keyframes vo3spin{to{transform:rotateZ(360deg)}}
+@keyframes vo3face{from{transform:translateY(calc(var(--s)*var(--k)*-1)) rotateZ(0deg) rotateX(calc(var(--tx)*-1)) rotateZ(calc(var(--tz)*-1))}to{transform:translateY(calc(var(--s)*var(--k)*-1)) rotateZ(-360deg) rotateX(calc(var(--tx)*-1)) rotateZ(calc(var(--tz)*-1))}}
+@media(max-width:700px){.vc-orbwrap .vo3{--s:min(250px,66vw)}.vo3-chip{font-size:9px;padding:6px 11px}}
+/* орбита в «Движении»: плашки не обрезаются */
+.vc-ac .demo:has(.vo2){height:250px;overflow:visible}
+.vc-ac .demo .vo2{--s:160px}
+@media(max-width:700px){.vc-ac .demo:has(.vo2){height:260px}.vc-ac .demo .vo2{--s:170px}}
+/* ===== Altay Dent: больше контраста, свет слева сверху ===== */
+.vc.alt{background:linear-gradient(180deg,#d8e8f6 0,#c9ddf1 24%,#d8e8f6 48%,#c5daf0 74%,#d3e5f5 100%)}
+.vc.alt .vc-sec::before{background:radial-gradient(780px 460px at 0 0,rgba(255,255,255,.75),transparent 70%),radial-gradient(720px 480px at 100% 70%,rgba(33,134,200,.24),transparent 70%)}
+.vc.alt .vc-sec:nth-of-type(even)::before{background:radial-gradient(780px 460px at 0 0,rgba(255,255,255,.75),transparent 70%),radial-gradient(720px 480px at 100% 70%,rgba(33,134,200,.24),transparent 70%)}
+.vc.alt .vc-shot{border:1.5px solid rgba(24,86,140,.5);box-shadow:0 0 0 8px rgba(255,255,255,.32),2px 3px 4px rgba(16,67,110,.2),18px 28px 38px -12px rgba(16,67,110,.5),52px 80px 90px -34px rgba(16,67,110,.55)}
+.vc.alt .vel-stats div{background:linear-gradient(150deg,#ffffff 0%,#d4e9fa 100%);border:1.5px solid rgba(33,134,200,.5);box-shadow:inset 1px 1px 0 #fff,2px 3px 4px rgba(16,67,110,.18),12px 18px 26px -8px rgba(16,67,110,.45),28px 40px 44px -22px rgba(16,67,110,.4)}
+.vc.alt .vel-stats b{background:linear-gradient(150deg,#2186c8,#0f3d66);-webkit-background-clip:text;background-clip:text;font-weight:600}
+.vc.alt .vel-stats span{color:#15324b;font-weight:600}
+.vc.alt .vel-c,.vc.alt .vc-ac,.vc.alt .vc-type,.vc.alt .vt-p{background:#fff;border:1px solid rgba(24,86,140,.3);box-shadow:inset 1px 1px 0 #fff,2px 3px 4px rgba(16,67,110,.16),12px 18px 28px -10px rgba(16,67,110,.42),30px 46px 50px -26px rgba(16,67,110,.4)}
+.vc.alt .vel-tags span{background:#fff;border-color:rgba(24,86,140,.55);color:#10436e;font-weight:600}
+.vc.alt .vc-sw{border:1px solid rgba(24,86,140,.35)}
+.vc.alt .vp-mk{border:1px solid rgba(24,86,140,.4)}
+.vc.alt .vt-main span{background:#fff;border-color:rgba(24,86,140,.5);color:#1d3a52}
+.vc.alt .vt-d{background:#e4f1fc;border-color:#1f78b4}
+.vc.alt .vc-pts li{border-color:rgba(24,86,140,.3)}
+.vc.alt .vc-pts{border-color:rgba(24,86,140,.3)}
+.vc.alt .vc-hero h1,.vc.alt h2{color:#10253a}
+.vc.alt .vc-phone .pn,.vc.alt .vel-ri .pn{box-shadow:0 0 0 2px #dcd9e3,0 0 0 3.5px #7f7b8b,14px 26px 38px -14px rgba(16,67,110,.6)}
+/* ===== MERÀ: 3D-орбита в тёплых тонах и больше контраста ===== */
+.vc.mera .vo3-gnd{background:radial-gradient(closest-side,rgba(224,160,100,.4),transparent)}
+.vc.mera .vo3-core i{background:radial-gradient(circle at 32% 26%,#fff6e4 0,#f3cc96 22%,#c98a55 50%,#6b3f26 78%,#24120a 100%);box-shadow:0 0 calc(var(--s)*.12) calc(var(--s)*.02) rgba(236,176,110,.5),inset calc(var(--s)*-.03) calc(var(--s)*-.04) calc(var(--s)*.06) rgba(25,12,5,.75),inset calc(var(--s)*.012) calc(var(--s)*.012) calc(var(--s)*.03) rgba(255,240,210,.6)}
+.vc.mera .vo3-ring{border-color:rgba(236,188,126,.65);box-shadow:0 0 22px rgba(224,160,100,.28),inset 0 0 22px rgba(224,160,100,.16)}
+.vc.mera .vo3-chip{background:linear-gradient(150deg,rgba(60,38,26,.94),rgba(28,18,12,.94));border-color:rgba(236,188,126,.6);box-shadow:0 10px 26px -8px rgba(224,160,100,.55),inset 1px 1px 0 rgba(255,240,210,.25);color:#f6efe4}
+.vc.mera{background:linear-gradient(180deg,#f3e6d2 0,#ebd8bd 24%,#f3e6d2 48%,#e8d4b8 74%,#f0e2cc 100%)}
+.vc.mera .vel-stats div{background:linear-gradient(150deg,#ffffff 0%,#f6e3c8 100%);border:1.5px solid rgba(150,96,56,.5);box-shadow:inset 1px 1px 0 #fff,2px 3px 4px rgba(52,30,18,.2),12px 18px 26px -8px rgba(52,30,18,.45),28px 40px 44px -22px rgba(52,30,18,.4)}
+.vc.mera .vel-stats b{background:linear-gradient(150deg,#b4713f,#5a3320);-webkit-background-clip:text;background-clip:text;font-weight:600}
+.vc.mera .vel-stats span{color:#3a2418;font-weight:600}
+.vc.mera .vel-c,.vc.mera .vc-ac,.vc.mera .vc-type,.vc.mera .vt-p{background:#fffaf3;border:1px solid rgba(150,96,56,.35);box-shadow:inset 1px 1px 0 #fff,2px 3px 4px rgba(52,30,18,.16),12px 18px 28px -10px rgba(52,30,18,.42),30px 46px 50px -26px rgba(52,30,18,.4)}
+.vc.mera .vel-tags span{background:#fffaf3;border-color:rgba(150,96,56,.6);color:#4a2a18;font-weight:600}
+.vc.mera .vc-shot{border:1.5px solid rgba(120,76,44,.55);box-shadow:0 0 0 8px rgba(255,255,255,.3),2px 3px 4px rgba(52,30,18,.22),18px 28px 38px -12px rgba(52,30,18,.5),52px 80px 90px -34px rgba(52,30,18,.55)}
+.vc.mera .vc-sw{border:1px solid rgba(120,76,44,.4)}
+.vc.mera .vt-main span{background:#fffaf3;border-color:rgba(150,96,56,.55);color:#3a2418}
+.vc.mera .vc-sec::before{background:radial-gradient(780px 460px at 0 0,rgba(255,255,255,.7),transparent 70%),radial-gradient(720px 480px at 100% 70%,rgba(214,150,96,.28),transparent 70%)}
+.vc.mera .vc-sec:nth-of-type(even)::before{background:radial-gradient(780px 460px at 0 0,rgba(255,255,255,.7),transparent 70%),radial-gradient(720px 480px at 100% 70%,rgba(214,150,96,.28),transparent 70%)}
+@media(max-width:700px){.vc.mera .vo3-chip{font-size:9px}}
+/* ===== Единые расстояния между экранами на всём сайте ===== */
+:root{--gap:clamp(56px,6.4vw,92px)}
+@media(max-width:700px){:root{--gap:clamp(44px,12vw,60px)}}
+section{padding-top:var(--gap);padding-bottom:var(--gap)}
+.hero{padding-top:calc(var(--gap) + 66px);padding-bottom:var(--gap)}
+.vc .vc-sec,.vc.vel .vc-sec,.vc.vp .vc-sec{padding-top:var(--gap);padding-bottom:var(--gap)}
+.vc .vc-hero{padding-bottom:var(--gap)}
+.vc .vc-sec:has(.vel-reel),.vc .vc-sec:has(.vp-reel),.vc.vel .vc-sec:has(.vel-reel),.vc.vel .vc-sec:has(.vp-reel){padding-bottom:0}
+.vel-reel,.vp-reel,.vel .vp-reel{padding-bottom:var(--gap)}
+.vc .next{padding-top:var(--gap);padding-bottom:var(--gap)}
+/* MERÀ на телефоне: один ровный бежевый фон без пятен */
+@media(max-width:900px){
+ .vc.mera{background:#f1e4d0}
+ .vc.mera .vc-sec::before,.vc.mera .vc-sec::after{display:none}
+}
+/* «Адаптивность»: подпись под картинкой ниже тени и поверх неё */
+.vc .vc-resp+p{margin-top:88px!important;position:relative;z-index:3}
+@media(max-width:700px){.vc .vc-resp+p{margin-top:64px!important}}
+/* «Адаптивность»: подпись ближе к картинке, тень картинки меньше */
+.vc .vc-resp+p{margin-top:46px!important}
+@media(max-width:700px){.vc .vc-resp+p{margin-top:38px!important}}
+.vc.alt .vc-resp .vc-shot{box-shadow:0 0 0 6px rgba(255,255,255,.28),2px 3px 4px rgba(16,67,110,.18),9px 13px 18px -10px rgba(16,67,110,.36),18px 26px 30px -20px rgba(16,67,110,.28)}
+.vc.mera .vc-resp .vc-shot{box-shadow:0 0 0 6px rgba(255,255,255,.28),2px 3px 4px rgba(52,30,18,.2),9px 13px 18px -10px rgba(52,30,18,.38),18px 26px 30px -20px rgba(52,30,18,.3)}
+.vc.alt .vc-resp .vc-phone .pn{box-shadow:0 0 0 2px #dcd9e3,0 0 0 3.5px #7f7b8b,8px 14px 20px -12px rgba(16,67,110,.5)}
+.vc.mera .vc-resp .vc-phone .pn{box-shadow:0 0 0 2px #dcd9e3,0 0 0 3.5px #7f7b8b,8px 14px 20px -12px rgba(52,30,18,.5)}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
@@ -1398,7 +1509,7 @@ const vOrb=(id,l1,l2,l3)=>`<div class="vo">${[[1,l1],[2,l2||l1],[3,l3||l1]].map(
 const bub=l=>l.map(b=>`<i style="width:${b[0]}px;height:${b[0]}px;left:${b[1]}px;top:${b[2]}px;animation-delay:-${b[3]||0}s"></i>`).join("");
 const scr=(cap,H,inner)=>`<div class="rv"><div class="vs-cap">${cap}</div><div class="vs-wrap" style="aspect-ratio:1280/${H}"><div class="vs" style="height:${H}px">${inner}</div></div></div>`;
 const crop=(file,x,y,w,h,l,t,extra)=>`<div style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;background:url('assets/${file}') -${x}px -${y}px no-repeat;${extra||""}"></div>`;
-const vOrb2=(chips,s)=>`<div class="vo2"${s?` style="--s:${s}px"`:""}><div class="vo2-glow"></div><div class="vo2-core"></div>${chips.map((c,i)=>{const d=-(i*34/chips.length);return `<div class="vo2-orb" style="animation-delay:${d}s"><span class="vo2-chip" style="animation-delay:${d}s">${c}</span></div>`}).join("")}<i class="vo2-dot" style="animation-delay:-4s"></i><i class="vo2-dot" style="animation-delay:-11s"></i></div>`;
+const vOrb3=chips=>{const P=[[72,-18,.44,22,0],[72,38,.37,26,-9],[58,96,.46,30,-3],[80,-62,.31,18,-14]];return `<div class="vo3"><div class="vo3-gnd"></div><div class="vo3-scene"><div class="vo3-core"><i></i></div>${chips.map((c,i)=>{const p=P[i%P.length];return `<div class="vo3-pl" style="--tx:${p[0]}deg;--tz:${p[1]}deg;--k:${p[2]};--T:${p[3]}s"><i class="vo3-ring"></i><div class="vo3-spin" style="animation-delay:${p[4]}s"><span class="vo3-chip" style="animation-delay:${p[4]}s">${c}</span></div></div>`}).join("")}</div></div>`};const vOrb2=(chips,s)=>`<div class="vo2"${s?` style="--s:${s}px"`:""}><div class="vo2-glow"></div><div class="vo2-core"></div>${chips.map((c,i)=>{const d=-(i*34/chips.length);return `<div class="vo2-orb" style="animation-delay:${d}s"><span class="vo2-chip" style="animation-delay:${d}s">${c}</span></div>`}).join("")}<i class="vo2-dot" style="animation-delay:-4s"></i><i class="vo2-dot" style="animation-delay:-11s"></i></div>`;
 const two=(a,b,c,d)=>`<div class="vc-duo rv"><div class="vc-q"><h3>${a}</h3><p class="vc-big">${b}</p></div><div><div class="vc-pts-h">${c}</div><ul class="vc-pts">${d.split(". ").map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;const vsec=(eb,h,inner,cls)=>`<section class="vc-sec ${cls||""}"><div class="wrap"><div class="rv"><span class="vc-eb">— ${eb} —</span>${h?`<h2>${h}</h2>`:""}</div>${inner}</div></section>`;
 document.addEventListener("mousemove",e=>{const c=document.querySelector(".vp-cover");if(!c)return;const r=c.getBoundingClientRect();if(r.bottom<0)return;c.style.setProperty("--mx",((e.clientX/innerWidth)-.5)*2);c.style.setProperty("--my",((e.clientY/innerHeight)-.5)*2)});function fitVS(){document.querySelectorAll(".vs").forEach(v=>{const w=v.parentNode.clientWidth;if(w)v.style.transform="scale("+w/1280+")"})}
 addEventListener("resize",fitVS);
@@ -1465,7 +1576,7 @@ const altCase=(p,nx)=>{
  `<div class="wrap"><a class="next rv" href="#case-${nx.k}"><span class="eyebrow">Следующий проект</span><h2 style="color:#1d2b3a">${nx.n} →</h2></a></div></div>`;
 };const meraCase=(p,nx)=>{
  const mh=`<div class="mera-ph"><div class="mph-top"><span class="mph-logo">MERÀ</span><span class="mph-bg"><i></i><i></i></span></div><div class="mph-body"><div class="mph-eb"><i></i>Место, где начинается ваш день<i></i></div><div class="mph-h">Кофейня, где утро начинается <span>с</span> <em>хорошего кофе</em></div><div class="mph-p">Аромат свежего кофе, любимые вкусы и атмосфера, в которую хочется возвращаться</div><div class="mph-b1">Найти нас</div><div class="mph-b2">Открыть меню</div><div class="mph-st"><i></i>Открыто · до 22:00</div></div></div>`; const phs=[[0,"Главный экран"],[740,"О кофейне"],[2485,"Меню"],[3725,"Фавориты"],[5665,"Почему MERÀ"],[8585,"Отзывы"],[9265,"Контакты"]];
- const reelItems=`<div class="vel-ri wide"><div class="vs-cap">Главный экран · компьютер</div><div class="vc-shot"><picture><source media="(max-width:700px)" srcset="assets/mera-pad.jpg"><img src="assets/mera.jpg" alt=""></picture></div></div>`+phs.map(a=>`<div class="vel-ri"><div class="vs-cap">${a[1]}</div><div class="vc-ph"><div class="pn"><div class="sc">${a[0]===0?mh:`<img src="assets/mera-m.jpg" alt="" data-y="${a[0]}">`}</div><div class="isl"></div></div></div></div>`).join("");
+ const reelItems=`<div class="vel-ri wide"><div class="vs-cap">Главный экран · компьютер</div><div class="vc-shot"><picture><source media="(max-width:700px)" srcset="assets/mera-pad.jpg"><img src="assets/mera.jpg" alt=""></picture></div></div>`+phs.map(a=>`<div class="vel-ri"><div class="vs-cap">${a[1]}</div><div class="vc-ph"><div class="pn"><div class="sc">${a[0]===0?mh:a[0]===9265?`<img src="assets/mera-m.jpg" alt="" style="width:94%;margin:0 auto" data-y="8723">`:`<img src="assets/mera-m.jpg" alt="" data-y="${a[0]}">`}</div><div class="isl"></div></div></div></div>`).join("");
  const mock=k=>k==="live"?`<div class="vp-mk live"><img src="assets/mera.jpg" alt=""></div>`:`<div class="vp-mk ${k}"><i class="nv"></i><i class="h1"></i><i class="h2"></i><i class="tx"></i><i class="b1"></i><i class="b2"></i><i class="ob"></i>${k==="wire"?"<u></u>":""}</div>`;
  const st=(cap,k,txt,n,h,sp)=>`<div class="vp-st"><div class="vp-cap">${cap}</div>${mock(k)}<p>${txt}</p><div class="vel-stp"><b>${n}</b><h3>${h}</h3><p>${sp}</p></div></div>`;
  const ar='<div class="vp-ar"><i></i></div>';
@@ -1485,7 +1596,7 @@ const altCase=(p,nx)=>{
  vsec("Структура и UX","Иерархия и пути гостя",tree)+
  vsec("Визуальный стиль","Цвет и шрифт",`<div class="vc-pal rv"><div class="vc-sw" style="background:#120d0a;color:#f6efe4">Эспрессо<small>#120D0A</small></div><div class="vc-sw" style="background:#e9dcc8;color:#2a1d16">Бежевый<small>#E9DCC8</small></div><div class="vc-sw" style="background:#9a6a50;color:#fff">Какао<small>#9A6A50</small></div><div class="vc-sw" style="background:#e3c79b;color:#2a1d16">Золотистый<small>#E3C79B</small></div></div><div class="vc-type rv"><div class="aa" style="color:#7b5240">Aa</div><div>Антиква для заголовков,<br><em>гротеск для текста</em><small class="vel-gl">ABCDEFGHIJKLM<br>АБВГДЕЖЗИКЛМН<br>0123456789</small></div></div>`)+
  `<section class="vc-sec"><div class="wrap"><div class="rv"><span class="vc-eb">— Дизайн —</span><h2>Ключевые экраны</h2></div></div><div class="vel-reel"><div class="vel-rtrack">${reelItems}${reelItems}</div></div></section>`+
- vsec("Адаптивность","Десктоп, планшет и телефон",`<div class="vc-resp rv"><div class="vc-shot"><picture><source media="(max-width:700px)" srcset="assets/mera-pad.jpg"><img src="assets/mera.jpg" alt=""></picture></div><div class="vc-hov vc-phone"><div class="pn"><div class="sc">${mh}</div><div class="isl"></div></div></div></div><p class="rv" style="margin-top:34px">Десктопная, планшетная и мобильная версии проектировались вместе, с удобными для касания элементами</p>`)+
+ vsec("Адаптивность","Десктоп, планшет и телефон",`<div class="vc-resp rv"><div class="vc-shot"><picture><source media="(max-width:700px)" srcset="assets/mera-pad.jpg"><img src="assets/mera.jpg" alt=""></picture></div><div class="vc-phone"><div class="pn"><div class="sc"><div class="msc">${mh}<div class="msc-img"><img src="assets/mera-m.jpg" alt=""></div></div></div><div class="isl"></div></div></div></div><p class="rv" style="margin-top:34px">Десктопная, планшетная и мобильная версии проектировались вместе, с удобными для касания элементами</p>`)+
  vsec("Анимации и детали","Мягкое появление и переходы",`<p class="rv" style="margin-bottom:34px">Мягкое появление блоков и плавные переходы, которые направляют и не отвлекают</p><div class="vc-anim rv">${demo.map(a=>`<div class="vc-ac"><div class="demo">${a[1]}</div><div class="txt"><h3>${a[0]}</h3><p>${a[2]}</p></div></div>`).join("")}</div>`)+
  vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo">${ring("r1")}${ring("r2")}${ring("r3")}<div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Vercel</span></div></div><div class="vel-rt2 rv"><p class="vel-big">Полноценный сайт кофейни: от изучения гостей и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><b>01</b><div><h3>Меню и адрес в один клик</h3><p>Две главные кнопки видны уже на первом экране</p></div></li><li><b>02</b><div><h3>Тёплая атмосфера</h3><p>Живые фотографии, изящная антиква и медные акценты</p></div></li><li><b>03</b><div><h3>Понятные разделы</h3><p>Меню, О кофейне, Фавориты, Галерея, Отзывы и Контакты</p></div></li><li><b>04</b><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, код на GitHub, публикация на Vercel</p></div></li></ul></div></div>`,"vel-ressec")+
  `<div class="wrap"><a class="next rv" href="#case-${nx.k}"><span class="eyebrow">Следующий проект</span><h2 style="color:#2a1d16">${nx.n} →</h2></a></div></div>`;
