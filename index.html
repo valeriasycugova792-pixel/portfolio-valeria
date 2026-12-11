@@ -1296,6 +1296,12 @@ section{padding-top:var(--gap);padding-bottom:var(--gap)}
 /* кнопка «Открыть сайт» ниже, больше воздуха от текста */
 .vc .vc-open{margin-top:48px}
 @media(max-width:700px){.vc .vc-open{margin-top:38px}}
+/* ===== Телефон, главная: шар поменьше и сбоку ===== */
+@media(max-width:900px){
+ .hero{padding-top:calc(var(--gap) + 36px)}
+ .hero .grid{gap:0}
+ .orb{max-width:250px;width:64vw;margin:26px -14px 0 auto;order:2}
+}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
