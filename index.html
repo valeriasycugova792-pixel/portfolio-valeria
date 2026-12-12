@@ -1323,12 +1323,6 @@ section h2,.contact h2,.vc .vc-sec h2,.vc.vp .vc-sec h2{font-size:var(--fs-h2)!i
 .facts div:last-child:nth-child(odd){grid-column:1/-1}
 /* Altay Dent: без летающих кругов */
 .vc.alt .vc-bub{display:none}
-/* линии шара подробнее: внутренний пунктир и внешний волосок */
-.eb{border-style:dashed;border-color:rgba(111,90,143,.42)}
-.eb::before{content:"";position:absolute;inset:-4.5%;border-radius:50%;border:1px solid rgba(111,90,143,.16)}
-.eb::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dotted rgba(111,90,143,.38)}
-.ef{border-width:1.5px}
-.ef::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dotted rgba(70,50,110,.6)}
 /* «О себе»: карточки по высоте текста, без пустого места */
 .facts{grid-auto-rows:auto;align-items:stretch}
 @media(max-width:700px){.facts{grid-template-columns:1fr}}
@@ -1674,6 +1668,684 @@ section h2,.contact h2{margin-bottom:0}
 .stage-bg .o1{animation-duration:12s}.stage-bg .o2{animation-duration:15s}.stage-bg .o3{animation-duration:9s}
 .stage-bg .pt{animation-duration:calc(var(--d)*.7)}
 @media(max-width:900px){.sg{gap:22px}}
+/* «Кейсы работ»: ровные колонки, текст справа выровнен по верху */
+@media(min-width:901px){
+ .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:56px;align-items:start}
+ .head p.lead{margin:8px 0 0;max-width:none;align-self:start}
+ .w p{align-self:start;margin:4px 0 0;grid-row:1/3}
+ .w h3{line-height:1.15}
+}
+@media(max-width:900px){.head{display:block}.head p.lead{margin-top:18px}}
+/* шарики на орбитах: объём, блики и тени (свет слева сверху) */
+.pl::before{content:"";position:absolute;left:18%;top:12%;width:36%;height:24%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.95),rgba(255,255,255,.1));transform:rotate(-32deg);pointer-events:none}
+.pl.p1{background:radial-gradient(circle at 30% 26%,#c4b0e6 0,#8068ac 20%,#41335f 54%,#1b1430 100%);box-shadow:inset -1.2cqw -1.8cqw 2.4cqw rgba(8,4,22,.75),inset .6cqw .8cqw 1.2cqw rgba(255,255,255,.3),1.4cqw 2.4cqw 2.6cqw -.8cqw rgba(41,35,48,.62),3.2cqw 5.2cqw 5cqw -2cqw rgba(41,35,48,.38)}
+.pl.p2{background:radial-gradient(circle at 30% 26%,#fff 0,#f3eafc 28%,#d3bff0 62%,#a68bc8 100%);box-shadow:inset -.9cqw -1.3cqw 1.8cqw rgba(111,90,143,.55),inset .4cqw .5cqw .8cqw rgba(255,255,255,.95),1.2cqw 2cqw 2.2cqw -.6cqw rgba(111,90,143,.58),2.6cqw 4.2cqw 4cqw -1.6cqw rgba(111,90,143,.32)}
+.pl.p3{background:radial-gradient(circle at 30% 26%,#fff 0,#f1e7fb 28%,#cdb7e8 62%,#9d82c4 100%);box-shadow:inset -.7cqw -1cqw 1.4cqw rgba(111,90,143,.55),inset .3cqw .4cqw .6cqw rgba(255,255,255,.95),.9cqw 1.5cqw 1.7cqw -.5cqw rgba(111,90,143,.58),2cqw 3.4cqw 3.2cqw -1.2cqw rgba(111,90,143,.32)}
+/* подписи над заголовками: темнее и плотнее, чтобы не сливались с фоном */
+.eyebrow,.dark .eyebrow{color:#4a3578!important;font-weight:600;letter-spacing:.12em}
+.contact .eyebrow{color:#3a2a62!important}
+.vc-eb{font-weight:600!important}
+.vc.alt .vc-eb{color:#15608f!important}
+.vc.mera .vc-eb{color:#7a4726}
+.vc.mera .vc-hero .vc-eb{color:#e8cda4}
+.vc.alt .vc-hero .vc-eb{color:#134f78!important}
+/* «Кейсы работ»: крупный читаемый текст */
+.head p.lead,.w p{font-size:clamp(18px,1.5vw,22px)!important;line-height:1.45!important;color:var(--ink)!important;font-weight:500}
+.w small{font-size:clamp(13px,1vw,15px);font-weight:600;letter-spacing:.08em;color:#4a3578}
+.w h3{font-size:clamp(28px,3vw,42px)}
+@media(min-width:901px){.head p.lead{margin-top:6px}.w p{margin-top:6px}}
+/* первые экраны кейсов: без кругов на фоне и без пустой высоты */
+.vc .vc-bub{display:none!important}
+.vc .vc-hero{min-height:0!important;padding-top:clamp(96px,8vw,130px)!important;padding-bottom:var(--gap)!important}
+/* «Что было непросто»: утверждение крупно + три карточки решений */
+.chal-q{position:relative;max-width:30ch;margin:0 0 34px!important;font:400 clamp(22px,2.4vw,34px)/1.3 var(--serif)!important;color:inherit!important;padding-top:8px}
+.chal-q::before{content:"“";position:absolute;left:-4px;top:-34px;font:400 88px/1 var(--serif);opacity:.4;color:var(--chal-ac,#ff5fc4)}
+.chal-l{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--chal-ac,#ff5fc4);margin-bottom:16px}
+.chal-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.chal-c{position:relative;padding:26px 26px 28px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.18);box-shadow:inset 1px 1px 0 rgba(255,255,255,.2),12px 18px 28px -12px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.chal-c:hover{transform:translateY(-6px)}
+.chal-i{display:grid;place-items:center;width:50px;height:50px;margin-bottom:18px;border-radius:16px;color:#fff;background:linear-gradient(150deg,var(--chal-ac,#ff5fc4),#8b3cff);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),6px 10px 14px -6px rgba(0,0,0,.6)}
+.chal-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chal-c h3{margin:0 0 8px;font-size:var(--fs-h3)!important;font-family:var(--serif)!important;text-transform:none!important}
+.chal-c p{margin:0;font-size:var(--fs-p)!important}
+.vc.alt{--chal-ac:#2186c8}.vc.alt .chal-c{background:#fff;border-color:rgba(24,86,140,.3);box-shadow:inset 1px 1px 0 #fff,12px 18px 28px -12px rgba(16,67,110,.4)}.vc.alt .chal-i{background:linear-gradient(150deg,#4aa6e6,#2186c8)}
+.vc.mera{--chal-ac:#a8693f}.vc.mera .chal-c{background:#fffaf3;border-color:rgba(150,96,56,.35);box-shadow:inset 1px 1px 0 #fff,12px 18px 28px -12px rgba(52,30,18,.4)}.vc.mera .chal-i{background:linear-gradient(150deg,#d9a066,#a8693f)}
+@media(max-width:900px){.chal-g{grid-template-columns:1fr}}
+/* стрелки вместо цифр */
+.ar svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vel-c b.ar,.vc-step b.ar{color:#fff}
+/* прототип и дизайн: чёткая разница */
+.vp-st .vp-cap{display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:99px;font-weight:600}
+.vel-stp b.stg{width:auto!important;height:auto!important;padding:8px 16px;border-radius:99px!important;font:600 11px/1 Montserrat,sans-serif!important;letter-spacing:.14em;text-transform:uppercase}
+.vp-mk.wire i{overflow:visible}
+.vp-mk.wire i::after{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:500 10px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--wl,rgba(255,255,255,.7))}
+.vp-mk.wire .nv::after{content:"Меню"}.vp-mk.wire .h1::after{content:"Заголовок"}.vp-mk.wire .h2::after{content:"Подзаголовок"}.vp-mk.wire .tx::after{content:"Текст"}.vp-mk.wire .b1::after{content:"Кнопка";left:50%;transform:translate(-50%,-50%)}.vp-mk.wire .b2::after{content:"Кнопка";left:50%;transform:translate(-50%,-50%)}.vp-mk.wire .ob::after{content:"Фото";left:50%;transform:translate(-50%,-50%)}
+.vc .vp-mk.wire{background:#121217!important;border:1px dashed rgba(255,255,255,.4)!important}
+.vc .vp-mk.wire i{border:1.5px dashed rgba(255,255,255,.5)!important;background:rgba(255,255,255,.04)!important;box-shadow:none!important}
+.vc .vp-mk.wire u{display:block!important;opacity:.7}
+.vc.alt .vp-mk.wire{--wl:#5b6f82;background:#f6f8fa!important;border-color:#9fb0c0!important}
+.vc.alt .vp-mk.wire i{border-color:#8a9cae!important;background:rgba(120,140,160,.08)!important}
+.vc.alt .vp-mk.wire u{background:linear-gradient(90deg,transparent calc(100% - 1px),rgba(120,140,160,.22) 0) 0 0/10% 100%,linear-gradient(transparent calc(100% - 1px),rgba(120,140,160,.22) 0) 0 0/100% 12.5%!important}
+.vc.mera .vp-mk.wire{--wl:#7a6552;background:#faf6ef!important;border-color:#b9a58f!important}
+.vc.mera .vp-mk.wire i{border-color:#a8927c!important;background:rgba(150,120,90,.08)!important}
+.vc.mera .vp-mk.wire u{background:linear-gradient(90deg,transparent calc(100% - 1px),rgba(150,120,90,.22) 0) 0 0/10% 100%,linear-gradient(transparent calc(100% - 1px),rgba(150,120,90,.22) 0) 0 0/100% 12.5%!important}
+/* дерево: без постоянного свечения + анимация разворота */
+.vc .vt-main span.on{animation:none!important;box-shadow:none!important;border-color:rgba(255,255,255,.2)!important;color:#cdbfd2!important;background:transparent!important}
+.vc.alt .vt-main span.on{border-color:rgba(24,86,140,.5)!important;color:#1d3a52!important;background:#fff!important;box-shadow:0 10px 20px -12px rgba(16,67,110,.35)!important}
+.vc.mera .vt-main span.on{border-color:rgba(150,96,56,.55)!important;color:#3a2418!important;background:#fffaf3!important;box-shadow:0 10px 20px -12px rgba(52,30,18,.35)!important}
+.vc.vp .vt-main span.on:hover{border-color:#ff5fc4!important;background:rgba(255,95,196,.2)!important;box-shadow:0 0 34px -4px rgba(255,80,190,.8)!important;color:#fff!important}
+.vc.alt .vt-main span.on:hover{border-color:#2186c8!important;background:#e1effa!important;box-shadow:0 16px 30px -10px rgba(33,134,200,.6)!important;color:#10436e!important}
+.vc.mera .vt-main span.on:hover{border-color:#c0885a!important;background:#fbe9d2!important;box-shadow:0 16px 30px -10px rgba(176,112,66,.6)!important;color:#4a2a18!important}
+@keyframes tUp{from{opacity:0;transform:translateY(-16px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes tGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes tBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vel-tree:not(.in) :is(.vc-node,.vt-main span,.vt-ln,.vt-bar,.vt-in,.vt-d,.vt-ar,.vt-p,.vt-go){opacity:0}
+.vel-tree.in .vc-node{animation:tUp .6s cubic-bezier(.2,.8,.2,1) .1s backwards}
+.vel-tree.in .vt-ln,.vel-tree.in .vt-in{transform-origin:top;animation:tGrow .45s ease backwards}
+.vel-tree.in .vt-top>.vt-ln:nth-of-type(1){animation-delay:.35s}
+.vel-tree.in .vt-main span{animation:tUp .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.65s + var(--k,0)*.09s)}
+.vel-tree.in .vt-main span:nth-child(2){--k:1}.vel-tree.in .vt-main span:nth-child(3){--k:2}.vel-tree.in .vt-main span:nth-child(4){--k:3}.vel-tree.in .vt-main span:nth-child(5){--k:4}
+.vel-tree.in .vt-top>.vt-ln:nth-of-type(2){animation-delay:1.15s}
+.vel-tree.in .vt-bar{transform-origin:center;animation:tBar .8s cubic-bezier(.3,.7,.2,1) 1.45s backwards}
+.vel-tree.in .vt-col{--b:calc(2.1s + var(--c,0)*.2s)}
+.vel-tree.in .vt-col:nth-child(2){--c:1}.vel-tree.in .vt-col:nth-child(3){--c:2}.vel-tree.in .vt-col:nth-child(4){--c:3}
+.vel-tree.in .vt-in{animation-delay:var(--b)}
+.vel-tree.in .vt-d{animation:tUp .5s cubic-bezier(.2,.8,.2,1) calc(var(--b) + .35s) backwards}
+.vel-tree.in .vt-ar{transform-origin:top;animation:tGrow .4s ease calc(var(--b) + .7s) backwards,vtflow 1s linear infinite}
+.vel-tree.in .vt-p{animation:tUp .55s cubic-bezier(.2,.8,.2,1) calc(var(--b) + 1s) backwards}
+.vel-tree.in .vt-col .vt-ar:nth-of-type(2),.vel-tree.in .vt-col>.vt-ar~.vt-ar{animation-delay:calc(var(--b) + 1.4s),0s}
+.vel-tree.in .vt-go{animation:tUp .55s cubic-bezier(.2,.8,.2,1) calc(var(--b) + 1.7s) backwards,velShift 5s ease-in-out infinite alternate}
+/* пояснение к схеме: не кликается */
+.vel-tree{pointer-events:none;cursor:default;user-select:none}
+.vt-note{margin:0 0 44px}
+.vt-note>p{max-width:62ch;margin:0 0 22px!important;font-size:var(--fs-lead)!important;line-height:1.5}
+.vt-leg{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px}
+.vt-leg span{flex:1 1 180px;max-width:300px;padding:16px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font-size:var(--fs-p);line-height:1.45;display:flex;align-items:center}
+.vt-lg-ar{display:grid;place-items:center;width:28px;flex:0 0 28px;color:#ff5fc4}
+.vt-lg-ar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vc.alt .vt-leg span{background:#fff;border-color:rgba(24,86,140,.35);color:#1d3a52}.vc.alt .vt-lg-ar{color:#2186c8}
+.vc.mera .vt-leg span{background:#fffaf3;border-color:rgba(150,96,56,.4);color:#3a2418}.vc.mera .vt-lg-ar{color:#a8693f}
+@media(max-width:900px){.vt-leg{flex-direction:column}.vt-leg span{max-width:none}.vt-lg-ar{width:100%;flex:0 0 26px;transform:rotate(90deg)}}
+.vt-leg{align-items:stretch}
+.vt-leg .vt-st{flex:1 1 180px;max-width:300px;padding:18px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.vt-leg .vt-st b{display:block;margin-bottom:6px;font:400 var(--fs-h3)/1.2 var(--serif);color:#ff9bdc}
+.vt-leg .vt-st span{display:block;padding:0;border:0;background:none;max-width:none;font-size:var(--fs-p);line-height:1.5;opacity:.9}
+.vt-leg .vt-lg-ar{align-self:center}
+.vc.alt .vt-leg .vt-st{background:#fff;border-color:rgba(24,86,140,.35);color:#1d3a52}.vc.alt .vt-leg .vt-st b{color:#2186c8}
+.vc.mera .vt-leg .vt-st{background:#fffaf3;border-color:rgba(150,96,56,.4);color:#3a2418}.vc.mera .vt-leg .vt-st b{color:#a8693f}
+@media(max-width:900px){.vt-leg .vt-st{max-width:none}}
+/* главная страница сайта прямо в схеме */
+.vt-site{position:relative;width:min(400px,78vw);margin-bottom:22px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.25);background:#0a040f;box-shadow:10px 16px 28px -10px rgba(0,0,0,.7),0 0 0 4px rgba(255,95,196,.12)}
+.vt-win{display:flex;gap:6px;padding:9px 12px;background:rgba(255,255,255,.08)}
+.vt-win i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.vt-site img{display:block;width:100%;aspect-ratio:1280/684;object-fit:cover}
+.vt-site b{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:8px 18px;border-radius:99px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(150deg,#ff5fc4,#8b3cff);box-shadow:0 8px 18px -6px rgba(0,0,0,.6)}
+.vc.alt .vt-site{border-color:rgba(24,86,140,.4);background:#fff;box-shadow:10px 16px 28px -10px rgba(16,67,110,.45),0 0 0 4px rgba(33,134,200,.12)}.vc.alt .vt-win{background:#e4eef7}.vc.alt .vt-win i{background:#9fb6cb}.vc.alt .vt-site b{background:linear-gradient(150deg,#4aa6e6,#2186c8)}
+.vc.mera .vt-site{border-color:rgba(150,96,56,.45);background:#fffaf3;box-shadow:10px 16px 28px -10px rgba(52,30,18,.45),0 0 0 4px rgba(176,112,66,.14)}.vc.mera .vt-win{background:#f0e3d0}.vc.mera .vt-win i{background:#c2a98a}.vc.mera .vt-site b{background:linear-gradient(150deg,#d9a066,#a8693f)}
+.vel-tree:not(.in) .vt-site{opacity:0}
+.vel-tree.in .vt-site{animation:tUp .7s cubic-bezier(.2,.8,.2,1) .1s backwards}
+/* ключевые экраны: экран целиком, без обрезки по краям */
+.dv-lid{aspect-ratio:var(--r,1.87)!important}
+.dv-tab{aspect-ratio:var(--r,1.87)!important;border-width:9px!important;border-radius:22px!important}
+.dv-lid img,.dv-tab img{object-fit:fill!important}
+.dv-lap{margin-right:2%}
+/* без белой подставки под ноутбуком */
+.dv-base{display:none!important}
+.dv-lap{margin-right:0!important}
+.dv-lid{border-bottom-width:9px!important;border-radius:16px!important}
+/* белые рамки у ноутбука и планшета, как у телефона */
+.dv-lid,.dv-tab{border-color:#f3f3f7!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),3px 4px 6px rgba(0,0,0,.2),16px 24px 30px -14px rgba(0,0,0,.45)!important}
+.dv-lid{background:#000}
+/* «Кейсы работ»: описание на одной линии с подписью проекта */
+@media(min-width:901px){
+.w p{grid-row:2!important;grid-column:2!important;margin:0!important;align-self:center!important}
+.w h3{align-self:end}
+.head{align-items:end!important}
+.head p.lead{margin:0 0 6px!important;align-self:end!important}
+}
+.w small{line-height:1.5}
+/* детализация орбиты */
+.vo2{--oc:255,120,210}.vc.alt .vo2{--oc:33,134,200}.vc.mera .vo2{--oc:217,160,102}
+.vo2 i{position:absolute;display:block;pointer-events:none}
+.vo2-tk{inset:-3%;border-radius:50%;background:repeating-conic-gradient(rgba(var(--oc),.6) 0 .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:vspin 140s linear infinite}
+.vo2-dash{inset:11%;border-radius:50%;border:1px dashed rgba(var(--oc),.45);animation:vspin 70s linear infinite reverse}
+.vo2-arc{inset:3%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(var(--oc),.95) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:vspin 11s linear infinite;filter:drop-shadow(0 0 6px rgba(var(--oc),.8))}
+.vo2-rg{left:6%;right:6%;top:38%;bottom:38%;border-radius:50%;border:1.5px solid rgba(var(--oc),.7);transform:rotate(-20deg);box-shadow:0 0 16px rgba(var(--oc),.45),inset 0 0 12px rgba(var(--oc),.3)}
+.vo2-rg.rgb{clip-path:inset(0 0 50% 0);opacity:.55}
+.vo2-rg.rgf{clip-path:inset(50% 0 0 0)}
+.vo2-pulse{inset:31%;border-radius:50%;border:1px solid rgba(var(--oc),.6);animation:vo2rp 4.6s ease-out infinite}
+.vo2-sp{width:11px;height:11px;margin:-5px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 5px rgba(var(--oc),1));animation:vo2tw 3.2s ease-in-out infinite}
+.vo2-core::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.13) 0 1px,transparent 1px 9px),radial-gradient(ellipse 50% 100% at 50% 50%,transparent 60%,rgba(255,255,255,.1) 61%,transparent 63%),radial-gradient(ellipse 100% 50% at 50% 50%,transparent 60%,rgba(255,255,255,.08) 61%,transparent 63%);mix-blend-mode:soft-light}
+.vo2-core::after{content:"";position:absolute;left:14%;top:10%;width:34%;height:26%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.55),transparent 70%);filter:blur(3px);transform:rotate(-28deg)}
+@keyframes vo2rp{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.15);opacity:0}}
+@keyframes vo2tw{0%,100%{transform:scale(.4);opacity:.25}50%{transform:scale(1.15);opacity:1}}
+/* «Что было непросто»: спокойный слоган, симметричные карточки, круглые иконки */
+.chal{padding:0 clamp(0px,1.5vw,28px)}
+.chal-q{max-width:26ch!important;margin:0 0 56px!important;padding-top:0!important;font-size:clamp(28px,3.2vw,46px)!important;line-height:1.2!important;letter-spacing:-.01em}
+.chal-q::before{content:none!important}
+.chal-q em{font-style:italic;color:var(--chal-ac,#ff5fc4)}
+.chal-l{margin-bottom:26px}
+.chal-g{gap:clamp(20px,2.4vw,36px)}
+.chal-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(34px,3vw,48px) clamp(26px,2.6vw,40px) clamp(34px,3vw,46px);border-radius:32px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0,rgba(var(--chal-rgb,255,95,196),.22),transparent 62%),linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+.chal-c::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--chal-ac,#ff5fc4),transparent);opacity:.7}
+.chal-i{position:relative;width:76px;height:76px;margin:0 0 26px;border-radius:50%!important;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 42%),linear-gradient(150deg,var(--chal-ac,#ff5fc4),#8b3cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 26px -10px rgba(var(--chal-rgb,255,95,196),.75)}
+.chal-i::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(var(--chal-rgb,255,95,196),.6);animation:vspin 30s linear infinite}
+.chal-i svg{width:32px;height:32px;stroke-width:1.6}
+.chal-c h3{margin:0 0 12px!important}
+.chal-c p{max-width:24ch;line-height:1.6}
+.vc.alt{--chal-rgb:33,134,200}.vc.alt .chal-c{background:radial-gradient(120% 70% at 50% 0,rgba(33,134,200,.14),transparent 62%),#fff}.vc.alt .chal-i{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7),transparent 42%),linear-gradient(150deg,#4aa6e6,#2186c8)}
+.vc.mera{--chal-rgb:176,105,63}.vc.mera .chal-c{background:radial-gradient(120% 70% at 50% 0,rgba(176,105,63,.16),transparent 62%),#fffaf3}.vc.mera .chal-i{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7),transparent 42%),linear-gradient(150deg,#d9a066,#a8693f)}
+/* подпись «Главная» под скриншотом, не поверх сайта */
+.vt-site b{position:static!important;transform:none!important;display:block;width:max-content;margin:12px auto 14px;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.vt-site{padding-bottom:2px}
+/* анимации Velora: орбита как на главном и лента отзывов с именами */
+.vc-ac .demo .vo2-chip{font-size:9px;padding:6px 11px}
+.vc-ac .demo:has(.vo2){height:270px}
+.rvp-t b{font-weight:400;font-size:12px;letter-spacing:2px;color:#c42a95;padding-left:18px}
+.rvp-t span{padding:0 6px 0 12px}
+.vc-ac .demo .vo2{--s:136px!important}
+.vc-ac .demo:has(.vo2){height:230px}
+.rvp-t span,.rvp-t b{white-space:nowrap}
+/* список результатов без цифр: тонкая акцентная линия слева */
+.vel-rl li{position:relative;grid-template-columns:1fr!important;padding:22px 0 22px 26px!important}
+.vel-rl li::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:3px;background:linear-gradient(180deg,#ff5fc4,#8b3cff)}
+.vc.alt .vel-rl li::before{background:linear-gradient(180deg,#4aa6e6,#2186c8)}
+.vc.mera .vel-rl li::before{background:linear-gradient(180deg,#d9a066,#a8693f)}
+/* Altay Dent: 3D-зуб вместо шара, читаемые подписи, без пунктира */
+.tooth3d{position:absolute;left:31%;right:31%;top:25%;bottom:25%;perspective:900px;z-index:1}
+.tooth3d::after{content:"";position:absolute;left:12%;right:12%;bottom:-16%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(16,67,110,.45),transparent);filter:blur(4px);animation:tshadow 8s ease-in-out infinite}
+.tooth-s{position:absolute;inset:0;transform-style:preserve-3d;animation:tswing 8s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(16,67,110,.35))}
+.tooth-s svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes tswing{0%,100%{transform:rotateY(-40deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(40deg) rotateX(-4deg) translateY(-10px)}}
+@keyframes tshadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.8);opacity:.6}}
+.vc.alt .vc-hero .vo2-tk,.vc.alt .vc-hero .vo2-dash{display:none!important}
+.vc.alt .vc-hero .vc-meta span{color:#0f4a73!important;font-weight:600}
+.vc .vc-hero{padding-bottom:20px!important}
+/* дополнение к блоку «Задача» */
+.vc-more{margin-top:26px;max-width:46ch}
+.vc-more p{margin:0 0 16px;font-size:var(--fs-p)!important;line-height:1.7!important}
+.vc.alt .vc-more p{color:#2f4154}
+.vc-brief{margin:26px 0 0;padding:0;border-top:1px solid rgba(24,86,140,.25)}
+.vc-brief div{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid rgba(24,86,140,.25)}
+.vc-brief dt{font:600 12px/1.4 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2186c8}
+.vc-brief dd{margin:0;font-size:var(--fs-p);color:#10253a;text-align:right}
+/* «Что было непросто»: шрифт как у остальных блоков, карточки без вращающегося кольца */
+.chal{padding:0!important}
+.chal-q{position:relative;max-width:40ch!important;margin:0 0 48px!important;padding:2px 0 2px 30px!important;font:500 var(--fs-lead)/1.55 Montserrat,sans-serif!important;letter-spacing:0!important}
+.chal-q::before{content:""!important;position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:var(--chal-ac,#ff5fc4);box-shadow:0 0 18px rgba(var(--chal-rgb,255,95,196),.55);font:inherit;opacity:1;color:inherit}
+.chal-q em{font-style:normal;color:var(--chal-ac,#ff5fc4);font-weight:600}
+.chal-i::before{display:none!important}
+.chal-i{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 9px rgba(var(--chal-rgb,255,95,196),.14),0 18px 30px -10px rgba(var(--chal-rgb,255,95,196),.7)!important}
+.chal-c::after{display:none!important}
+.chal-c{border-radius:30px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.chal-c::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--chal-ac,#ff5fc4),transparent)}
+.chal-c:hover{transform:translateY(-8px)}
+.vc.alt .chal-c:hover{box-shadow:inset 1px 1px 0 #fff,14px 24px 40px -10px rgba(16,67,110,.5)}
+.vc.mera .chal-c:hover{box-shadow:inset 1px 1px 0 #fff,14px 24px 40px -10px rgba(52,30,18,.5)}
+.chal-c h3{font-size:var(--fs-h3)!important}
+.chal-c p{font-size:var(--fs-p)!important;color:inherit;opacity:.88}
+/* MERÀ: без пунктирных засечек вокруг орбиты */
+.vc.mera .vc-hero .vo2-tk,.vc.mera .vc-hero .vo2-dash{display:none!important}
+/* без контурной рамки за фото */
+.pw::before{display:none!important}
+/* «От макета до живого сайта»: читаемый текст и анимация сборки */
+.vp-mk{container-type:inline-size}
+.vp-st .vp-cap{font-size:12.5px;letter-spacing:.12em}
+.vp-st>p{font-size:clamp(16px,1.25vw,18px)!important;line-height:1.6!important;font-weight:500;color:rgba(255,255,255,.92)!important}
+.vc.alt .vp-st>p{color:#10253a!important}
+.vc.mera .vp-st>p{color:#2a1d16!important}
+.vel-stp p{font-weight:500;color:rgba(255,255,255,.88)!important}
+.vc.alt .vel-stp p{color:#1d3347!important}
+.vc.mera .vel-stp p{color:#3a2a20!important}
+.vel-stp b.stg{font-size:12px!important}
+.vp-mk.wire i::after{font-size:clamp(11px,3.7cqw,14px);font-weight:600;color:var(--wl,rgba(255,255,255,.88))}
+.vc.alt .vp-mk.wire{--wl:#34495e}.vc.mera .vp-mk.wire{--wl:#55402f}
+/* анимация сборки (идёт по очереди: каркас, дизайн, сайт) */
+.vp-pipe>.vp-st:nth-child(1){--d:0s}.vp-pipe>.vp-st:nth-child(3){--d:1.6s}.vp-pipe>.vp-st:nth-child(5){--d:3.2s}
+.vp-pipe{--ma:#ff5fc4;--mb:#8b3cff}.vc.alt .vp-pipe{--ma:#4aa6e6;--mb:#2186c8}.vc.mera .vp-pipe{--ma:#d9a066;--mb:#a8693f}
+@keyframes mkPop{0%,2%{opacity:0;transform:translateY(10px) scale(.92)}12%,86%{opacity:1;transform:none}95%,100%{opacity:0;transform:translateY(-4px) scale(.96)}}
+@keyframes mkGrow{0%,2%{opacity:0;transform:scaleX(.05)}14%,86%{opacity:1;transform:scaleX(1)}95%,100%{opacity:0;transform:scaleX(.05)}}
+@keyframes mkOrb{0%,6%{opacity:0;transform:scale(.2)}22%{opacity:1;transform:scale(1.08)}28%,86%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(.4)}}
+@keyframes mkGrid{0%{opacity:0}8%,86%{opacity:1}95%,100%{opacity:0}}
+@keyframes mkCur{0%,10%{left:6%;top:16%;opacity:0}18%{left:24%;top:30%;opacity:1}40%{left:12%;top:80%;opacity:1;transform:scale(1)}46%{transform:scale(.8)}52%{left:12%;top:80%;transform:scale(1)}66%{left:32%;top:80%}72%{transform:scale(.8)}78%{left:58%;top:52%;transform:scale(1);opacity:1}90%,100%{left:62%;top:50%;opacity:0}}
+@keyframes mkLive{0%,4%{clip-path:inset(0 0 100% 0);filter:blur(8px);transform:scale(1.04)}30%{clip-path:inset(0);filter:blur(0);transform:scale(1)}88%{clip-path:inset(0);opacity:1}96%,100%{clip-path:inset(0);opacity:0}}
+@keyframes mkBar{0%,4%{transform:scaleX(0);opacity:1}30%{transform:scaleX(1);opacity:1}38%,100%{transform:scaleX(1);opacity:0}}
+.vp-pipe.in .vp-mk.wire i{animation:mkPop 9s ease-in-out infinite;animation-delay:calc(var(--d,0s) + var(--k,0)*.22s)}
+.vp-pipe.in .vp-mk.wire i:nth-child(1){--k:0}.vp-pipe.in .vp-mk.wire i:nth-child(2){--k:1}.vp-pipe.in .vp-mk.wire i:nth-child(3){--k:2}.vp-pipe.in .vp-mk.wire i:nth-child(4){--k:3}.vp-pipe.in .vp-mk.wire i:nth-child(5){--k:4}.vp-pipe.in .vp-mk.wire i:nth-child(6){--k:5}.vp-pipe.in .vp-mk.wire i:nth-child(7){--k:6}
+.vp-pipe.in .vp-mk.wire u{animation:mkGrid 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+.vp-pipe.in .vp-mk.styled i{animation:mkGrow 9s ease-in-out infinite;transform-origin:left center;animation-delay:calc(var(--d,0s) + var(--k,0)*.25s)}
+.vp-pipe.in .vp-mk.styled i:nth-child(1){--k:0}.vp-pipe.in .vp-mk.styled i:nth-child(2){--k:1}.vp-pipe.in .vp-mk.styled i:nth-child(3){--k:2}.vp-pipe.in .vp-mk.styled i:nth-child(4){--k:3}.vp-pipe.in .vp-mk.styled i:nth-child(5){--k:4}.vp-pipe.in .vp-mk.styled i:nth-child(6){--k:5}
+.vp-pipe.in .vp-mk.styled i.ob{animation:mkOrb 9s cubic-bezier(.3,1.3,.5,1) infinite;transform-origin:center;animation-delay:calc(var(--d,0s) + 1.4s)}
+.vp-mk.styled::after{content:"";position:absolute;width:7%;aspect-ratio:1;z-index:3;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l16 7-7 2-2 7z' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.vp-pipe.in .vp-mk.styled::after{animation:mkCur 9s ease-in-out infinite;animation-delay:calc(var(--d,0s) + 1s)}
+.vp-pipe.in .vp-mk.live img{animation:mkLive 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+.vp-mk.live::after{content:"";position:absolute;left:0;top:0;right:0;height:4px;z-index:3;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ma,#ff5fc4),var(--mb,#8b3cff))}
+.vp-pipe.in .vp-mk.live::after{animation:mkBar 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+/* плотнее шрифт на главной, «О себе» и карточки фактов */
+body{font-weight:500}
+.about p,.facts div,.facts p,.row p,.st p,.sk p,.why p,.lead,form label,.cap{font-weight:500}
+.about p{color:#35293f}
+.facts div,.facts div *{font-weight:500}
+.facts small,.facts span,.facts dt{font-weight:600}
+.facts div{color:#2f2339}
+/* подписи в прототипе не наползают друг на друга */
+.vp-mk.wire i::after{font-size:clamp(9px,3.1cqw,13px)!important;letter-spacing:.02em!important}
+.vp-mk.wire .nv::after,.vp-mk.wire .tx::after{left:8px}
+/* «Чем я занимаюсь» и «Навыки»: крупнее и с акцентом */
+.row h3{font-size:clamp(26px,2.7vw,40px)!important;line-height:1.12!important;color:#1f1428}
+.row p,.rows .row p{font-size:clamp(17px,1.4vw,21px)!important;line-height:1.6!important;color:#3a3045;font-weight:500}
+.row .sub{font-size:clamp(15px,1.2vw,18px);font-weight:600;color:#4a3578;gap:8px 22px;margin-top:16px}
+.row .sub li::before{width:7px;height:7px;background:#8b6fc0}
+.sk h3{font-size:clamp(28px,2.6vw,38px)!important;font-weight:500!important;color:#1f1428;margin-bottom:10px!important}
+.sk h3::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:12px;background:linear-gradient(90deg,#8b6fc0,#cdb7e8)}
+.sk em{font-size:clamp(14px,1.1vw,16px)!important;font-weight:600;color:#4a3578!important}
+.sk li{font-weight:600;font-size:clamp(15px,1.2vw,17px)!important}
+/* «Мой подход»: подробные шаги как у продающего процесса */
+.sx{display:flex;flex-direction:column;gap:12px;max-width:60ch}
+.sx strong{font:600 clamp(18px,1.5vw,22px)/1.35 Montserrat,sans-serif;color:#1f1428}
+.sx p{margin:0;max-width:none!important;font-size:clamp(16px,1.2vw,18px)!important;line-height:1.7!important;color:#3a3045!important}
+.sx-g{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.sx-g span{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);margin-right:4px}
+.sx-g ul{display:contents;list-style:none;margin:0;padding:0}
+.sx-g li{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.85);border:1px solid rgba(111,90,143,.25);font:600 13.5px/1.2 Montserrat,sans-serif;color:#3a2a55;box-shadow:0 6px 12px -8px rgba(111,90,143,.5)}
+#process .lead{max-width:60ch;font-size:var(--fs-lead)!important;color:#3a3045;font-weight:500;margin:0 0 8px}
+.st{align-items:start}
+.st>div:first-child{align-items:center}
+@media(max-width:900px){.sx{max-width:none}}
+/* шаги подхода: текст ближе к заголовку, карточки компактнее */
+@media(min-width:901px){#process .st{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}#process .sx{max-width:64ch}}
+/* «Мой подход»: воздух между заголовком и вступлением */
+#process .eyebrow{margin-bottom:26px}
+#process h2{margin-bottom:0}
+#process .lead{margin:32px 0 56px!important;line-height:1.65!important}
+@media(max-width:700px){#process .lead{margin:22px 0 36px!important}}
+/* «Почему стоит работать со мной»: плотнее подпись и тексты карточек */
+.eyebrow,.dark .eyebrow{font-weight:700!important;font-size:16px!important;letter-spacing:.14em!important;color:#3a2a62!important}
+.sg .gc h3{font-weight:500!important;font-size:clamp(20px,1.8vw,26px)!important}
+.sg .gc p,.gc p{color:#fff!important;font-weight:600!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.55!important}
+/* новые иллюстрации карточек «Что вы получите» */
+.nv1{position:relative;width:78%;max-width:300px;padding:14px 16px 16px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:8px}
+.nv1-h{display:block;height:10px;width:55%;border-radius:6px;background:#fff}
+.nv1-l{display:block;height:7px;width:85%;border-radius:6px;background:rgba(255,255,255,.45)}
+.nv1-l.s{width:60%}
+.nv1-b{align-self:flex-start;margin-top:4px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#f6a8ff,#a98bff);color:#2a1650;font:700 13px Montserrat,sans-serif;animation:nvPulse 3s ease-in-out infinite}
+.nv1-t{position:absolute;right:-8px;top:-12px;padding:6px 12px;border-radius:999px;background:#fff;color:#3a2a62;font:700 12px Montserrat,sans-serif;box-shadow:0 8px 20px rgba(20,0,60,.3);animation:nvToast 3s ease-in-out infinite}
+@keyframes nvPulse{0%,55%,100%{transform:scale(1)}65%{transform:scale(.93)}75%{transform:scale(1.04)}}
+@keyframes nvToast{0%,60%{opacity:0;transform:translateY(8px)}75%,92%{opacity:1;transform:none}100%{opacity:0}}
+.nv2{display:flex;align-items:center;gap:18px}
+.nv2-av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#c9b6ff);color:#3a2a62;font:600 28px 'Playfair Display',serif;box-shadow:0 0 0 8px rgba(255,255,255,.12)}
+.nv2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.nv2 li{padding:5px 14px 5px 10px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font:600 13px Montserrat,sans-serif}
+.nv2 li::before{content:"✓";margin-right:8px;color:#e8d9ff}
+.gv.v1,.gv.v2{display:flex!important;align-items:center;justify-content:center}
+.gv.v1 .nv1{margin:0 auto}
+/* «Понятный процесс»: одна общая шкала времени */
+.v5 u::after{animation:v5lineN 6s ease-in-out infinite!important}
+.v5 .s1{animation:v5s1 6s ease-in-out infinite!important}
+.v5 .s1::after{animation:v5c1 6s ease-in-out infinite!important}
+.v5 .s2{animation:v5s2 6s ease-in-out infinite!important}
+.v5 .s2::after{animation:v5c2 6s ease-in-out infinite!important}
+.v5 .s3{animation:v5s3 6s ease-in-out infinite!important}
+.v5 .s3::after{animation:v5c3 6s ease-in-out infinite!important}
+.v5 .s4{animation:v5s4 6s ease-in-out infinite!important}
+.v5 .s4::after{animation:v5c4 6s ease-in-out infinite!important}
+@keyframes v5lineN{0%,8%{width:0;opacity:1}62%,88%{width:100%;opacity:1}96%{width:100%;opacity:0}96.1%,100%{width:0;opacity:0}}
+@keyframes v5s1{0%,8%{background:rgba(255,255,255,.16);box-shadow:none}14%,88%{background:#fff;box-shadow:0 0 16px rgba(255,255,255,.85)}96%,100%{background:rgba(255,255,255,.16);box-shadow:none}}
+@keyframes v5c1{0%,8%{opacity:0;transform:scale(.3)}14%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.3)}}
+@keyframes v5s2{0%,26%{background:rgba(255,255,255,.16);box-shadow:none}32%,88%{background:#fff;box-shadow:0 0 16px rgba(255,255,255,.85)}96%,100%{background:rgba(255,255,255,.16);box-shadow:none}}
+@keyframes v5c2{0%,26%{opacity:0;transform:scale(.3)}32%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.3)}}
+@keyframes v5s3{0%,44%{background:rgba(255,255,255,.16);box-shadow:none}50%,88%{background:#fff;box-shadow:0 0 16px rgba(255,255,255,.85)}96%,100%{background:rgba(255,255,255,.16);box-shadow:none}}
+@keyframes v5c3{0%,44%{opacity:0;transform:scale(.3)}50%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.3)}}
+@keyframes v5s4{0%,62%{background:rgba(255,255,255,.16);box-shadow:none}68%,88%{background:#fff;box-shadow:0 0 16px rgba(255,255,255,.85)}96%,100%{background:rgba(255,255,255,.16);box-shadow:none}}
+@keyframes v5c4{0%,62%{opacity:0;transform:scale(.3)}68%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.3)}}
+
+/* «Кейсы работ»: строка «сфера · инструменты» — тот же шрифт, что у описания, и ровно на одной линии */
+.w small{font-family:Montserrat,sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;color:var(--ink)!important;font-size:clamp(18px,1.5vw,22px)!important;line-height:1.45!important;margin:0!important}
+@media(min-width:901px){
+.w small,.w p{grid-row:2!important;margin:0!important;align-self:start!important;line-height:1.45!important}
+.w small{grid-column:1!important}
+.w p{grid-column:2!important}
+.w{row-gap:10px!important}
+}
+.sk h3::after{display:none!important;content:none!important}
+/* «Мой подход»: заголовок шага и подзаголовок на одной линии, «Вы получаете» — обычным текстом */
+.sx-g{display:block!important;margin-top:4px;font:500 clamp(16px,1.2vw,18px)/1.65 Montserrat,sans-serif;color:#3a3045}
+.sx-g span{display:inline!important;margin:0!important;font:700 clamp(16px,1.2vw,18px)/1.65 Montserrat,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--deep)!important}
+@media(min-width:901px){#process .st{align-items:start!important}#process .st>div:first-child{align-items:center;min-height:clamp(48px,4vw,60px)}#process .sx strong{min-height:clamp(48px,4vw,60px);display:flex;align-items:center}}
+/* «Что вы получите»: ровная сетка, крупные иллюстрации */
+.sg .gc{animation:none!important;translate:none!important}
+.sg{align-items:stretch}
+.gv{height:158px!important}
+.nv1{width:86%!important;max-width:380px!important;padding:18px 20px 20px!important;gap:10px!important}
+.nv1-h{height:12px!important}
+.nv1-l{height:8px!important}
+.nv1-b{padding:11px 22px!important;font-size:15px!important;margin-top:6px!important}
+.nv1-t{right:10px!important;top:10px!important}
+.nv2{gap:22px!important}
+.nv2-p{display:flex;flex-direction:column;align-items:center;gap:8px}
+.nv2-p small{font:700 13px Montserrat,sans-serif;color:#fff;white-space:nowrap}
+.nv2-av{width:72px!important;height:72px!important;font-size:32px!important}
+.nv2-w em{display:block;margin-bottom:8px;font:600 13px Montserrat,sans-serif;font-style:normal;color:#e8d9ff}
+.nv2 li{font-size:13.5px!important}
+/* без насечек на орбите и без размытых полос на стыке экранов */
+.vo2-tk,.vo2-dash{display:none!important}
+.vc .vc-hero::after{display:none!important}
+.vc.vp .vc-hero,.vc.vel:not(.alt):not(.mera) .vc-hero{background:radial-gradient(900px 600px at 82% 18%,rgba(255,80,190,.3),transparent 70%),#07030b!important}
+.vc.alt .vc-hero{background:radial-gradient(900px 600px at 82% 18%,rgba(33,134,200,.3),transparent 70%),#dcebf8!important}
+.vc.mera .vc-hero{background:radial-gradient(900px 600px at 82% 18%,rgba(224,160,100,.34),transparent 70%),#21160f!important}
+/* Velora: «О сайте» — меньше расстояние до текста; «Что было непросто» — весь текст белый */
+.vc.vel:not(.alt):not(.mera) .vel-about{align-items:start!important;margin-top:0!important}
+.vc.vel:not(.alt):not(.mera) .vc-sec h2{margin-bottom:clamp(18px,2vw,28px)!important}
+.vc.vel:not(.alt):not(.mera) .chal-q,.vc.vel:not(.alt):not(.mera) .chal-q em{color:#fff!important;font-style:normal;font-weight:500!important}
+.vp-mk.live::after,.vp-pipe.in .vp-mk.live::after{display:none!important;content:none!important;animation:none!important}
+/* схема: «Главная» отдельно от экрана, подписи уровней */
+.vt-home{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:6px}
+.vt-hl{display:block;padding:9px 20px;border-radius:99px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(150deg,#ff5fc4,#8b3cff);box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.vc.alt .vt-hl{background:linear-gradient(150deg,#4aa6e6,#2186c8)}.vc.mera .vt-hl{background:linear-gradient(150deg,#d9a066,#a8693f)}
+.vt-home .vt-site{margin:0!important;padding:0!important}
+.vt-site .vt-win{display:none!important}
+.vt-cap{margin:2px 0 12px;max-width:46ch;text-align:center;font:500 var(--fs-p)/1.5 Montserrat,sans-serif;opacity:.85}
+.vt-p em{display:block;margin-top:6px;font:500 12px/1.3 Montserrat,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;opacity:.75}
+/* ключевые экраны: тонкая рамка, как у телефона */
+.dv-lid,.dv-tab{border-width:4px!important}
+.dv-lid{border-radius:12px!important}
+.dv-tab{border-radius:18px!important}
+.vel-rl li::before,.vel-rl li::after{display:none!important;content:none!important}
+.vel-rl li{padding-left:0!important}
+.next .eyebrow,.dark .next .eyebrow{color:#fff!important;opacity:1!important}
+/* «Что вы получите»: больше воздуха в иллюстрациях, единый шрифт */
+.gv{height:210px!important}
+.nv1{width:84%!important;max-width:400px!important;padding:24px 26px 26px!important;gap:14px!important}
+.nv1-h{height:13px!important}.nv1-l{height:9px!important}
+.nv1-b{margin-top:10px!important;padding:12px 26px!important}
+.nv1-t{right:14px!important;top:14px!important}
+.nv2{gap:26px!important}
+.nv2-p small{text-align:center;line-height:1.35;font-size:13px!important}
+.nv2-w em{margin-bottom:10px!important}
+.nv2 ul{gap:9px!important}
+.sg .gc h3{font-size:clamp(20px,1.8vw,26px)!important;line-height:1.2!important;font-weight:500!important}
+.sg .gc p{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.55!important;font-weight:600!important}
+.gv.v3,.gv.v4,.gv.v5{padding:20px 0}
+.gv.v3,.gv.v4,.gv.v5{padding:0}
+.nv1-t{top:auto!important;bottom:22px!important;right:22px!important}
+.gv.v5{padding:0 56px!important}
+.gv.v4 .dev{width:52%!important;height:66%!important;margin:0 auto}
+.gv.v3{display:flex;align-items:center;justify-content:center}
+.gv.v3 .b{transform:scale(.8)}
+.vt-cap{margin:24px 0 22px!important}
+.vt-top>.vt-ln{height:40px}
+.gv.v5{display:flex!important;align-items:center!important;justify-content:space-between!important}
+.gv.v5 .s{flex:none!important;width:30px!important;height:30px!important}
+/* «Что нужно было сделать»: весь текст блока одного размера и цвета */
+.vc-more{max-width:none!important}
+.vc-more p,.vc.alt .vc-more p,.vc.mera .vc-more p,.vc .vc-more p{font-family:Montserrat,sans-serif!important;font-size:var(--fs-lead)!important;font-weight:500!important;line-height:1.5!important;color:#1d2b3a!important;margin:0 0 18px!important}
+.vc-brief dd{font-size:var(--fs-lead)!important;font-weight:500!important;color:#1d2b3a!important}
+.vc-brief dt{font-size:13px!important}
+/* 3D-зуб: свет, блики, сияние */
+.tooth-s{filter:drop-shadow(0 22px 26px rgba(16,67,110,.4)) drop-shadow(0 0 22px rgba(120,190,245,.55))!important}
+.tsh{animation:tsheen 4.5s ease-in-out infinite}
+@keyframes tsheen{0%,30%{transform:translateX(0)}70%,100%{transform:translateX(230px)}}
+.tglow{position:absolute;left:-30%;right:-30%;top:-15%;bottom:-10%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,205,250,.55),transparent 70%);z-index:-1;animation:tpulse 5s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:.7;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+.tsp{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:tspark 3.6s ease-in-out infinite}
+.tsp.ts1{left:-8%;top:12%}.tsp.ts2{right:-10%;top:30%;animation-delay:1.2s;width:14px;height:14px}.tsp.ts3{left:6%;bottom:6%;animation-delay:2.2s}
+@keyframes tspark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.tooth3d .tooth-gl{position:absolute;left:-18%;top:-12%;width:136%;height:124%;z-index:2;pointer-events:none}
+.tooth3d.real .tooth-s{display:none!important}
+.tooth3d.real::after{opacity:.8}
+/* таблица «Для кого / Главное действие / Что важно»: подписи и значения одного размера */
+.vc-brief dt,.vc-brief dd{font-size:var(--fs-p)!important;line-height:1.4!important}
+.vc-brief dt{font-weight:600!important;letter-spacing:.1em!important}
+.vc-brief dd{font-weight:500!important}
+.vc-brief div{align-items:baseline}
+/* «Что нужно было сделать»: больше воздуха между абзацами и таблицей */
+.vc .vc-q .vc-big{margin-bottom:8px!important}
+.vc .vc-more{margin-top:40px!important}
+.vc .vc-more p,.vc.alt .vc-more p{margin:0 0 32px!important;line-height:1.6!important}
+.vc .vc-brief{margin-top:44px!important}
+.vc .vc-brief div{padding:20px 0!important}
+.tooth3d .tooth-gl{left:-30%!important;top:-20%!important;width:160%!important;height:140%!important}
+.vc.alt .next .eyebrow,.vc.mera .next .eyebrow{color:#10151c!important}
+/* первый экран кейсов: одинаковый отступ сверху и снизу */
+.vc .vc-hero,.vc.vel .vc-hero{padding:clamp(88px,8vw,120px) 0!important;min-height:0!important;display:flex;align-items:center}
+.vc .vc-hero>.wrap{width:100%}
+.vc .vc-hero .vc-meta{margin-bottom:0}
+/* светлые кейсы: акцентное слово и подпись в «Что было непросто» — чёрным */
+.vc.alt .chal-q,.vc.alt .chal-q em,.vc.mera .chal-q,.vc.mera .chal-q em{color:#14100d!important}
+.vc.alt .chal-l,.vc.mera .chal-l{color:#14100d!important}
+.vc.mera .vc-more p,.vc.mera .vc-brief dd{color:#2a1d16!important}
+.vc.mera .vc-brief{border-top-color:rgba(150,96,56,.35)}
+.vc.mera .vc-brief div{border-bottom-color:rgba(150,96,56,.35)}
+.vc.mera .vc-brief dt{color:#8a5530}
+/* «От макета до живого сайта»: нижние блоки (Анализ / Дизайн / Сборка) на одной линии */
+.vp-pipe{align-items:stretch!important}
+.vp-st{display:flex!important;flex-direction:column}
+.vp-st .vel-stp{margin-top:auto!important}
+.vp-st>p{margin-bottom:28px}
+/* схема «Иерархия и пути»: крупнее, ровнее, красивее */
+.vt-note{margin-bottom:56px!important}
+.vt-leg{display:grid!important;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;align-items:stretch;gap:0!important}
+.vt-leg .vt-st{max-width:none!important;flex:none!important;padding:30px 28px 32px!important;border-radius:28px!important;box-shadow:0 2px 4px rgba(60,40,20,.08),0 22px 36px -18px rgba(60,40,20,.35)}
+.vt-leg .vt-st b{font-size:clamp(24px,2.1vw,32px)!important;line-height:1.15!important;margin-bottom:12px!important}
+.vt-leg .vt-st span{font-size:var(--fs-p)!important;line-height:1.55!important;font-weight:500!important}
+.vt-leg .vt-lg-ar{width:44px!important;flex:none!important;align-self:center}
+.vt-leg .vt-lg-ar svg{width:30px;height:30px;stroke-width:2.4}
+@media(max-width:1000px){.vt-leg{grid-template-columns:1fr!important;row-gap:6px}.vt-leg .vt-lg-ar{width:100%!important;height:36px;transform:rotate(90deg)}}
+/* «Что получилось»: больше расстояния между орбитой и текстом */
+.vel-res{gap:clamp(70px,9vw,160px)!important}
+.vel-orbbox{width:min(100%,440px)!important}
+/* «Как я искала решение»: больше воздуха между заголовком и карточками */
+.vc .vel-four{margin-top:clamp(36px,4vw,64px)!important}
+.vp-st .vel-stp{margin-top:0!important}
+.vp-st>p{min-height:calc(var(--fs-p)*1.65*3)!important;margin-bottom:28px!important}
+@media(max-width:900px){.vp-st>p{min-height:0!important}}
+.tooth3d{pointer-events:auto!important;z-index:6!important}
+.tooth3d .tooth-gl{pointer-events:auto!important;z-index:7}
+.tooth3d::before{content:"Покрути";position:absolute;left:50%;bottom:-34%;transform:translateX(-50%);font:600 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#10436e;opacity:.55;pointer-events:none;white-space:nowrap}
+/* без пунктирных соединителей между шагами */
+.vp-ar{display:none!important}
+@media(min-width:901px){.vp-pipe{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:clamp(28px,4vw,64px)!important}}
+.vc.vel:not(.alt):not(.mera) .vc-more p,.vc.vp .vc-more p{color:#fff!important}
+.vc.vel:not(.alt):not(.mera) .vc-brief,.vc.vp .vc-brief{border-top-color:rgba(255,255,255,.2)}
+.vc.vel:not(.alt):not(.mera) .vc-brief div,.vc.vp .vc-brief div{border-bottom-color:rgba(255,255,255,.2)}
+.vc.vel:not(.alt):not(.mera) .vc-brief dt,.vc.vp .vc-brief dt{color:#ff5fc4}
+.vc.vel:not(.alt):not(.mera) .vc-brief dd,.vc.vp .vc-brief dd{color:#fff!important}
+﻿/* ===== «Мой подход»: сиреневый фон секции, тёмные карточки-стопка с живым фоном ===== */
+#process.pr{overflow:clip!important;padding-bottom:clamp(60px,8vw,110px)}
+.pr-stack{position:relative;margin-top:clamp(30px,4vw,56px)}
+.pst{position:sticky;top:calc(92px + var(--i)*52px);margin-bottom:clamp(28px,4vw,54px);border-radius:clamp(26px,3vw,44px);overflow:hidden;min-height:min(66vh,540px);background:#2b2148;border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 80px -30px rgba(60,40,110,.55);display:flex;transform:perspective(1600px) rotateX(var(--rx,0deg)) rotate(var(--rz,0deg)) scale(var(--sc,1));transform-origin:50% 0;will-change:transform}
+.pst:last-child{margin-bottom:0}
+.pst::after{content:"";position:absolute;inset:0;background:#0a0518;opacity:var(--dim,0);pointer-events:none;z-index:3;border-radius:inherit}
+/* живой фон: плывущие цветные пятна + зерно */
+.pst-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#2b2148}
+.pst{--c1:#9677e0!important;--c2:#d9a3e6!important;--c3:#5a41ad!important;--a:#e8d2ff!important}
+.pst-bg i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform}
+.pst-bg i:nth-child(1){width:110%;height:120%;left:-30%;top:-40%;background:radial-gradient(closest-side,var(--c1),transparent);opacity:.95;animation:prb1 16s ease-in-out infinite alternate}
+.pst-bg i:nth-child(2){width:100%;height:110%;left:35%;top:-10%;background:radial-gradient(closest-side,var(--c2),transparent);opacity:.8;animation:prb2 19s ease-in-out infinite alternate}
+.pst-bg i:nth-child(3){width:90%;height:100%;left:-10%;top:45%;background:radial-gradient(closest-side,var(--c3),transparent);opacity:.9;animation:prb3 14s ease-in-out infinite alternate}
+.pst-bg i:nth-child(4){width:70%;height:80%;left:50%;top:50%;background:radial-gradient(closest-side,var(--c1),transparent);opacity:.7;animation:prb4 21s ease-in-out infinite alternate}
+@keyframes prb1{to{transform:translate(45%,35%) scale(1.15)}}
+@keyframes prb2{to{transform:translate(-55%,40%) scale(.9)}}
+@keyframes prb3{to{transform:translate(60%,-35%) scale(1.2)}}
+@keyframes prb4{to{transform:translate(-50%,-45%) scale(1.15)}}
+.pst-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,7,28,.55) 0,rgba(14,7,28,.25) 55%,rgba(14,7,28,0) 100%)}
+.pst:nth-child(even) .pst-bg::before{background:linear-gradient(260deg,rgba(14,7,28,.55) 0,rgba(14,7,28,.25) 55%,rgba(14,7,28,0) 100%)}
+.pst-bg::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pst-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,70px);align-items:center;width:100%;padding:clamp(28px,4vw,60px)}
+.pst:nth-child(even) .pst-txt{order:2}
+.pst-k{display:inline-block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:18px}
+.pst-txt h3{font:400 clamp(26px,2.6vw,40px)/1.12 var(--serif)!important;color:#fff;margin:0 0 18px;letter-spacing:-.01em}
+.pst-txt p{color:rgba(255,255,255,.88);font-size:clamp(15px,1.1vw,17px);line-height:1.7;font-weight:500;margin:0 0 22px;max-width:50ch}
+.pst-g{font:500 clamp(14px,1vw,16px)/1.6 Montserrat,sans-serif;color:rgba(255,255,255,.92);max-width:50ch;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+.pst-g span{font-weight:700;color:var(--a)}
+.pst-vis{display:grid;place-items:center}
+.pv{position:relative;width:min(100%,440px);aspect-ratio:1}
+.pst-txt>*{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.pst-txt>*:nth-child(2){transition-delay:.1s}.pst-txt>*:nth-child(3){transition-delay:.2s}.pst-txt>*:nth-child(4){transition-delay:.3s}
+.pst:not(.in) .pst-txt>*{opacity:0;transform:translateY(30px)}
+.pv{transition:opacity 1s ease .2s,transform 1.2s cubic-bezier(.2,.9,.25,1.12) .2s}
+.pst:not(.in) .pv{opacity:0;transform:translateY(46px) scale(.86) rotate(-3deg)}
+.pst{flex-direction:column}
+.pst-in{flex:1}
+.pst-tab{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 clamp(28px,4vw,60px);border-bottom:1px solid rgba(255,255,255,.16);background:rgba(20,12,40,.35);backdrop-filter:blur(8px)}
+.pst-tab span{font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.pst-tab em{display:flex;gap:7px;font-style:normal}
+.pst-tab u{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.pst-tab u.on{background:var(--a)}
+.pst-in{padding-top:clamp(22px,3vw,40px)!important}
+.pst-tab{overflow:hidden}
+.pst-tab span{display:inline-block;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s;transform:translateX(calc(var(--p,0)*14px));opacity:calc(1 - var(--p,0)*.3)}
+.pst-tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--c2),var(--a));box-shadow:0 0 14px var(--a)}
+.pst-tab::before{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:prtabsh 6s ease-in-out infinite}
+@keyframes prtabsh{0%,60%{left:-40%}100%{left:130%}}
+.pst-tab u{transition:transform .6s cubic-bezier(.3,1.6,.4,1),background .4s}
+.pst-tab u.cur{position:relative}
+.pst-tab u.cur::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--a);animation:prping 2.2s ease-out infinite}
+.pst:not(.in) .pst-tab span{opacity:0;transform:translateX(-30px)}
+.pst:not(.in) .pst-tab u{transform:scale(0)}
+.pst-tab u:nth-child(2){transition-delay:.08s}.pst-tab u:nth-child(3){transition-delay:.16s}.pst-tab u:nth-child(4){transition-delay:.24s}.pst-tab u:nth-child(5){transition-delay:.32s}.pst-tab u:nth-child(6){transition-delay:.4s}
+.pst:not(.in) .pst-tab{transform:translateY(-100%)}
+.pst-tab{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.pst-k{position:relative}
+.pst-k::after{content:"";position:absolute;left:0;bottom:-8px;height:2px;width:100%;background:linear-gradient(90deg,var(--a),transparent);transform-origin:left;transform:scaleX(1);transition:transform 1s cubic-bezier(.2,.7,.2,1) .35s}
+.pst:not(.in) .pst-k::after{transform:scaleX(0)}
+
+@keyframes prbob{50%{transform:translateY(-7px)}}
+/* общее: окошки */
+.pwin{display:flex;align-items:center;gap:7px;padding:11px 14px;background:rgba(255,255,255,.07)}
+.pwin i{width:10px;height:10px;border-radius:50%;background:#ff7a9c}.pwin i:nth-child(2){background:#ffd36e}.pwin i:nth-child(3){background:#c9b6ff}
+.pwin em{margin-left:10px;flex:1;max-width:70%;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font:600 11px/1 Montserrat,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden}
+
+/* 1 — радар анализа (детально) */
+.pv1{border-radius:50%}
+.pv1 .r{position:absolute;border-radius:50%;border:1px solid rgba(255,190,235,.4);left:50%;top:50%;transform:translate(-50%,-50%)}
+.pv1 .r1{width:96%;height:96%;border-width:2px;border-color:rgba(255,190,235,.6)}.pv1 .r2{width:72%;height:72%;border-style:dashed}.pv1 .r3{width:48%;height:48%}.pv1 .r4{width:24%;height:24%}
+.pv1 .tk{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 .6deg,transparent .6deg 6deg);-webkit-mask:radial-gradient(circle,transparent 0 45%,#000 45.5% 48%,transparent 48.5%);mask:radial-gradient(circle,transparent 0 45%,#000 45.5% 48%,transparent 48.5%)}
+.pv1 .cx{position:absolute;left:50%;top:2%;bottom:2%;width:1px;background:rgba(255,255,255,.22)}
+.pv1 .cy{position:absolute;top:50%;left:2%;right:2%;height:1px;background:rgba(255,255,255,.22)}
+.pv1 .sw{position:absolute;inset:2%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,150,220,0) 0 72%,rgba(255,150,220,.6) 100%);animation:prspin 5s linear infinite}
+.pv1 .core{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px rgba(255,255,255,.2),0 0 30px #ff9bdc}
+.pv1 .bl{position:absolute;display:flex;align-items:center;gap:8px}
+.pv1 .bl u{position:relative;flex:none;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 14px #ff9bdc}
+.pv1 .bl u::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #ff9bdc;animation:prping 2.6s ease-out infinite}
+.pv1 .bl b{display:block;padding:8px 13px;border-radius:12px;background:rgba(255,255,255,.96);color:#2a1650;font:700 12px/1.25 Montserrat,sans-serif;box-shadow:0 12px 24px -10px rgba(0,0,0,.6);white-space:nowrap}
+.pv1 .bl b small{display:block;font:600 10px/1.3 Montserrat,sans-serif;color:#7a5fb0;margin-top:2px}
+.pv1 .b1{left:16%;top:22%}.pv1 .b2{left:62%;top:46%}.pv1 .b2 u{order:2}.pv1 .b3{left:30%;top:74%}
+.pv1 .b2 u::after{animation-delay:-.9s}.pv1 .b3 u::after{animation-delay:-1.7s}
+.pv1 .b1 b{animation:prbob 4s ease-in-out infinite}.pv1 .b2 b{animation:prbob 4s ease-in-out -1.3s infinite}.pv1 .b3 b{animation:prbob 4s ease-in-out -2.6s infinite}
+.pv1 .qst{position:absolute;right:-2%;top:2%;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 11px/1.3 Montserrat,sans-serif;backdrop-filter:blur(8px)}
+.pv1 .qst i{display:block;height:4px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,#ff9bdc,#c04dff);animation:prbar 5s ease-in-out infinite;transform-origin:left}
+@keyframes prbar{0%{transform:scaleX(.1)}60%,90%{transform:scaleX(1)}100%{transform:scaleX(.1)}}
+@keyframes prspin{to{transform:rotate(360deg)}}
+@keyframes prping{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+
+/* 2 — мессенджер */
+.pv2{aspect-ratio:auto;border-radius:24px;background:rgba(18,10,34,.78);border:1px solid rgba(255,255,255,.2);overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);backdrop-filter:blur(10px)}
+.pv2 .qhd{display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
+.pv2 .qav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9bdc,#8b5cff);color:#fff;font:700 16px/1 Montserrat,sans-serif}
+.pv2 .qnm{color:#fff;font:700 14px/1.2 Montserrat,sans-serif}.pv2 .qnm small{display:flex;align-items:center;gap:6px;margin-top:3px;color:rgba(255,255,255,.7);font:500 11px/1 Montserrat,sans-serif}
+.pv2 .qnm small::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff9bdc;box-shadow:0 0 8px #ff9bdc}
+.pv2 .qcb{display:flex;flex-direction:column;gap:11px;padding:20px 18px;min-height:300px}
+.pv2 .bb{margin:0;max-width:80%;padding:12px 16px;border-radius:18px;font:600 13px/1.45 Montserrat,sans-serif;opacity:0;animation:prpop 12s ease-in-out infinite}
+.pv2 .bb.qc{align-self:flex-start;background:rgba(255,255,255,.95);color:#2a1650;border-bottom-left-radius:5px}
+.pv2 .bb.qm{align-self:flex-end;background:linear-gradient(135deg,#ff9bdc,#8b5cff);color:#fff;border-bottom-right-radius:5px}
+.pv2 .b2{animation-delay:1.6s}.pv2 .b3{animation-delay:3.4s}.pv2 .b4{animation-delay:5s}
+.pv2 .qty{align-self:flex-start;display:flex;gap:5px;padding:12px 15px;border-radius:18px;background:rgba(255,255,255,.18);opacity:0;animation:prty 12s ease-in-out infinite}
+.pv2 .qty i{width:6px;height:6px;border-radius:50%;background:#fff;animation:prdot 1s ease-in-out infinite}
+.pv2 .qty i:nth-child(2){animation-delay:.15s}.pv2 .qty i:nth-child(3){animation-delay:.3s}
+@keyframes prpop{0%{opacity:0;transform:translateY(14px) scale(.92)}3%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes prty{0%,38%{opacity:0}40%,52%{opacity:1}54%,100%{opacity:0}}
+@keyframes prdot{50%{transform:translateY(-5px);opacity:.5}}
+.pv2 .qin{display:flex;align-items:center;gap:10px;margin:0 14px 14px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font:500 12px/1 Montserrat,sans-serif}
+.pv2 .qin span{flex:1}.pv2 .qin b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9bdc,#8b5cff);color:#fff;font-size:14px}
+
+/* 3 — брендбук / стиль */
+.pv3{aspect-ratio:auto;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.pv3 .qhero{grid-column:1/-1;position:relative;height:178px;border-radius:20px;padding:20px;overflow:hidden;background:linear-gradient(135deg,#ff9bdc,#8b5cff);box-shadow:0 24px 40px -18px rgba(0,0,0,.6);animation:prhue 10s ease-in-out infinite}
+.pv3 .qhero i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.95);width:62%;margin-bottom:9px}.pv3 .qhero i+i{height:9px;width:44%;background:rgba(255,255,255,.6)}
+.pv3 .qhero u{display:block;margin-top:16px;width:92px;height:30px;border-radius:99px;background:#2a1650}
+.pv3 .qhero s{position:absolute;right:-18px;bottom:-26px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.28);animation:prbob 5s ease-in-out infinite}
+@keyframes prhue{0%,15%{filter:hue-rotate(0)}40%,55%{filter:hue-rotate(-70deg)}80%,100%{filter:hue-rotate(60deg)}}
+.pv3 .qcard{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.pv3 .qcard>small{display:block;color:rgba(255,255,255,.7);font:700 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.pv3 .qsw5{display:flex}.pv3 .qsw5 i{width:30px;height:30px;border-radius:50%;margin-right:-8px;border:2px solid #1d1136;animation:prpal 6s ease-in-out infinite}
+.pv3 .qsw5 i:nth-child(1){background:#ff9bdc}.pv3 .qsw5 i:nth-child(2){background:#c04dff;animation-delay:.2s}.pv3 .qsw5 i:nth-child(3){background:#8b5cff;animation-delay:.4s}.pv3 .qsw5 i:nth-child(4){background:#2a1650;animation-delay:.6s}.pv3 .qsw5 i:nth-child(5){background:#fff;animation-delay:.8s}
+@keyframes prpal{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+.pv3 .qty2{display:flex;align-items:baseline;gap:10px;color:#fff}.pv3 .qty2 b{font:700 40px/1 var(--serif)}.pv3 .qty2 span{font:600 11px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.75)}
+.pv3 .qbts{display:flex;gap:8px;flex-wrap:wrap}.pv3 .qbts i{padding:9px 16px;border-radius:99px;background:#fff;color:#2a1650;font:700 11px/1 Montserrat,sans-serif;font-style:normal}.pv3 .qbts i+i{background:none;border:1px solid rgba(255,255,255,.6);color:#fff}
+
+/* 4 — холст дизайна (Figma-подобный) */
+.pv4{aspect-ratio:auto;height:340px;border-radius:22px;background:rgba(14,8,26,.72);border:1px solid rgba(255,255,255,.2);overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:18px 18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.pv4 .qfr{position:absolute;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);padding:8px;background:rgba(255,255,255,.04)}
+.pv4 .qfr>em{position:absolute;left:0;top:-17px;color:rgba(255,255,255,.75);font:600 10px/1 Montserrat,sans-serif;font-style:normal;white-space:nowrap}
+.pv4 .f1{left:6%;top:12%;width:56%;height:46%}.pv4 .f2{left:6%;top:70%;width:22%;height:25%;border-radius:8px}.pv4 .f3{left:66%;top:14%;width:26%;height:60%;border-radius:16px}
+.pv4 .f2{top:auto;bottom:6%;height:24%;width:36%}
+.pv4 .fb{display:block;margin-bottom:7px;border-radius:5px;border:1.5px dashed rgba(255,255,255,.45);animation:prfb 9s ease-in-out infinite;animation-delay:calc(var(--n)*.35s)}
+@keyframes prfb{0%,10%{background:transparent;border-color:rgba(255,255,255,.45)}30%,82%{background:linear-gradient(135deg,#ff9bdc,#8b5cff);border-color:transparent}95%,100%{background:transparent;border-color:rgba(255,255,255,.45)}}
+.pv4 .h1{height:11px;width:70%}.pv4 .h2{height:7px;width:46%}.pv4 .h3{height:20px;width:38%;border-radius:99px}.pv4 .h4{height:32px;width:100%}
+.pv4 .sel{position:absolute;left:6%;top:12%;width:56%;height:46%;border:1.5px solid #ffd0ea;pointer-events:none;animation:prsel 9s ease-in-out infinite}
+.pv4 .sel::before,.pv4 .sel::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid #ffd0ea}
+.pv4 .sel::before{left:-4px;top:-4px}.pv4 .sel::after{right:-4px;bottom:-4px}
+@keyframes prsel{0%,10%{opacity:0}20%,55%{opacity:1}65%,100%{opacity:0}}
+.pv4 .cur{position:absolute;left:0;top:0;animation:prcur 9s ease-in-out infinite}
+.pv4 .cur svg{width:22px;fill:#fff;stroke:#2a1650;stroke-width:1.5;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.pv4 .cur b{position:absolute;left:16px;top:18px;padding:4px 9px;border-radius:8px;background:#ff5fc4;color:#fff;font:700 10px/1 Montserrat,sans-serif;white-space:nowrap}
+@keyframes prcur{0%{transform:translate(30px,50px)}25%{transform:translate(180px,90px)}50%{transform:translate(330px,150px)}75%{transform:translate(90px,260px)}100%{transform:translate(30px,50px)}}
+
+/* 5 — от макета до сайта */
+.pv5{aspect-ratio:auto;border-radius:22px;background:rgba(14,8,26,.8);border:1px solid rgba(255,255,255,.2);overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.pv5 .lb{position:relative;height:22px;margin:12px 16px 0}
+.pv5 .lb span{position:absolute;left:0;top:0;padding:5px 12px;border-radius:99px;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:0;animation:prlab 10s ease-in-out infinite}
+.pv5 .lb .qa{background:rgba(255,255,255,.14);color:#fff;border:1px dashed rgba(255,255,255,.6)}
+.pv5 .lb .qb{background:rgba(255,155,220,.25);color:#ffd0ea;animation-name:prlab2}
+.pv5 .lb .qc{background:#fff;color:#2a1650;animation-name:prlab3}
+@keyframes prlab{0%{opacity:0}2%,9%{opacity:1}12%,100%{opacity:0}}
+@keyframes prlab2{0%,10%{opacity:0}13%,50%{opacity:1}54%,100%{opacity:0}}
+@keyframes prlab3{0%,52%{opacity:0}56%,88%{opacity:1}94%,100%{opacity:0}}
+.pv5 .pg{position:relative;margin:10px 16px 16px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);height:260px;overflow:hidden}
+.pv5 .qw{display:block;border-radius:6px;border:1.5px dashed rgba(255,255,255,.4);animation:prwf 10s ease-in-out infinite;animation-delay:calc(var(--d)*1s)}
+@keyframes prwf{0%,9%{background:transparent;border-color:rgba(255,255,255,.4);transform:none}14%,86%{background:var(--bg,rgba(255,255,255,.9));border-color:transparent}17%{transform:scale(1.03)}20%,100%{transform:none}94%,100%{background:transparent;border-color:rgba(255,255,255,.4)}}
+.pv5 .qnv{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pv5 .qlg{width:50px;height:12px;--bg:linear-gradient(90deg,#ff9bdc,#8b5cff)}.pv5 .qlk{width:110px;height:8px;--bg:rgba(255,255,255,.5)}
+.pv5 .qhr{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-bottom:12px}
+.pv5 .t1{height:16px;width:90%;margin-bottom:8px;--bg:#fff}.pv5 .t2{height:9px;width:70%;margin-bottom:12px;--bg:rgba(255,255,255,.55)}.pv5 .qbn{height:26px;width:84px;border-radius:99px;--bg:linear-gradient(135deg,#ff9bdc,#8b5cff)}
+.pv5 .qim{height:82px;border-radius:12px;--bg:linear-gradient(150deg,#c9b6ff,#8b5cff 60%,#ff9bdc)}
+.pv5 .qcd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv5 .qcd .qw{height:70px;border-radius:10px;--bg:rgba(255,255,255,.16)}
+.pv5 .qsc{position:absolute;left:0;right:0;top:0;height:2px;background:#ff9bdc;box-shadow:0 0 16px 4px rgba(255,155,220,.7);opacity:0;animation:prscan 10s ease-in-out infinite}
+@keyframes prscan{0%,9%{top:0;opacity:0}11%{opacity:1}50%{top:100%;opacity:1}53%,100%{top:100%;opacity:0}}
+
+/* 6 — запуск */
+.pv6{aspect-ratio:auto;border-radius:22px;background:rgba(14,8,26,.8);border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 60px -24px rgba(0,0,0,.7);overflow:visible}
+.pv6 .bw{border-radius:22px;overflow:hidden}
+.pv6 .pwin em::before{content:"🔒 ";font-size:9px}
+.pv6 .pg{padding:18px;height:290px;position:relative;background:linear-gradient(160deg,rgba(255,155,220,.18),rgba(139,92,255,.18))}
+.pv6 .pg i{display:block;height:16px;width:60%;border-radius:8px;background:#fff;margin-bottom:9px}.pv6 .pg i+i{height:9px;width:42%;background:rgba(255,255,255,.55)}
+.pv6 .pg u{display:block;margin-top:16px;width:116px;height:32px;border-radius:99px;background:linear-gradient(135deg,#ff9bdc,#8b5cff);animation:prbtn 4s ease-in-out infinite}
+@keyframes prbtn{50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(255,155,220,.25)}}
+.pv6 .pg s{position:absolute;right:18px;bottom:18px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#c9b6ff 50%,#8b5cff);opacity:.9;animation:prbob 5s ease-in-out infinite}
+.pv6 .live{position:absolute;left:16px;bottom:-16px;display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:99px;background:#fff;color:#2a1650;font:700 13px/1 Montserrat,sans-serif;box-shadow:0 16px 30px -12px rgba(0,0,0,.6)}
+.pv6 .live u{width:9px;height:9px;border-radius:50%;background:#ff5fc4;animation:prlive 1.6s ease-out infinite}
+@keyframes prlive{0%{box-shadow:0 0 0 0 rgba(255,95,196,.7)}100%{box-shadow:0 0 0 12px rgba(255,95,196,0)}}
+.pv6 .qts{position:absolute;right:-14px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.97);color:#2a1650;font:700 12px/1.25 Montserrat,sans-serif;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);opacity:0;animation:prtoast 10s ease-in-out infinite}
+.pv6 .qts b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9bdc,#8b5cff);color:#fff;font-size:13px}
+.pv6 .qts small{display:block;font:600 10px/1.3 Montserrat,sans-serif;color:#7a5fb0}
+.pv6 .t1{top:70px;animation-delay:1.2s}.pv6 .t2{top:132px;animation-delay:3s}.pv6 .t3{top:194px;animation-delay:4.8s}
+@keyframes prtoast{0%{opacity:0;transform:translateX(30px) scale(.9)}4%,70%{opacity:1;transform:none}78%,100%{opacity:0;transform:translateX(10px)}}
+
+/* финал */
+.pr-end{margin-top:clamp(36px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.pr-end p{margin:0;max-width:34ch;font:400 clamp(20px,2vw,28px)/1.25 var(--serif);color:var(--ink)}
+@media(max-width:900px){
+ .pst{position:relative;top:auto;min-height:0;transform:none!important}
+ .pst::after{display:none}
+ .pst-in{grid-template-columns:1fr}
+ .pst:nth-child(even) .pst-txt{order:0}
+ .pv{width:min(100%,380px)}
+ .pst-bg::before,.pst:nth-child(even) .pst-bg::before{background:rgba(14,7,28,.6)}
+ .pv6 .ts{right:-4px}
+}
+@media(prefers-reduced-motion:reduce){.pv *,.pst-bg i{animation:none!important}.pv .bb,.pv .ts,.pv .lb .c{opacity:1!important}}
+
+
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
@@ -1788,7 +2460,7 @@ section h2,.contact h2{margin-bottom:0}
 </div></section>
 
 <section id="work"><div class="wrap">
-<div class="head rv"><div><span class="eyebrow">Кейсы</span><h2>Кейсы <em>работ</em></h2></div><p class="lead">Три проекта: фитнес-студия, стоматологическая клиника и кофейня</p></div>
+<div class="head rv"><div><h2>Кейсы <em>работ</em></h2></div><p class="lead">Три проекта в разных сферах: фитнес, медицина и общепит</p></div>
 <div class="works" id="works"></div>
 </div></section>
 
@@ -1831,19 +2503,38 @@ section h2,.contact h2{margin-bottom:0}
 </div>
 </div></section>
 
-<section id="process" style="background:var(--lav)"><div class="wrap">
+<section id="process" class="pr" style="background:var(--lav)"><div class="wrap">
 <span class="eyebrow rv">Мой подход</span><h2 class="rv">От идеи <em>до запуска</em></h2>
-<div class="tl">
-<div class="st rv"><div><b>01</b><h3>Анализ и исследование</h3></div><p>Изучаю бизнес, аудиторию и цели проекта</p></div>
-<div class="st rv"><div><b>02</b><h3>Структура и стратегия</h3></div><p>Продумываю структуру сайта, логику, контент и путь пользователя</p></div>
-<div class="st rv"><div><b>03</b><h3>Визуальный дизайн</h3></div><p>Концепция, интерфейс, типографика, цвет и графика</p></div>
-<div class="st rv"><div><b>04</b><h3>Разработка</h3></div><p>Собираю сайт во Framer или с помощью Claude Code и VS Code: адаптивность, анимации и интерактивность</p></div>
-<div class="st rv"><div><b>05</b><h3>Запуск</h3></div><p>Тестирование, доработки и публикация</p></div>
-</div></div></section>
+<p class="lead rv">Вы приходите с идеей, а уходите с сайтом, который приводит клиентов. Я изучаю ваш бизнес, набрасываю идеи, рисую эскизы и довожу всё до живого сайта. Шесть понятных шагов, без сюрпризов и затянутых сроков</p>
+<div class="pr-stack">
+
+<article class="pst" style="--i:0;--c1:#7a3cff;--c2:#ff5fc4;--c3:#3c7bff;--a:#ffb3e6"><div class="pst-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pst-tab"><span>Анализ и исследование</span><em><u class="on cur"></u><u></u><u></u><u></u><u></u><u></u></em></div><div class="pst-in"><div class="pst-txt"><h3>Сначала изучаю ваш бизнес</h3><p>Изучаю ваш продукт, конкурентов и аудиторию: кто ваши клиенты, чего они боятся, что для них важно и почему выбирают не вас. Сайт без такого анализа остаётся красивой обложкой, а мне нужно, чтобы он работал на вас.</p><div class="pst-g"><span>Вы получаете:</span> портрет вашей аудитории, разбор конкурентов и чёткая цель сайта.</div></div>
+<div class="pst-vis"><div class="pv pv1" aria-hidden="true"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="r r4"></i><i class="tk"></i><i class="cx"></i><i class="cy"></i><i class="sw"></i><u class="core"></u>
+<div class="bl b1"><u></u><b>Аудитория<small>25–40 лет, онлайн</small></b></div><div class="bl b2"><u></u><b>Конкуренты<small>разбор 5 сайтов</small></b></div><div class="bl b3"><u></u><b>Цель<small>заявки с сайта</small></b></div>
+<div class="qst">Точность анализа<i></i></div></div></div></div></article>
+
+<article class="pst" style="--i:1;--c1:#3c6bff;--c2:#a24cff;--c3:#4cc3ff;--a:#b9c6ff"><div class="pst-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pst-tab"><span>Созвон и стратегия</span><em><u class="on"></u><u class="on cur"></u><u></u><u></u><u></u><u></u></em></div><div class="pst-in"><div class="pst-txt"><h3>Договариваемся, чего должен добиться сайт</h3><p>Созваниваемся и обсуждаем, какую задачу должен решать сайт и какое действие вы хотите получать от посетителей: заявку, запись или покупку. Продумываю структуру, логику страниц и путь пользователя так, чтобы каждый экран вёл к этому действию.</p><div class="pst-g"><span>Вы получаете:</span> структуру сайта, сценарий пользователя и логику страниц и контента.</div></div>
+<div class="pst-vis"><div class="pv pv2" aria-hidden="true"><div class="qhd"><span class="qav">В</span><div class="qnm">Валерия · UX/UI дизайнер<small>в сети</small></div></div><div class="qcb"><p class="bb qc b1">Хочу сайт, который приводит клиентов</p><p class="bb qm b2">Давайте уточним: какую задачу он решает?</p><p class="bb qc b3">Получать заявки</p><span class="qty"><i></i><i></i><i></i></span><p class="bb qm b4">Тогда каждый экран ведёт к заявке ✓</p></div><div class="qin"><span>Сообщение…</span><b>↑</b></div></div></div></div></article>
+
+<article class="pst" style="--i:2;--c1:#ff5fc4;--c2:#ff9a5c;--c3:#8b3cff;--a:#ffd0b0"><div class="pst-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pst-tab"><span>Визуальный концепт</span><em><u class="on"></u><u class="on"></u><u class="on cur"></u><u></u><u></u><u></u></em></div><div class="pst-in"><div class="pst-txt"><h3>Подбираю стиль под ваш бренд</h3><p>Подбираю стиль, цвет, типографику и графику под ваш бренд и вашу аудиторию. Сначала показываю концепцию на ключевом экране, чтобы мы вместе проверили направление до того, как я нарисую весь сайт.</p><div class="pst-g"><span>Вы получаете:</span> визуальную концепцию, палитру и шрифты и дизайн главного экрана.</div></div>
+<div class="pst-vis"><div class="pv pv3" aria-hidden="true"><div class="qhero"><i></i><i></i><u></u><s></s></div><div class="qcard"><small>Палитра</small><div class="qsw5"><i></i><i></i><i></i><i></i><i></i></div></div><div class="qcard"><small>Шрифты</small><div class="qty2"><b>Aa</b><span>Заголовки<br>и текст</span></div></div><div class="qcard" style="grid-column:1/-1"><small>Кнопки и элементы</small><div class="qbts"><i>Записаться</i><i>Подробнее</i></div></div></div></div></div></article>
+
+<article class="pst" style="--i:3;--c1:#8b3cff;--c2:#ff5fc4;--c3:#3c7bff;--a:#ffb3e6"><div class="pst-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pst-tab"><span>UX и UI дизайн</span><em><u class="on"></u><u class="on"></u><u class="on"></u><u class="on cur"></u><u></u><u></u></em></div><div class="pst-in"><div class="pst-txt"><h3>Рисую удобный и красивый дизайн</h3><p>Сначала UX: собираю прототип, где всё легко найти и сразу понятно, куда нажать. Затем UI: в Figma рисую все экраны, компоненты и состояния кнопок для компьютера, планшета и телефона.</p><div class="pst-g"><span>Вы получаете:</span> интерактивный прототип, дизайн всех экранов и адаптив под все устройства.</div></div>
+<div class="pst-vis"><div class="pv pv4" aria-hidden="true"><div class="qfr f1"><em>Desktop · 1440</em><span class="fb h1" style="--n:0"></span><span class="fb h2" style="--n:1"></span><span class="fb h3" style="--n:2"></span><span class="fb h4" style="--n:3"></span></div><div class="qfr f2"><em>Tablet</em><span class="fb h1" style="--n:4"></span><span class="fb h3" style="--n:5"></span></div><div class="qfr f3"><em>Mobile</em><span class="fb h1" style="--n:6"></span><span class="fb h4" style="--n:7"></span><span class="fb h3" style="--n:8"></span></div><i class="sel"></i><div class="cur"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 8z"/></svg><b>Валерия</b></div></div></div></div></article>
+
+<article class="pst" style="--i:4;--c1:#2f7bff;--c2:#8b3cff;--c3:#ff5fc4;--a:#b9d4ff"><div class="pst-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pst-tab"><span>Разработка</span><em><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on cur"></u><u></u></em></div><div class="pst-in"><div class="pst-txt"><h3>Собираю рабочий сайт по макету</h3><p>Собираю сайт по утверждённому макету. Настраиваю адаптивность, плавные анимации, формы и интерактив, чтобы всё выглядело ровно так, как мы согласовали, и открывалось быстро.</p><div class="pst-g"><span>Вы получаете:</span> готовый рабочий сайт, анимации и интерактив и формы для заявок.</div></div>
+<div class="pst-vis"><div class="pv pv5" aria-hidden="true"><div class="pwin"><i></i><i></i><i></i><em>ваш-сайт.ru</em></div><div class="lb"><span class="qa">Макет</span><span class="qb">Собираю…</span><span class="qc">Сайт готов ✓</span></div>
+<div class="pg"><div class="qnv"><span class="qw qlg" style="--d:0"></span><span class="qw qlk" style="--d:.1"></span></div><div class="qhr"><div><span class="qw t1" style="--d:.5"></span><span class="qw t2" style="--d:.8"></span><span class="qw qbn" style="--d:1.1"></span></div><span class="qw qim" style="--d:.6"></span></div><div class="qcd"><span class="qw" style="--d:2"></span><span class="qw" style="--d:2.3"></span><span class="qw" style="--d:2.6"></span></div><i class="qsc"></i></div></div></div></div></article>
+
+<article class="pst" style="--i:5;--c1:#ff7a6c;--c2:#ff5fc4;--c3:#8b3cff;--a:#ffc2b8"><div class="pst-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pst-tab"><span>Запуск</span><em><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on cur"></u></em></div><div class="pst-in"><div class="pst-txt"><h3>Запускаю сайт для ваших клиентов</h3><p>Мы подходим к финалу. Тестирую сайт на разных экранах, вношу последние правки и запускаю его для публики. С этого момента сайт открыт для ваших клиентов: его можно показывать, рекламировать и получать через него заявки.</p><div class="pst-g"><span>Вы получаете:</span> проверку на устройствах, финальные доработки и запуск для публики.</div></div>
+<div class="pst-vis"><div class="pv pv6" aria-hidden="true"><div class="bw"><div class="pwin"><i></i><i></i><i></i><em>ваш-сайт.ru</em></div><div class="pg"><i></i><i></i><u></u><s></s></div></div><span class="live"><u></u>Сайт онлайн</span><div class="qts t1"><b>✓</b><div>Новая заявка<small>только что</small></div></div><div class="qts t2"><b>👥</b><div>+128 посетителей<small>за сегодня</small></div></div><div class="qts t3"><b>★</b><div>Заявка с телефона<small>1 минуту назад</small></div></div></div></div></div></article>
+
+</div>
+<div class="pr-end"><p>Есть идея? Давайте превратим её в сайт, который работает</p><a class="btn fill" href="#contact">Обсудить проект</a></div></div></section>
 
 <section class="dark" id="why"><div class="wrap">
 <span class="eyebrow rv">Почему стоит работать со мной</span><h2 class="rv">Что вы получите, <em>работая со мной</em></h2>
-<div class="stage rv"><div class="stage-bg" aria-hidden="true"><i class="ob o1"></i><i class="ob o2"></i><i class="ob o3"></i><i class="pt" style="--x:45%;--d:11s;--dl:-0s;--s:7px"></i><i class="pt" style="--x:59%;--d:11s;--dl:-16s;--s:5px"></i><i class="pt" style="--x:61%;--d:19s;--dl:-17s;--s:7px"></i><i class="pt" style="--x:33%;--d:19s;--dl:-2s;--s:4px"></i><i class="pt" style="--x:12%;--d:19s;--dl:-16s;--s:5px"></i><i class="pt" style="--x:87%;--d:17s;--dl:-16s;--s:4px"></i><i class="pt" style="--x:63%;--d:17s;--dl:-6s;--s:3px"></i><i class="pt" style="--x:51%;--d:19s;--dl:-8s;--s:7px"></i><i class="pt" style="--x:36%;--d:10s;--dl:-17s;--s:7px"></i><i class="pt" style="--x:16%;--d:13s;--dl:-5s;--s:7px"></i><i class="pt" style="--x:60%;--d:15s;--dl:-3s;--s:6px"></i><i class="pt" style="--x:93%;--d:17s;--dl:-6s;--s:3px"></i><i class="pt" style="--x:28%;--d:15s;--dl:-7s;--s:3px"></i><i class="pt" style="--x:12%;--d:16s;--dl:-10s;--s:5px"></i></div><div class="sg"><article class="gc g1"><div class="gv v1"><svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M5 78 C35 70 50 74 72 55 S110 48 130 30 S170 20 195 8 L195 90 L5 90Z"/><path class="ln" d="M5 78 C35 70 50 74 72 55 S110 48 130 30 S170 20 195 8"/><circle class="dt" cx="195" cy="8" r="4.5"/></svg><span class="chip">+ заявки</span></div><h3>Сайт, который приводит клиентов</h3><p>Каждый блок продуман под вашу цель: заявки, записи или продажи</p></article><article class="gc g2"><div class="gv v2"><span class="av">В</span><i class="orb" style="--r:44px;--t:9s">Fg</i><i class="orb" style="--r:44px;--t:9s;animation-delay:-3s">Fr</i><i class="orb" style="--r:44px;--t:9s;animation-delay:-6s">Cc</i></div><h3>Один человек на весь проект</h3><p>Я сама рисую дизайн и собираю сайт в Framer. Не нужно искать разработчика и объяснять всё дважды</p></article><article class="gc g3"><div class="gv v3"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i></div><h3>Не шаблон, а под ваш бизнес</h3><p>Учитываю вашу нишу, аудиторию и задачи, а не просто подставляю текст в готовый макет</p></article><article class="gc g4"><div class="gv v4"><div class="dev"><i></i><i></i><i></i><i></i></div></div><h3>Удобно на любом устройстве</h3><p>Сайт одинаково хорошо выглядит и работает на телефоне, планшете и компьютере</p></article><article class="gc g5"><div class="gv v5"><u></u><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="s s4"></i></div><h3>Понятный процесс</h3><p>Вы знаете, что происходит на каждом этапе, а правки вносятся до запуска</p></article></div></div></div></section>
+<div class="stage rv"><div class="stage-bg" aria-hidden="true"><i class="ob o1"></i><i class="ob o2"></i><i class="ob o3"></i><i class="pt" style="--x:45%;--d:11s;--dl:-0s;--s:7px"></i><i class="pt" style="--x:59%;--d:11s;--dl:-16s;--s:5px"></i><i class="pt" style="--x:61%;--d:19s;--dl:-17s;--s:7px"></i><i class="pt" style="--x:33%;--d:19s;--dl:-2s;--s:4px"></i><i class="pt" style="--x:12%;--d:19s;--dl:-16s;--s:5px"></i><i class="pt" style="--x:87%;--d:17s;--dl:-16s;--s:4px"></i><i class="pt" style="--x:63%;--d:17s;--dl:-6s;--s:3px"></i><i class="pt" style="--x:51%;--d:19s;--dl:-8s;--s:7px"></i><i class="pt" style="--x:36%;--d:10s;--dl:-17s;--s:7px"></i><i class="pt" style="--x:16%;--d:13s;--dl:-5s;--s:7px"></i><i class="pt" style="--x:60%;--d:15s;--dl:-3s;--s:6px"></i><i class="pt" style="--x:93%;--d:17s;--dl:-6s;--s:3px"></i><i class="pt" style="--x:28%;--d:15s;--dl:-7s;--s:3px"></i><i class="pt" style="--x:12%;--d:16s;--dl:-10s;--s:5px"></i></div><div class="sg"><article class="gc g1"><div class="gv v1"><div class="nv1"><i class="nv1-h"></i><i class="nv1-l"></i><i class="nv1-l s"></i><b class="nv1-b">Записаться</b><span class="nv1-t">✓ Новая заявка</span></div></div><h3>Сайт, который приводит клиентов</h3><p>Каждый блок продуман под вашу цель: заявки, записи или продажи</p></article><article class="gc g2"><div class="gv v2"><div class="nv2"><div class="nv2-p"><span class="nv2-av">В</span><small>UX/UI дизайнер<br>Валерия</small></div><div class="nv2-w"><em>Всё делаю сама:</em><ul><li>Дизайн</li><li>Сборка сайта</li><li>Запуск</li></ul></div></div></div><h3>Один человек на весь проект</h3><p>Я сама рисую дизайн и собираю сайт. Не нужно искать разработчика и объяснять всё дважды</p></article><article class="gc g3"><div class="gv v3"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i></div><h3>Дизайн лично под вас</h3><p>Учитываю вашу нишу, аудиторию и задачи: сайт создаётся именно для вашего бизнеса</p></article><article class="gc g4"><div class="gv v4"><div class="dev"><i></i><i></i><i></i><i></i></div></div><h3>Дизайн, который адаптируется</h3><p>Продумываю каждый экран отдельно для телефона, планшета и компьютера: сайт выглядит аккуратно и остаётся удобным на любом размере</p></article><article class="gc g5"><div class="gv v5"><u></u><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="s s4"></i></div><h3>Понятный процесс</h3><p>Вы знаете, что происходит на каждом этапе, а правки вносятся до запуска</p></article></div></div></div></section>
 
 <section class="contact" id="contact"><div class="wrap">
 <span class="eyebrow" style="color:var(--ink)">Контакты</span>
@@ -1868,8 +2559,8 @@ section h2,.contact h2{margin-bottom:0}
 
 <script>
 const P=[
-{k:"velora",n:"VELORA",f:"Фитнес и велнес",t:"Дизайн и разработка сайта",s:"Figma → Framer",c:"Project",u:"https://velora-rho-pink.vercel.app/stretching.html",dk:1,rg:1,dv:"--ar:1280/684;--arn:1.871;--w:84cqw",g:["#ff4fc3","#7a3cff","#c13bd8"],glow:"rgba(255,70,190,.5)",d:"Сайт женской фитнес-студии в тёмной неоновой стилистике: 3D-анимации, страницы направлений, дизайн в Figma и сборка во Framer",c1:"#1c0a22",c2:"#1c0a22",b:"Женской фитнес-студии нужен был сайт с характером: энергичный, женственный и при этом понятный, с программами, тренерами, тарифами и записью на пробное занятие.",ch:"Передать силу и уверенность через тёмную неоновую эстетику и не потерять ясность пути: от первого экрана до записи на пробное занятие.",r:"Структура: О студии, Программы, Тренеры, Тарифы, Отзывы, запись на пробное занятие. Четыре направления — Strength, Pilates, Functional и Sculpt, и у каждого своя страница. Палитра: чёрный, розовый и фиолетовый неон, крупный рубленый шрифт заглавными.",how:"Сначала я нарисовала весь дизайн в Figma, затем перенесла его во Framer и собрала сайт: адаптивность, анимации и интерактив.",mo:"На первом экране и в разделе «Программы» плавно вращается стеклянная 3D-спираль с названиями направлений. Полупрозрачные кнопки, карточки направлений и кнопки тарифов подсвечиваются при наведении. Карточки ведут на отдельные страницы Strength, Pilates, Functional и Sculpt. В разделе «Тренеры» по фону плавно перемещаются светящиеся круги, а отзывы сами идут бегущей лентой. Навигация и кнопки рабочие.",gal:[["velora-hero.jpg","Главный экран"],["velora-about.jpg","О студии"],["velora-programs.jpg","Программы"],["velora-cards.jpg","Направления"],["velora-trainers.jpg","Тренеры"],["velora-tariffs.jpg","Тарифы"],["velora-reviews.jpg","Отзывы"],["velora-cta.jpg","Запись на пробное занятие"],["velora-footer.jpg","Подвал"]]},{k:"altay-dent",n:"ALTAY DENT",f:"Медицина / Стоматология",t:"Дизайн и разработка сайта",s:"Figma → Replit",c:"Project",u:"https://altay-dent-website-ks2p.vercel.app/",d:"Сайт семейной стоматологии в Астане: дизайн в Figma и рабочий сайт, собранный в Replit",c1:"#9fc6e8",c2:"#9fc6e8",dv:"--ar:2880/1520;--arn:1.895;--pw:20%;--pb:-10%",g:["#ffffff","#6db6ee","#cfe8fa"],glow:"rgba(50,130,205,.5)",b:"Семейной стоматологии в Астане нужен был сайт, который снижает тревогу пациентов и помогает легко разобраться в услугах и врачах.",ch:"Просто рассказать об услугах и вызвать доверие без холодной клинической эстетики.",r:"Структура сайта: О клинике, Услуги, Комфорт, Команда, Контакты. Спокойная голубая палитра, крупный заголовок про понятный план лечения и заметная кнопка записи.",how:"Сначала я нарисовала дизайн в Figma, затем собрала сайт в Replit и довела его до полностью рабочего состояния."},
-{k:"mera",n:"MERÀ",f:"Кофейня / Общепит",t:"Дизайн и разработка сайта",s:"Figma → Claude Code → Vercel",c:"Project",u:"https://coffee-shop-website-nu-six.vercel.app/",d:"Сайт кофейни на Пушкина 45: дизайн в Figma, код через Claude Code, публикация на Vercel",c1:"#E9DCC8",c2:"#E9DCC8",g:["#fff0d9","#c98a55","#fff7ea"],glow:"rgba(150,95,50,.5)",b:"Кофейне нужен был сайт, который передаёт уют и помогает гостям быстро найти меню, адрес и акции.",ch:"Сохранить тёплую атмосферу и сделать главное, меню и адрес, доступными в один клик.",r:"Тёмный фотографический первый экран, изящный антиквенный шрифт и тёплые медные акценты. Разделы: Меню, О кофейне, Фавориты, Галерея, Отзывы, Контакты.",how:"Сначала я нарисовала дизайн в Figma, затем собрала сайт с помощью Claude Code в VS Code. Код хранится на GitHub, а сайт опубликован на Vercel."}];const S={
+{k:"velora",n:"VELORA",f:"Фитнес и велнес",t:"Дизайн и разработка сайта",s:"Figma → Framer",c:"Project",u:"https://velora-rho-pink.vercel.app/stretching.html",dk:1,rg:1,dv:"--ar:1280/684;--arn:1.871;--w:84cqw",g:["#ff4fc3","#7a3cff","#c13bd8"],glow:"rgba(255,70,190,.5)",d:"Сайт фитнес-студии",c1:"#1c0a22",c2:"#1c0a22",b:"Женской фитнес-студии нужен был сайт с характером: энергичный, женственный и при этом понятный, с программами, тренерами, тарифами и записью на пробное занятие.",ch:"Неоновый характер, который не мешает <em>дойти до записи</em>: от первого экрана до записи на пробное занятие.",r:"Структура: О студии, Программы, Тренеры, Тарифы, Отзывы, запись на пробное занятие. Четыре направления — Strength, Pilates, Functional и Sculpt, и у каждого своя страница. Палитра: чёрный, розовый и фиолетовый неон, крупный рубленый шрифт заглавными.",how:"Сначала я нарисовала весь дизайн в Figma, затем перенесла его во Framer и собрала сайт: адаптивность, анимации и интерактив.",mo:"На первом экране и в разделе «Программы» плавно вращается стеклянная 3D-спираль с названиями направлений. Полупрозрачные кнопки, карточки направлений и кнопки тарифов подсвечиваются при наведении. Карточки ведут на отдельные страницы Strength, Pilates, Functional и Sculpt. В разделе «Тренеры» по фону плавно перемещаются светящиеся круги, а отзывы сами идут бегущей лентой. Навигация и кнопки рабочие.",gal:[["velora-hero.jpg","Главный экран"],["velora-about.jpg","О студии"],["velora-programs.jpg","Программы"],["velora-cards.jpg","Направления"],["velora-trainers.jpg","Тренеры"],["velora-tariffs.jpg","Тарифы"],["velora-reviews.jpg","Отзывы"],["velora-cta.jpg","Запись на пробное занятие"],["velora-footer.jpg","Подвал"]]},{k:"altay-dent",n:"ALTAY DENT",f:"Медицина / Стоматология",t:"Дизайн и разработка сайта",s:"Figma → Replit",c:"Project",u:"https://altay-dent-website-ks2p.vercel.app/",d:"Сайт стоматологии",c1:"#9fc6e8",c2:"#9fc6e8",dv:"--ar:2880/1520;--arn:1.895;--pw:20%;--pb:-10%",g:["#ffffff","#6db6ee","#cfe8fa"],glow:"rgba(50,130,205,.5)",b:"Семейной стоматологии в Астане нужен был сайт, который снижает тревогу пациентов и помогает легко разобраться в услугах и врачах.",ch:"Говорить о лечении тепло и просто, <em>без холодной клиники</em>.",r:"Структура сайта: О клинике, Услуги, Комфорт, Команда, Контакты. Спокойная голубая палитра, крупный заголовок про понятный план лечения и заметная кнопка записи.",how:"Сначала я нарисовала дизайн в Figma, затем собрала сайт в Replit и довела его до полностью рабочего состояния."},
+{k:"mera",n:"MERÀ",f:"Кофейня / Общепит",t:"Дизайн и разработка сайта",s:"Figma → Claude Code → Vercel",c:"Project",u:"https://coffee-shop-website-nu-six.vercel.app/",d:"Сайт кофейни",c1:"#E9DCC8",c2:"#E9DCC8",g:["#fff0d9","#c98a55","#fff7ea"],glow:"rgba(150,95,50,.5)",b:"Кофейне нужен был сайт, который передаёт уют и помогает гостям быстро найти меню, адрес и акции.",ch:"Уют кофейни и всё важное <em>в один клик</em>: меню, адрес, контакты.",r:"Тёмный фотографический первый экран, изящный антиквенный шрифт и тёплые медные акценты. Разделы: Меню, О кофейне, Фавориты, Галерея, Отзывы, Контакты.",how:"Сначала я нарисовала дизайн в Figma, затем собрала сайт с помощью Claude Code в VS Code. Код хранится на GitHub, а сайт опубликован на Vercel."}];const S={
 velora:`<div class="scr" style="background:#F7F4FA;--ac:#A68BC8"><div class="tp"><em class="l">Velora</em><span>Classes · Schedule · Pricing</span></div><div class="sm" style="left:5cqw;top:16cqw">Women’s fitness studio</div><div class="hd" style="left:5cqw;top:20cqw;width:34cqw">Move softly, <em>grow strong</em></div><div class="bt" style="left:5cqw;top:46cqw">Book a class →</div><div style="right:6cqw;top:11cqw;width:30cqw;height:44cqw;border-radius:15cqw 15cqw 2cqw 2cqw;background:linear-gradient(170deg,#fff,#E8DDF5 30%,#CDB7E8 65%,#A68BC8)"></div><div style="right:30cqw;top:38cqw;width:11cqw;height:11cqw;border-radius:50%;background:#292330"></div><div style="right:9cqw;top:49cqw;font-size:1.3cqw;background:#fff;padding:.8cqw 1.8cqw;border-radius:9cqw;box-shadow:0 1cqw 3cqw #29233033">Mon 09:00 · Pilates</div></div>`,
 "altay-dent":`<div class="scr" style="background:#F6FAFD;--ac:#4f86bd"><div class="tp"><em class="l">Altay Dent</em><span>Services · Doctors · Prices</span></div><div class="sm" style="left:5cqw;top:16cqw">Dental clinic · Astana</div><div class="hd" style="left:5cqw;top:20cqw;width:36cqw;font-size:5.6cqw">Healthy smiles, <em>gentle care</em></div><div class="bt" style="left:5cqw;top:39cqw;background:#2f5f8f">Book a visit</div><div class="bt o" style="left:25cqw;top:39cqw">Our doctors</div><div style="left:5cqw;top:50cqw;display:flex;gap:5cqw;font-size:1.2cqw;opacity:.8"><span><b style="font:400 3cqw var(--serif);display:block">12 yrs</b>experience</span><span><b style="font:400 3cqw var(--serif);display:block">8 000</b>patients</span><span><b style="font:400 3cqw var(--serif);display:block">4.9</b>rating</span></div><div style="right:8cqw;top:9cqw;width:34cqw;height:34cqw;border-radius:50%;background:linear-gradient(150deg,#fff,#DDEAF5 35%,#A9C4E0)"></div><div style="right:30cqw;top:36cqw;width:21cqw;padding:1.6cqw 2cqw;border-radius:2cqw;background:#fff;box-shadow:0 2cqw 5cqw #2f5f8f33;font-size:1.2cqw"><span style="opacity:.6">Next visit</span><b style="font:400 2.6cqw var(--serif);display:block">Tue, 14:30</b></div></div>`,
 mera:`<div class="scr" style="background:#FBF5EC;--ac:#A0643A"><div class="tp"><em class="l">MERÀ</em><span>Menu · About · Visit</span></div><div class="sm" style="left:5cqw;top:16cqw">Coffee house</div><div class="hd" style="left:5cqw;top:20cqw;width:34cqw">Coffee that <em>feels like home</em></div><div class="bt" style="left:5cqw;top:45cqw;background:#3b2a20">See the menu</div><div style="right:8cqw;top:10cqw;width:34cqw;height:34cqw;border-radius:50%;background:linear-gradient(150deg,#fff,#F1E4D3 35%,#C9A27E)"></div><div style="right:17cqw;top:19cqw;width:16cqw;height:16cqw;border-radius:50%;background:#3b2a20;box-shadow:inset 0 0 0 1.4cqw #FBF5EC"></div><div style="right:9cqw;top:47cqw;font-size:1.3cqw;background:#fff;padding:.8cqw 1.8cqw;border-radius:9cqw;box-shadow:0 1cqw 3cqw #3b2a2033">Flat white · 1 400 ₸</div></div>`};
@@ -1885,18 +2576,20 @@ real("altay-dent");real("mera");S.velora=`<div class="scr" style="background:#00
 const art=p=>`<div class="art" style="--c1:${p.c1};--c2:${p.c2};--g1:${p.g[0]};--g2:${p.g[1]};--g3:${p.g[2]};--gh:${p.dk?"rgba(255,255,255,.08)":"#fff"}">${p.rg?`<div class="rg"><i></i><i></i><i></i></div>`:""}<div class="dev${p.nb?" nb":""}" style="${p.dv||""}"><div class="fr"><div class="bar"><b></b><b></b><b></b></div>${S[p.k]}</div>${PH[p.k]}</div></div>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* предлоги и союзы не остаются в конце строки */
-function nb(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest("script,style"))continue;n.nodeValue=n.nodeValue.replace(/(^|\s)([А-Яа-яЁё]{1,3})\s+/g,"$1$2 ")}}
-$("#works").innerHTML=P.map((p,i)=>`<a class="w rv" href="#case-${p.k}"><h3>${p.n}</h3><small>${p.f} · ${p.s}</small><p>${p.d}</p><div class="v" style="background:linear-gradient(150deg,${p.c1},${p.c2});--glow:${p.glow}">${art(p)}</div><span class="go">Смотреть кейс →</span></a>`).join("");
+function nb(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest("script,style"))continue;n.nodeValue=n.nodeValue.replace(/(?<=^|[\s\u00A0])([А-Яа-яЁё]{1,3})[ \u00A0]+(?=\S)/g,"$1\u00A0")}}
+$("#works").innerHTML=P.map((p,i)=>`<a class="w rv" href="#case-${p.k}"><h3>${p.n}</h3><small>${({velora:"Фитнес и wellness · Figma, Framer","altay-dent":"Медицина, стоматология · Figma, Replit",mera:"Кофейня, общепит · Figma, Claude Code, Vercel"})[p.k]||p.f+" · "+p.s}</small><p>${p.d}</p><div class="v" style="background:linear-gradient(150deg,${p.c1},${p.c2});--glow:${p.glow}">${art(p)}</div><span class="go">Смотреть кейс →</span></a>`).join("");
 /* ===== богатые страницы кейсов ===== */
 const vOrb=(id,l1,l2,l3)=>`<div class="vo">${[[1,l1],[2,l2||l1],[3,l3||l1]].map(a=>`<div class="vo-ring r${a[0]}"><svg viewBox="0 0 200 200"><defs><path id="${id}${a[0]}" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><circle cx="100" cy="100" r="92"/><text><textPath href="#${id}${a[0]}" textLength="574" lengthAdjust="spacing">${a[1]}</textPath></text></svg></div>`).join("")}<div class="vo-core"></div></div>`;
 const bub=l=>l.map(b=>`<i style="width:${b[0]}px;height:${b[0]}px;left:${b[1]}px;top:${b[2]}px;animation-delay:-${b[3]||0}s"></i>`).join("");
 const scr=(cap,H,inner)=>`<div class="rv"><div class="vs-cap">${cap}</div><div class="vs-wrap" style="aspect-ratio:1280/${H}"><div class="vs" style="height:${H}px">${inner}</div></div></div>`;
 const crop=(file,x,y,w,h,l,t,extra)=>`<div style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;background:url('assets/${file}') -${x}px -${y}px no-repeat;${extra||""}"></div>`;
-const vOrb3=chips=>{const P=[[72,-18,.44,22,0],[72,38,.37,26,-9],[58,96,.46,30,-3],[80,-62,.31,18,-14]];return `<div class="vo3"><div class="vo3-gnd"></div><div class="vo3-scene"><div class="vo3-core"><i></i></div>${chips.map((c,i)=>{const p=P[i%P.length];return `<div class="vo3-pl" style="--tx:${p[0]}deg;--tz:${p[1]}deg;--k:${p[2]};--T:${p[3]}s"><i class="vo3-ring"></i><div class="vo3-spin" style="animation-delay:${p[4]}s"><span class="vo3-chip" style="animation-delay:${p[4]}s">${c}</span></div></div>`}).join("")}</div></div>`};const vOrb2=(chips,s)=>`<div class="vo2"${s?` style="--s:${s}px"`:""}><div class="vo2-glow"></div><div class="vo2-core"></div>${chips.map((c,i)=>{const d=-(i*34/chips.length);return `<div class="vo2-orb" style="animation-delay:${d}s"><span class="vo2-chip" style="animation-delay:${d}s">${c}</span></div>`}).join("")}<i class="vo2-dot" style="animation-delay:-4s"></i><i class="vo2-dot" style="animation-delay:-11s"></i></div>`;
-const two=(a,b,c,d)=>`<div class="vc-duo rv"><div class="vc-q"><h3>${a}</h3><p class="vc-big">${b}</p></div><div><div class="vc-pts-h">${c}</div><ul class="vc-pts">${d.split(". ").map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;const vsec=(eb,h,inner,cls)=>`<section class="vc-sec ${cls||""}"><div class="wrap"><div class="rv"><span class="vc-eb">${eb}</span>${h?`<h2>${h}</h2>`:""}</div>${inner}</div></section>`;
+const vOrb3=chips=>{const P=[[72,-18,.44,22,0],[72,38,.37,26,-9],[58,96,.46,30,-3],[80,-62,.31,18,-14]];return `<div class="vo3"><div class="vo3-gnd"></div><div class="vo3-scene"><div class="vo3-core"><i></i></div>${chips.map((c,i)=>{const p=P[i%P.length];return `<div class="vo3-pl" style="--tx:${p[0]}deg;--tz:${p[1]}deg;--k:${p[2]};--T:${p[3]}s"><i class="vo3-ring"></i><div class="vo3-spin" style="animation-delay:${p[4]}s"><span class="vo3-chip" style="animation-delay:${p[4]}s">${c}</span></div></div>`}).join("")}</div></div>`};const vOrb2=(chips,s)=>`<div class="vo2"${s?` style="--s:${s}px"`:""}><div class="vo2-glow"></div><i class="vo2-tk"></i><i class="vo2-dash"></i><i class="vo2-arc"></i><i class="vo2-rg rgb"></i><div class="vo2-core"></div><i class="vo2-rg rgf"></i><i class="vo2-pulse"></i><i class="vo2-pulse" style="animation-delay:-2.3s"></i><i class="vo2-sp" style="left:14%;top:24%"></i><i class="vo2-sp" style="left:84%;top:18%;animation-delay:-1.2s"></i><i class="vo2-sp" style="left:90%;top:66%;animation-delay:-2.1s"></i><i class="vo2-sp" style="left:22%;top:84%;animation-delay:-.6s"></i>${chips.map((c,i)=>{const d=-(i*34/chips.length);return `<div class="vo2-orb" style="animation-delay:${d}s"><span class="vo2-chip" style="animation-delay:${d}s">${c}</span></div>`}).join("")}<i class="vo2-dot" style="animation-delay:-4s"></i><i class="vo2-dot" style="animation-delay:-11s"></i></div>`;
+const two=(a,b,c,d,x)=>`<div class="vc-duo rv"><div class="vc-q"><h3>${a}</h3><p class="vc-big">${b}</p>${x?`<div class="vc-more">${x}</div>`:""}</div><div><div class="vc-pts-h">${c}</div><ul class="vc-pts">${d.split(". ").map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;const vsec=(eb,h,inner,cls)=>`<section class="vc-sec ${cls||""}"><div class="wrap"><div class="rv"><span class="vc-eb">${eb}</span>${h?`<h2>${h}</h2>`:""}</div>${inner}</div></section>`;
 document.addEventListener("mousemove",e=>{const c=document.querySelector(".vp-cover");if(!c)return;const r=c.getBoundingClientRect();if(r.bottom<0)return;c.style.setProperty("--mx",((e.clientX/innerWidth)-.5)*2);c.style.setProperty("--my",((e.clientY/innerHeight)-.5)*2)});function fitVS(){document.querySelectorAll(".vs").forEach(v=>{const w=v.parentNode.clientWidth;if(w)v.style.transform="scale("+w/1280+")"})}
 addEventListener("resize",fitVS);
-const devTrio=(desk,phone)=>`<div class="dv rv"><div class="dv-lap"><div class="dv-lid"><img src="${desk}" alt=""></div><div class="dv-base"></div></div><div class="dv-tab"><img src="${desk}" alt=""></div><div class="dv-ph vc-phone">${phone}</div></div><p class="dv-cap rv">Главный экран сайта на ноутбуке, планшете и телефоне. Десктопная, планшетная и мобильная версии проектировались вместе, с удобными для касания элементами</p>`;
+const tnote=a=>`<div class="vt-note rv"><p>Это схема логики сайта, а не кнопки. Она показывает, какой путь проходит посетитель от главной страницы до записи</p><div class="vt-leg">${a.map((x,i)=>(i?`<i class="vt-lg-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i>`:"")+`<div class="vt-st"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div>`;
+const toothHTML=(()=>{const P="M50 8C38 2 22 4 16 18C10 32 16 46 20 58C23 70 22 96 30 110C35 118 41 112 43 100C45 88 47 80 50 80C53 80 55 88 57 100C59 112 65 118 70 110C78 96 77 70 80 58C84 46 90 32 84 18C78 4 62 2 50 8Z",N=24;let s="";for(let i=0;i<N;i++){const k=i/(N-1),front=i===N-1,back=i===0;s+=`<svg viewBox="0 0 100 120" style="transform:translateZ(${(i-N/2)*1.7}px)" aria-hidden="true">${front?`<defs><linearGradient id="tf" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#dff0fc"/><stop offset=".75" stop-color="#8cc6ee"/><stop offset="1" stop-color="#4a9ad8"/></linearGradient><radialGradient id="tg" cx=".3" cy=".22" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="tr" cx=".5" cy=".95" r=".6"><stop offset="0" stop-color="#2a7fc0" stop-opacity=".55"/><stop offset="1" stop-color="#2a7fc0" stop-opacity="0"/></radialGradient><clipPath id="tc"><path d="${P}"/></clipPath><linearGradient id="ts" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${P}" fill="url(#tf)"/><path d="${P}" fill="url(#tr)"/><path d="${P}" fill="url(#tg)"/><g clip-path="url(#tc)"><rect class="tsh" x="-40" y="-10" width="26" height="150" fill="url(#ts)" transform="skewX(-18)"/></g><path d="${P}" fill="none" stroke="#fff" stroke-width="2"/><path d="M26 15C20 24 19 36 23 47" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".95"/><path d="M33 9C38 7 43 6 47 6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><circle cx="76" cy="26" r="2.6" fill="#fff" opacity=".9"/><path d="M64 90C65 98 66 104 69 108" fill="none" stroke="#2a7fc0" stroke-width="1.4" stroke-linecap="round" opacity=".3"/>`:`<path d="${P}" fill="hsl(207 ${55+k*20}% ${30+k*38}%)" stroke="rgba(16,67,110,${back?.5:.18})" stroke-width=".8"/>`}</svg>`}return `<div class="tooth3d"><div class="tooth-s">${s}</div><i class="tglow"></i><i class="tsp ts1"></i><i class="tsp ts2"></i><i class="tsp ts3"></i></div>`})();const chalIc={drop:'<circle cx="9" cy="9.5" r="5"/><circle cx="15" cy="9.5" r="5"/><circle cx="12" cy="15" r="5"/>',type:'<path d="M2.5 18 7.5 5l5 13M4.3 13.5h6.4"/><circle cx="17.2" cy="14.8" r="2.8"/><path d="M20 12v6.4"/>',route:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>'};
+const chal=(q,items)=>`<div class="chal rv"><p class="chal-q">${q}</p><div class="chal-l">Как я это решила</div><div class="chal-g">${items.map(i=>`<div class="chal-c"><span class="chal-i"><svg viewBox="0 0 24 24" aria-hidden="true">${chalIc[i[0]]}</svg></span><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join("")}</div></div>`;const devTrio=(desk,phone,r)=>`<div class="dv rv" style="--r:${r||1.87}"><div class="dv-lap"><div class="dv-lid"><img src="${desk}" alt=""></div><div class="dv-base"></div></div><div class="dv-tab"><img src="${desk}" alt=""></div><div class="dv-ph vc-phone">${phone}</div></div><p class="dv-cap rv">Главный экран сайта на ноутбуке, планшете и телефоне. Десктопная, планшетная и мобильная версии проектировались вместе, с удобными для касания элементами</p>`;
 const velCase=(p,nx,mix)=>{
  const X=mix?vpParts(p,nx):null;
  const tar=(n,s,pr,it,hot,l,tp,h)=>`<div class="vs-tar${hot?" hot":""}" style="left:${l}px;top:${tp}px;width:340px;height:${h}px"><div class="tg">Популярный</div><h3>${n}</h3><div class="sub">${s}</div><div class="pr">${pr}</div><hr><ul>${it.map(x=>`<li>${x}</li>`).join("")}</ul><div class="sel">Выбрать</div></div>`;
@@ -1911,21 +2604,21 @@ const velCase=(p,nx,mix)=>{
   scr("Запись на пробное занятие",600,`<div class="vs-bub">${bub([[520,-140,-120],[420,880,200,7],[300,420,360,12],[220,1100,-60,3],[360,60,300,9]])}</div><div class="vs-glow" style="left:380px;top:120px;width:520px;height:360px;color:rgba(255,50,170,.22)"></div><div class="vs-eb" style="left:0;width:1280px;text-align:center;top:110px">— Начни сегодня —</div><h2 style="left:0;width:1280px;text-align:center;top:150px;font-size:76px">Твоя сильная версия<br><em>начинается здесь</em></h2><p style="left:0;width:1280px;text-align:center;top:360px;margin:0 auto;max-width:none">Первый шаг не должен быть идеальным.<br>Он просто должен быть сделан</p><div class="vs-btn" style="left:490px;top:450px;background:none;color:#ff5fc4;width:300px;justify-content:center;padding:0;font-size:12px">Записаться на пробное занятие</div>`)+
   scr("Подвал",544,`<img src="assets/velora-footer.jpg" style="position:absolute;left:0;top:0;width:1280px;height:544px">`);
  const anim=[["Вращающаяся 3D-спираль",`<div class="vo" style="--s:150px"><div class="vo-ring r1"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-ring r3"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-core"></div></div>`,"Стеклянная спираль с названиями направлений плавно вращается на главном экране и в разделе «Программы»"],
-  ["Подсветка при наведении",`<div class="gl">Начать путь</div>`,"Полупрозрачные кнопки, карточки направлений и тарифы мягко загораются розовым при наведении курсора"],
-  ["Плывущие круги",`<i class="bb" style="width:120px;height:120px;left:20px;top:30px"></i><i class="bb" style="width:80px;height:80px;right:30px;top:90px;animation-delay:-3s"></i><i class="bb" style="width:150px;height:150px;left:70px;top:70px;animation-delay:-5s"></i>`,"Светящиеся круги медленно движутся по фону в разделах «Тренеры» и «Запись», создавая ощущение глубины"],
-  ["Бегущая лента и скролл",`<div class="rvp"><div class="rvp-t"><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i></div></div>`,"Отзывы сами текут лентой, а блоки плавно появляются при прокрутке страницы"]];
+  ["Свет по наведению",`<div class="gl">Начать путь</div>`,"Полупрозрачные кнопки, карточки направлений и тарифы мягко загораются розовым при наведении курсора"],
+  ["Плавающий фон",`<i class="bb" style="width:120px;height:120px;left:20px;top:30px"></i><i class="bb" style="width:80px;height:80px;right:30px;top:90px;animation-delay:-3s"></i><i class="bb" style="width:150px;height:150px;left:70px;top:70px;animation-delay:-5s"></i>`,"Светящиеся круги медленно движутся по фону в разделах «Тренеры» и «Запись», создавая ощущение глубины"],
+  ["Лента отзывов",`<div class="rvp"><div class="rvp-t"><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i></div></div>`,"Отзывы сами текут лентой, а блоки плавно появляются при прокрутке страницы"]];
  return `<div class="vc vel${X?" vp":""}">
  <section class="vc-hero"><div class="vc-bub">${bub([[520,-160,-140],[360,1000,300,6],[240,640,500,11],[180,1180,40,3]])}</div><div class="wrap"><div class="rv"><span class="vc-eb">Кейс 01</span><h1>${p.n}</h1><div class="vc-meta"><div><span>Сфера</span>${p.f}</div><div><span>Тип</span>${p.t}</div><div><span>Инструменты</span>Figma, Framer</div><div><span>Год</span>2026</div></div><a class="vc-open" href="${p.u}" target="_blank" rel="noopener">Открыть сайт ↗</a></div><div class="vc-orbwrap">${vOrb2(["Strength","Pilates","Functional","Sculpt"])}</div></div></section>`+
  vsec("Обзор","О сайте",`<div class="vel-about rv"><div><p class="vel-lead">Сайт женской фитнес-студии в тёмной неоновой стилистике: 3D-анимации, страницы направлений и понятный путь до записи на пробное занятие</p><p class="vel-sub">VELORA про силу, гибкость и уверенность в себе. Сайт передаёт это светом, движением и крупной типографикой, а каждый экран ведёт к одному действию</p><div class="vel-tags"><span>Figma</span><span>Framer</span><span>Тёмная тема</span><span>Неон</span><span>Адаптив</span></div></div><div class="vel-stats"><div><b>4</b><span>направления</span></div><div><b>3</b><span>тарифа</span></div><div><b>1</b><span>главное действие</span></div><div><b>3</b><span>размера экрана</span></div></div></div>`)+
- vsec("Задача","Что нужно было сделать",two("Задача","Женской фитнес-студии нужен был сайт с характером: энергичный, женственный и при этом понятный, с программами, тренерами, тарифами и записью на пробное занятие","Как я это решила","Проанализировала целевую аудиторию и поняла, чего ждут от студии. Определила целевое действие: запись на пробное занятие. Собрала прототип и продумала путь до записи. Нарисовала дизайн в Figma: экраны, цвета, шрифты и компоненты. Собрала тёмный неоновый интерфейс вокруг одного главного действия. Сделала страницу для каждого из четырёх направлений и собрала сайт во Framer"))+
- vsec("Сложность","Что было непросто",two("Сложность","Передать силу и уверенность через тёмную неоновую эстетику и не потерять ясность пути","Что я сделала","Ограничила палитру чёрным, розовым и фиолетовым. Ввела единый крупный шрифт заглавными и повторяющиеся блоки. Так взгляд не теряется среди неона"))+
- vsec("Исследование и направление","Как я искала решение",`<div class="vel-four rv"><div class="vel-c"><b>01</b><h3>Исследование</h3><p>Я изучила, как устроены сайты фитнес-студий и велнес-брендов, как студии показывают расписание, тренеров и тарифы, и как люди записываются с телефона</p></div><div class="vel-c"><b>02</b><h3>Аудитория</h3><p>Женщины, которые ищут студию с атмосферой. Им важно увидеть тренеров, понять формат занятий и быстро записаться с телефона</p></div><div class="vel-c"><b>03</b><h3>Целевое действие</h3><p>Запись на пробное занятие. Каждый экран мягко подводит к ней, а кнопка записи всегда под рукой</p></div><div class="vel-c"><b>04</b><h3>Структура сайта</h3><p>О студии, Программы, Тренеры, Тарифы, Отзывы и запись. Четыре направления: Strength, Pilates, Functional и Sculpt, у каждого своя страница</p></div></div>`)+
- vsec("Как это сделано","От макета до живого сайта",`${X?"":`<div class="vc-steps rv"><div class="vc-step"><b>1</b><h3>Изучила и продумала</h3><p>Разобрала задачу, структуру и путь пользователя до записи</p></div><div class="vc-step"><b>2</b><h3>Нарисовала в Figma</h3><p>Спроектировала все экраны, цвета, шрифты и компоненты</p></div><div class="vc-step"><b>3</b><h3>Собрала во Framer</h3><p>Перенесла дизайн, настроила адаптивность, анимации и интерактив</p></div></div>`}${X?X.pipe:""}`)+
- vsec("Структура и UX","Иерархия и пути пользователя",`<div class="vel-tree rv"><div class="vt-top"><div class="vc-node root">Главная</div><i class="vt-ln"></i><div class="vt-main"><span>О студии</span><span class="on">Программы</span><span>Тренеры</span><span>Тарифы</span><span>Отзывы</span></div><i class="vt-ln"></i></div><div class="vt-bar"></div><div class="vt-cols"><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Strength</div><i class="vt-ar"></i><div class="vt-p"><small>Страница</small>Strength</div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Pilates</div><i class="vt-ar"></i><div class="vt-p"><small>Страница</small>Pilates</div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Functional</div><i class="vt-ar"></i><div class="vt-p"><small>Страница</small>Functional</div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Sculpt</div><i class="vt-ar"></i><div class="vt-p"><small>Страница</small>Sculpt</div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div></div></div>`)+
+ vsec("Задача","Что нужно было сделать",two("Задача","Женской фитнес-студии нужен был сайт с характером: энергичный, женственный и при этом понятный, с программами, тренерами, тарифами и записью на пробное занятие","Как я это решила","Проанализировала целевую аудиторию и поняла, чего ждут от студии. Определила целевое действие: запись на пробное занятие. Собрала прототип и продумала путь до записи. Нарисовала дизайн в Figma: экраны, цвета, шрифты и компоненты. Собрала тёмный неоновый интерфейс вокруг одного главного действия. Сделала страницу для каждого из четырёх направлений и собрала сайт во Framer",`<p>Студия работает для женщин, которые хотят заниматься в спокойной и уверенной атмосфере. Сайт должен был с первых секунд передать энергию, силу и женственность, а не выглядеть как обычное расписание занятий</p><p>Посетительница приходит выбрать направление, увидеть тренеров, понять стоимость и записаться на пробное. Поэтому нужны чёткая структура, четыре отдельные страницы направлений и заметная кнопка записи на каждом экране</p><dl class="vc-brief"><div><dt>Для кого</dt><dd>Женщины, которые хотят начать заниматься</dd></div><div><dt>Главное действие</dt><dd>Запись на пробное занятие</dd></div><div><dt>Что важно</dt><dd>Энергия и понятный путь</dd></div></dl>`))+
+ vsec("Сложность","Что было непросто",chal("Неоновый характер, который не мешает <em>дойти до записи</em>",[["drop","Цвет","Палитра только из чёрного, розового и фиолетового"],["type","Шрифт","Крупный шрифт заглавными буквами и повторяющиеся блоки"],["route","Результат","Взгляд не теряется среди неона и сразу находит путь к записи"]]))+
+ vsec("Исследование и направление","Как я искала решение",`<div class="vel-four rv"><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Исследование</h3><p>Я изучила, как устроены сайты фитнес-студий и велнес-брендов, как студии показывают расписание, тренеров и тарифы, и как люди записываются с телефона</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Аудитория</h3><p>Женщины, которые ищут студию с атмосферой. Им важно увидеть тренеров, понять формат занятий и быстро записаться с телефона</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Целевое действие</h3><p>Запись на пробное занятие. Каждый экран мягко подводит к ней, а кнопка записи всегда под рукой</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Структура сайта</h3><p>О студии, Программы, Тренеры, Тарифы, Отзывы и запись. Четыре направления: Strength, Pilates, Functional и Sculpt, у каждого своя страница</p></div></div>`)+
+ vsec("Как это сделано","От макета до живого сайта",`${X?"":`<div class="vc-steps rv"><div class="vc-step"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Сделала анализ сайта</h3><p>Разобрала задачу, структуру и путь пользователя до записи</p></div><div class="vc-step"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Нарисовала в Figma</h3><p>Спроектировала все экраны, цвета, шрифты и компоненты</p></div><div class="vc-step"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Собрала во Framer</h3><p>Перенесла дизайн, настроила адаптивность, анимации и интерактив</p></div></div>`}${X?X.pipe:""}`)+
+ vsec("Структура и UX","Иерархия и пути пользователя",`${tnote([["Главная","Посетитель попадает на главную страницу и видит меню"],["Программы","Выбирает направление: Strength, Pilates, Functional или Sculpt"],["Страница программы","Читает про занятия выбранного направления"],["Запись на пробное","Главное действие сайта: нажимает кнопку и записывается"]])}<div class="vel-tree rv"><div class="vt-top"><div class="vt-home"><b class="vt-hl">Главная страница сайта</b><div class="vt-site"><img src="assets/velora-hero.jpg" alt="Главная страница сайта"></div></div><i class="vt-ln"></i><p class="vt-cap">Меню сайта: из него посетитель выбирает раздел</p><div class="vt-main"><span>О студии</span><span class="on">Программы</span><span>Тренеры</span><span>Тарифы</span><span>Отзывы</span></div><i class="vt-ln"></i></div><p class="vt-cap">Из выбранного раздела он переходит на отдельные страницы: читает подробности и записывается</p><div class="vt-bar"></div><div class="vt-cols"><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Strength</div><i class="vt-ar"></i><div class="vt-p"><small>Отдельная страница</small>Strength<em>Подробности и фото</em></div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Pilates</div><i class="vt-ar"></i><div class="vt-p"><small>Отдельная страница</small>Pilates<em>Подробности и фото</em></div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Functional</div><i class="vt-ar"></i><div class="vt-p"><small>Отдельная страница</small>Functional<em>Подробности и фото</em></div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div><div class="vt-col"><i class="vt-in"></i><div class="vt-d">Sculpt</div><i class="vt-ar"></i><div class="vt-p"><small>Отдельная страница</small>Sculpt<em>Подробности и фото</em></div><i class="vt-ar"></i><div class="vt-go">Запись на пробное</div></div></div></div>`)+
  vsec("Визуальный стиль","Цвет и шрифт",`<div class="vc-pal rv"><div class="vc-sw" style="background:#050207">Чёрный<small>#050207</small></div><div class="vc-sw" style="background:#ff5fc4;color:#1a0a1c">Розовый неон<small>#FF5FC4</small></div><div class="vc-sw" style="background:#8b3cff">Фиолетовый неон<small>#8B3CFF</small></div><div class="vc-sw" style="background:#fff;color:#111">Белый<small>#FFFFFF</small></div></div><div class="vc-type rv"><div class="aa">Aa</div><div>Montserrat, заглавные,<br><em>крупные акценты</em><small class="vel-gl">ABCDEFGHIJKLM<br>АБВГДЕЖЗИКЛМН<br>0123456789</small></div></div>`)+
  `<section class="vc-sec"><div class="wrap"><div class="rv"><span class="vc-eb">Дизайн</span><h2>Ключевые экраны</h2></div>${devTrio("assets/velora-hero.jpg",phoneVM(VM))}</div></section>`+
- vsec("Анимации и детали","Движение, которое ведёт",`<div class="vc-anim rv">${X?X.anim:anim.map(a=>`<div class="vc-ac"><div class="demo">${a[1]}</div><div class="txt"><h3>${a[0]}</h3><p>${a[2]}</p></div></div>`).join("")}</div>`)+
- vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo"><div class="vo-ring r1"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-ring r2"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-ring r3"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Framer</span></div></div><div class="vel-rt rv"><p class="vel-big">Полноценный сайт студии: от анализа аудитории и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><b>01</b><div><h3>Один понятный путь</h3><p>От первого экрана до записи на пробное занятие или покупки тарифа</p></div></li><li><b>02</b><div><h3>Четыре направления</h3><p>У каждого своя страница и единая структура</p></div></li><li><b>03</b><div><h3>Узнаваемый стиль</h3><p>Чёрный фон, розовый и фиолетовый свет и крупный шрифт заглавными</p></div></li><li><b>04</b><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, анимации и интерактив во Framer</p></div></li></ul></div></div>`,"vel-ressec")+
+ vsec("Анимации и детали","Как оживает интерфейс",`<div class="vc-anim rv">${X?X.anim:anim.map(a=>`<div class="vc-ac"><div class="demo">${a[1]}</div><div class="txt"><h3>${a[0]}</h3><p>${a[2]}</p></div></div>`).join("")}</div>`)+
+ vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo"><div class="vo-ring r1"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-ring r2"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-ring r3"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Framer</span></div></div><div class="vel-rt rv"><p class="vel-big">Полноценный сайт студии: от анализа аудитории и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><div><h3>Один понятный путь</h3><p>От первого экрана до записи на пробное занятие или покупки тарифа</p></div></li><li><div><h3>Четыре направления</h3><p>У каждого своя страница и единая структура</p></div></li><li><div><h3>Узнаваемый стиль</h3><p>Чёрный фон, розовый и фиолетовый свет и крупный шрифт заглавными</p></div></li><li><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, анимации и интерактив во Framer</p></div></li></ul></div></div>`,"vel-ressec")+
  `<div class="wrap"><a class="next rv" href="#case-${nx.k}" style="color:#fff"><span class="eyebrow" style="color:#ff5fc4">Следующий проект</span><h2 style="color:#fff">${nx.n} →</h2></a></div></div>`;
 };
 function fitPH(){document.querySelectorAll(".sc img[data-y]").forEach(im=>{const w=im.parentNode.clientWidth;if(w)im.style.transform="translateY(-"+(im.dataset.y*w/390)+"px)"})}
@@ -1934,52 +2627,52 @@ const altCase=(p,nx)=>{
  const phs=[[0,"Главный экран"],[1064,"Всё начинается с диалога"],[2358,"Помощь для всей семьи"],[3640,"Спокойствие на каждом этапе"],[4650,"Команда врачей"],[6420,"Подвал и контакты"]];
  const reelItems=`<div class="vel-ri wide"><div class="vs-cap">Главный экран · компьютер</div><div class="vc-shot"><img src="assets/altay-dent.jpg" alt=""></div></div>`+phs.map(a=>`<div class="vel-ri"><div class="vs-cap">${a[1]}</div><div class="vc-ph"><div class="pn"><div class="sc"><img src="assets/altay-dent-m.jpg" alt="" data-y="${a[0]}"></div><div class="isl"></div></div></div></div>`).join("");
  const mock=k=>k==="live"?`<div class="vp-mk live"><img src="assets/altay-dent.jpg" alt=""></div>`:`<div class="vp-mk ${k}"><i class="nv"></i><i class="h1"></i><i class="h2"></i><i class="tx"></i><i class="b1"></i><i class="b2"></i><i class="ob"></i>${k==="wire"?"<u></u>":""}</div>`;
- const st=(cap,k,txt,n,h,sp)=>`<div class="vp-st"><div class="vp-cap">${cap}</div>${mock(k)}<p>${txt}</p><div class="vel-stp"><b>${n}</b><h3>${h}</h3><p>${sp}</p></div></div>`;
+ const st=(cap,k,txt,n,h,sp)=>`<div class="vp-st"><div class="vp-cap">${cap}</div>${mock(k)}<p>${txt}</p><div class="vel-stp"><b class="stg">${["Анализ","Дизайн","Сборка"][n-1]}</b><h3>${h}</h3><p>${sp}</p></div></div>`;
  const ar='<div class="vp-ar"><i></i></div>';
- const pipe=`<div class="vp-pipe rv">`+st("Figma · каркас","wire","Сначала структура: где заголовок, кнопка записи и фотография",1,"Изучила и придумала","Разобрала клинику, услуги и врачей, придумала структуру и путь пациента до записи")+ar+st("Figma · дизайн","styled","Затем цвет, шрифт, мягкий свет и состояния кнопок",2,"Нарисовала в Figma","Спроектировала все экраны, цвета, шрифты и компоненты")+ar+st("Replit · живой сайт","live","В конце сборка: адаптивность, анимации и рабочая навигация",3,"Собрала в Replit","Довела сайт до рабочего состояния и опубликовала")+`</div>`;
- const col=d=>`<div class="vt-col"><i class="vt-in"></i><div class="vt-d">${d}</div><i class="vt-ar"></i><div class="vt-p"><small>Страница</small>${d}</div><i class="vt-ar"></i><div class="vt-go">Запись на приём</div></div>`;
- const tree=`<div class="vel-tree rv"><div class="vt-top"><div class="vc-node root">Главная</div><i class="vt-ln"></i><div class="vt-main"><span>О клинике</span><span class="on">Услуги</span><span>Комфорт</span><span>Команда</span><span>Контакты</span></div><i class="vt-ln"></i></div><div class="vt-bar" style="width:calc(66.667% + 13px)"></div><div class="vt-cols" style="grid-template-columns:repeat(3,1fr)">${["Лечение зубов","Детская стоматология","Профилактика"].map(col).join("")}</div></div>`;
+ const pipe=`<div class="vp-pipe rv">`+st("Прототип · Figma","wire","Прототип: только структура, без цвета и деталей. Здесь видно, где заголовок, кнопка записи и фотография",1,"Сделала анализ сайта","Разобрала клинику, услуги и врачей, придумала структуру и путь пациента до записи")+ar+st("Дизайн · Figma","styled","Дизайн: добавлены цвет, шрифт, мягкий свет и состояния кнопок",2,"Нарисовала в Figma","Спроектировала все экраны, цвета, шрифты и компоненты")+ar+st("Готовый сайт · Replit","live","Готовый сайт: собран и работает, с адаптивностью, анимации и рабочая навигация",3,"Собрала в Replit","Довела сайт до рабочего состояния и опубликовала")+`</div>`;
+ const col=d=>`<div class="vt-col"><i class="vt-in"></i><div class="vt-d">${d}</div><i class="vt-ar"></i><div class="vt-p"><small>Отдельная страница</small>${d}<em>Подробности и фото</em></div><i class="vt-ar"></i><div class="vt-go">Запись на приём</div></div>`;
+ const tree=`${tnote([["Главная","Посетитель попадает на главную страницу и видит меню"],["Услуги","Выбирает направление: лечение зубов, детская стоматология или профилактика"],["Страница услуги","Читает, как проходит приём по выбранной услуге"],["Запись на приём","Главное действие сайта: нажимает кнопку и записывается"]])}<div class="vel-tree rv"><div class="vt-top"><div class="vt-home"><b class="vt-hl">Главная страница сайта</b><div class="vt-site"><img src="assets/altay-dent.jpg" alt="Главная страница сайта"></div></div><i class="vt-ln"></i><p class="vt-cap">Меню сайта: из него посетитель выбирает раздел</p><div class="vt-main"><span>О клинике</span><span class="on">Услуги</span><span>Комфорт</span><span>Команда</span><span>Контакты</span></div><i class="vt-ln"></i></div><p class="vt-cap">Из выбранного раздела он переходит на отдельные страницы: читает подробности и записывается</p><div class="vt-bar" style="width:calc(66.667% + 13px)"></div><div class="vt-cols" style="grid-template-columns:repeat(3,1fr)">${["Лечение зубов","Детская стоматология","Профилактика"].map(col).join("")}</div></div>`;
  const ring=r=>`<div class="vo-ring ${r}"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div>`;
  const demo=[["Мягкое появление блоков",`<div class="fu fade-demo"><span></span><span></span><span></span></div>`,"Блоки, фотографии и карточки плавно проявляются при прокрутке, поэтому страница читается спокойно и по порядку"],
   ["Орбиты вокруг зуба",`<div class="vo" style="--s:150px"><div class="vo-ring r1"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-ring r3"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div><div class="vo-core"></div></div>`,"Тонкие орбиты вокруг зуба стали фирменным образом сайта и повторяются на первом экране и в блоке о комфорте"],
   ["Плавные переходы",`<div class="slide-demo"><span></span><span></span><span></span></div>`,"Все элементы двигаются мягко и без рывков, чтобы не пугать пациента и не отвлекать от главного: записи на приём"]];
  return `<div class="vc alt vel">
- <section class="vc-hero"><div class="vc-bub">${bub([[520,-160,-140],[360,1000,300,6],[240,640,500,11],[180,1180,40,3]])}</div><div class="wrap"><div class="rv"><span class="vc-eb">Кейс 02</span><h1>${p.n}</h1><div class="vc-meta"><div><span>Сфера</span>${p.f}</div><div><span>Тип</span>${p.t}</div><div><span>Инструменты</span>Figma, Replit</div><div><span>Год</span>2026</div></div><a class="vc-open" href="${p.u}" target="_blank" rel="noopener">Открыть сайт ↗</a></div><div class="vc-orbwrap">${vOrb2(["Взрослые","Дети","Профилактика","Забота"])}</div></div></section>`+
+ <section class="vc-hero"><div class="vc-bub">${bub([[520,-160,-140],[360,1000,300,6],[240,640,500,11],[180,1180,40,3]])}</div><div class="wrap"><div class="rv"><span class="vc-eb">Кейс 02</span><h1>${p.n}</h1><div class="vc-meta"><div><span>Сфера</span>${p.f}</div><div><span>Тип</span>${p.t}</div><div><span>Инструменты</span>Figma, Replit</div><div><span>Год</span>2026</div></div><a class="vc-open" href="${p.u}" target="_blank" rel="noopener">Открыть сайт ↗</a></div><div class="vc-orbwrap">${vOrb2(["Взрослые","Дети","Профилактика","Забота"]).replace('<div class="vo2-core"></div>',toothHTML)}</div></div></section>`+
  vsec("Обзор","О сайте",`<div class="vel-about rv"><div><p class="vel-lead">Сайт семейной стоматологии в Астане. Спокойный и понятный: помогает пациентам разобраться в услугах, познакомиться с врачами и записаться на приём</p><p class="vel-sub">Altay Dent про заботу и доверие. Сайт передаёт это мягким голубым светом, живыми фотографиями и простым языком, а каждый экран ведёт к записи на приём</p><div class="vel-tags"><span>Figma</span><span>Replit</span><span>Светлая тема</span><span>Голубая палитра</span><span>Адаптив</span></div></div><div class="vel-stats"><div><b>5</b><span>разделов сайта</span></div><div><b>3</b><span>направления услуг</span></div><div><b>1</b><span>главное действие</span></div><div><b>3</b><span>размера экрана</span></div></div></div><div class="vc-shot rv" style="margin-top:56px"><img src="assets/altay-dent.jpg" alt=""></div>`)+
- vsec("Задача","Что нужно было сделать",two("Задача","Семейной стоматологии в Астане нужен был сайт, который снижает тревогу пациентов и помогает легко разобраться в услугах и врачах","Как я это решила","Проанализировала пациентов и поняла, чего они боятся и чего ждут от клиники. Определила целевое действие: запись на приём. Собрала прототип и продумала путь пациента. Нарисовала дизайн в Figma: экраны, цвета, шрифты и компоненты. Собрала спокойный голубой интерфейс с понятным планом лечения. Добавила шаги визита, разделы про комфорт и врачей и собрала сайт в Replit"))+
- vsec("Сложность","Что было непросто",two("Сложность","Просто рассказать об услугах и вызвать доверие без холодной клинической эстетики","Что я сделала","Использовала мягкие голубые тона и живые фотографии врачей и кабинета. Объяснила всё простым языком. Построила путь от первого вопроса до записи"))+
- vsec("Исследование и направление","Как я искала решение",`<div class="vel-four rv"><div class="vel-c"><b>01</b><h3>Исследование</h3><p>Сначала я изучила всё, что нужно знать о клинике: информацию о стоматологии, услуги для взрослых и детей, команду врачей, условия комфорта и контакты</p></div><div class="vel-c"><b>02</b><h3>Аудитория</h3><p>Взрослые и родители с детьми. Им важно, чтобы было спокойно, понятно и без пугающих формулировок</p></div><div class="vel-c"><b>03</b><h3>Целевое действие</h3><p>Запись на приём. Заметная кнопка записи всегда под рукой, а все разделы мягко подводят к ней</p></div><div class="vel-c"><b>04</b><h3>Структура и айдентика</h3><p>О клинике, Услуги, Комфорт, Команда, Контакты. Спокойная голубая палитра и чистый шрифт Montserrat</p></div></div>`)+
+ vsec("Задача","Что нужно было сделать",two("Задача","Семейной стоматологии в Астане нужен был сайт, который снижает тревогу пациентов и помогает легко разобраться в услугах и врачах","Как я это решила","Проанализировала пациентов и поняла, чего они боятся и чего ждут от клиники. Определила целевое действие: запись на приём. Собрала прототип и продумала путь пациента. Нарисовала дизайн в Figma: экраны, цвета, шрифты и компоненты. Собрала спокойный голубой интерфейс с понятным планом лечения. Добавила шаги визита, разделы про комфорт и врачей и собрала сайт в Replit",`<p>Многие откладывают визит к стоматологу из-за страха и непонятных цен. Поэтому сайт должен был не просто перечислить услуги, а сразу показать, что здесь спокойно и по-доброму</p><p>Родителям важно быстро найти лечение для ребёнка, взрослым понять, как проходит приём и кто их будет лечить. С первого экрана должно быть ясно, куда нажать и что будет дальше</p><dl class="vc-brief"><div><dt>Для кого</dt><dd>Взрослые и дети</dd></div><div><dt>Главное действие</dt><dd>Запись на приём</dd></div><div><dt>Что важно</dt><dd>Доверие и ясность</dd></div></dl>`))+
+ vsec("Сложность","Что было непросто",chal("Говорить о лечении тепло и просто, <em>без холодной клиники</em>",[["image","Цвет и фото","Мягкие голубые тона и живые фотографии врачей и кабинета"],["chat","Язык","Всё объяснено простым языком, без сложных терминов"],["route","Путь","От первого вопроса до записи на приём без лишних шагов"]]))+
+ vsec("Исследование и направление","Как я искала решение",`<div class="vel-four rv"><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Исследование</h3><p>Сначала я изучила всё, что нужно знать о клинике: информацию о стоматологии, услуги для взрослых и детей, команду врачей, условия комфорта и контакты</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Аудитория</h3><p>Взрослые и родители с детьми. Им важно, чтобы было спокойно, понятно и без пугающих формулировок</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Целевое действие</h3><p>Запись на приём. Заметная кнопка записи всегда под рукой, а все разделы мягко подводят к ней</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Структура и айдентика</h3><p>О клинике, Услуги, Комфорт, Команда, Контакты. Спокойная голубая палитра и чистый шрифт Montserrat</p></div></div>`)+
  vsec("Как это сделано","От макета до живого сайта",pipe)+
  vsec("Структура и UX","Иерархия и пути пациента",tree)+
  vsec("Визуальный стиль","Цвет и шрифт",`<div class="vc-pal rv"><div class="vc-sw" style="background:#fff;color:#1d2b3a">Белый<small>#FFFFFF</small></div><div class="vc-sw" style="background:#e4f1fa;color:#1d2b3a">Светло-голубой<small>#E4F1FA</small></div><div class="vc-sw" style="background:#2186c8;color:#fff">Голубой<small>#2186C8</small></div><div class="vc-sw" style="background:#253746;color:#fff">Тёмно-синий<small>#253746</small></div></div><div class="vc-type rv"><div class="aa" style="color:#2186c8">Aa</div><div>Montserrat,<br><em>спокойные заголовки</em><small class="vel-gl">ABCDEFGHIJKLM<br>АБВГДЕЖЗИКЛМН<br>0123456789</small></div></div>`)+
- `<section class="vc-sec"><div class="wrap"><div class="rv"><span class="vc-eb">Дизайн</span><h2>Ключевые экраны</h2></div>${devTrio("assets/altay-dent.jpg",`<div class="pn"><div class="sc"><img src="assets/altay-dent-m.jpg" alt=""></div><div class="isl"></div></div>`)}</div></section>`+
+ `<section class="vc-sec"><div class="wrap"><div class="rv"><span class="vc-eb">Дизайн</span><h2>Ключевые экраны</h2></div>${devTrio("assets/altay-dent.jpg",`<div class="pn"><div class="sc"><img src="assets/altay-dent-m.jpg" alt=""></div><div class="isl"></div></div>`,1.895)}</div></section>`+
  vsec("Анимации и детали","Мягкое появление и отклик",`<p class="rv" style="margin-bottom:34px">Мягкое появление блоков, плавные переходы и орбиты, которые направляют и не отвлекают</p><div class="vc-anim rv">${demo.map(a=>`<div class="vc-ac"><div class="demo">${a[1]}</div><div class="txt"><h3>${a[0]}</h3><p>${a[2]}</p></div></div>`).join("")}</div>`)+
- vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo">${ring("r1")}${ring("r2")}${ring("r3")}<div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Replit</span></div></div><div class="vel-rt2 rv"><p class="vel-big">Полноценный сайт клиники: от изучения пациентов и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><b>01</b><div><h3>Один понятный путь</h3><p>От первого вопроса до записи на приём</p></div></li><li><b>02</b><div><h3>Услуги и врачи на виду</h3><p>Лечение, детская стоматология и профилактика объяснены простым языком</p></div></li><li><b>03</b><div><h3>Спокойный стиль</h3><p>Мягкий голубой цвет, живые фотографии и много воздуха</p></div></li><li><b>04</b><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, анимации и интерактив в Replit</p></div></li></ul></div></div>`,"vel-ressec")+
+ vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo">${ring("r1")}${ring("r2")}${ring("r3")}<div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Replit</span></div></div><div class="vel-rt2 rv"><p class="vel-big">Полноценный сайт клиники: от изучения пациентов и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><div><h3>Один понятный путь</h3><p>От первого вопроса до записи на приём</p></div></li><li><div><h3>Услуги и врачи на виду</h3><p>Лечение, детская стоматология и профилактика объяснены простым языком</p></div></li><li><div><h3>Спокойный стиль</h3><p>Мягкий голубой цвет, живые фотографии и много воздуха</p></div></li><li><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, анимации и интерактив в Replit</p></div></li></ul></div></div>`,"vel-ressec")+
  `<div class="wrap"><a class="next rv" href="#case-${nx.k}"><span class="eyebrow">Следующий проект</span><h2 style="color:#1d2b3a">${nx.n} →</h2></a></div></div>`;
 };const meraCase=(p,nx)=>{
  const mh=`<div class="mera-ph"><div class="mph-top"><span class="mph-logo">MERÀ</span><span class="mph-bg"><i></i><i></i></span></div><div class="mph-body"><div class="mph-eb"><i></i>Место, где начинается ваш день<i></i></div><div class="mph-h">Кофейня, где утро начинается <span>с</span> <em>хорошего кофе</em></div><div class="mph-p">Аромат свежего кофе, любимые вкусы и атмосфера, в которую хочется возвращаться</div><div class="mph-b1">Найти нас</div><div class="mph-b2">Открыть меню</div><div class="mph-st"><i></i>Открыто · до 22:00</div></div></div>`; const phs=[[0,"Главный экран"],[740,"О кофейне"],[2485,"Меню"],[3725,"Фавориты"],[5665,"Почему MERÀ"],[8585,"Отзывы"],[9265,"Контакты"]];
  const reelItems=`<div class="vel-ri wide"><div class="vs-cap">Главный экран · компьютер</div><div class="vc-shot"><picture><source media="(max-width:700px)" srcset="assets/mera-pad.jpg"><img src="assets/mera.jpg" alt=""></picture></div></div>`+phs.map(a=>`<div class="vel-ri"><div class="vs-cap">${a[1]}</div><div class="vc-ph"><div class="pn"><div class="sc">${a[0]===0?mh:a[0]===9265?`<img src="assets/mera-m.jpg" alt="" style="width:94%;margin:0 auto" data-y="8723">`:`<img src="assets/mera-m.jpg" alt="" data-y="${a[0]}">`}</div><div class="isl"></div></div></div></div>`).join("");
  const mock=k=>k==="live"?`<div class="vp-mk live"><img src="assets/mera.jpg" alt=""></div>`:`<div class="vp-mk ${k}"><i class="nv"></i><i class="h1"></i><i class="h2"></i><i class="tx"></i><i class="b1"></i><i class="b2"></i><i class="ob"></i>${k==="wire"?"<u></u>":""}</div>`;
- const st=(cap,k,txt,n,h,sp)=>`<div class="vp-st"><div class="vp-cap">${cap}</div>${mock(k)}<p>${txt}</p><div class="vel-stp"><b>${n}</b><h3>${h}</h3><p>${sp}</p></div></div>`;
+ const st=(cap,k,txt,n,h,sp)=>`<div class="vp-st"><div class="vp-cap">${cap}</div>${mock(k)}<p>${txt}</p><div class="vel-stp"><b class="stg">${["Анализ","Дизайн","Сборка"][n-1]}</b><h3>${h}</h3><p>${sp}</p></div></div>`;
  const ar='<div class="vp-ar"><i></i></div>';
- const pipe=`<div class="vp-pipe rv">`+st("Figma · каркас","wire","Сначала структура: где заголовок, две главные кнопки и фотография",1,"Изучила и придумала","Разобрала, как кофейни показывают меню, адрес и атмосферу, и продумала путь гостя до маршрута")+ar+st("Figma · дизайн","styled","Затем цвет, шрифт, тёплый свет и состояния кнопок",2,"Нарисовала в Figma","Спроектировала все экраны, цвета, шрифты и компоненты")+ar+st("Vercel · живой сайт","live","В конце сборка: адаптивность, анимации и рабочая навигация",3,"Собрала с Claude Code","Написала код в VS Code с помощью Claude Code, хранила его на GitHub и опубликовала на Vercel")+`</div>`;
+ const pipe=`<div class="vp-pipe rv">`+st("Прототип · Figma","wire","Прототип: только структура, без цвета и деталей. Здесь видно, где заголовок, две главные кнопки и фотография",1,"Сделала анализ сайта","Разобрала, как кофейни показывают меню, адрес и атмосферу, и продумала путь гостя до маршрута")+ar+st("Дизайн · Figma","styled","Дизайн: добавлены цвет, шрифт, тёплый свет и состояния кнопок",2,"Нарисовала в Figma","Спроектировала все экраны, цвета, шрифты и компоненты")+ar+st("Готовый сайт · Vercel","live","Готовый сайт: собран и работает, с адаптивностью, анимации и рабочая навигация",3,"Собрала с Claude Code","Написала код в VS Code с помощью Claude Code, хранила его на GitHub и опубликовала на Vercel")+`</div>`;
  const col=(d,sm,go)=>`<div class="vt-col"><i class="vt-in"></i><div class="vt-d">${d}</div><i class="vt-ar"></i><div class="vt-p"><small>${sm}</small>${d}</div><i class="vt-ar"></i><div class="vt-go">${go}</div></div>`;
- const tree=`<div class="vel-tree rv"><div class="vt-top"><div class="vc-node root">Главная</div><i class="vt-ln"></i><div class="vt-main"><span class="on">Меню</span><span>О кофейне</span><span>Фавориты</span><span>Галерея</span><span>Отзывы</span><span>Контакты</span></div><i class="vt-ln"></i></div><div class="vt-bar" style="width:calc(66.667% + 13px)"></div><div class="vt-cols" style="grid-template-columns:repeat(3,1fr)">${col("Кофе","Раздел меню","Найти нас")}${col("Чай и матча","Раздел меню","Найти нас")}${col("Другие напитки","Раздел меню","Найти нас")}</div></div>`;
+ const tree=`${tnote([["Главная","Гость попадает на главную страницу и видит меню"],["Меню","Выбирает раздел: кофе, чай и матча или другие напитки"],["Страница раздела","Смотрит напитки выбранного раздела"],["Найти нас","Главное действие сайта: находит адрес и приходит в кофейню"]])}<div class="vel-tree rv"><div class="vt-top"><div class="vt-home"><b class="vt-hl">Главная страница сайта</b><div class="vt-site"><img src="assets/mera.jpg" alt="Главная страница сайта"></div></div><i class="vt-ln"></i><p class="vt-cap">Меню сайта: из него посетитель выбирает раздел</p><div class="vt-main"><span class="on">Меню</span><span>О кофейне</span><span>Фавориты</span><span>Галерея</span><span>Отзывы</span><span>Контакты</span></div><i class="vt-ln"></i></div><p class="vt-cap">Из выбранного раздела он переходит на отдельные страницы: читает подробности и записывается</p><div class="vt-bar" style="width:calc(66.667% + 13px)"></div><div class="vt-cols" style="grid-template-columns:repeat(3,1fr)">${col("Кофе","Раздел меню","Найти нас")}${col("Чай и матча","Раздел меню","Найти нас")}${col("Другие напитки","Раздел меню","Найти нас")}</div></div>`;
  const ring=r=>`<div class="vo-ring ${r}"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg></div>`;
  const demo=[["Мягкое появление блоков",`<div class="fu fade-demo"><span></span><span></span><span></span></div>`,"Фотографии, карточки меню и отзывы плавно проявляются при прокрутке, поэтому страница читается спокойно и по порядку"],
   ["Плавные переходы",`<div class="slide-demo"><span></span><span></span><span></span></div>`,"Все элементы двигаются мягко и без рывков, чтобы не нарушать ощущение уюта и не отвлекать от главного: меню и адреса"]];
  return `<div class="vc mera vel">
  <section class="vc-hero"><div class="vc-bub">${bub([[520,-160,-140],[360,1000,300,6],[240,640,500,11],[180,1180,40,3]])}</div><div class="wrap"><div class="rv"><span class="vc-eb">Кейс 03</span><h1>${p.n}</h1><div class="vc-meta"><div><span>Сфера</span>${p.f}</div><div><span>Тип</span>${p.t}</div><div><span>Инструменты</span>Figma, Claude Code, Vercel</div><div><span>Год</span>2026</div></div><a class="vc-open" href="${p.u}" target="_blank" rel="noopener">Открыть сайт ↗</a></div><div class="vc-orbwrap">${vOrb2(["Меню","Фавориты","Галерея","Отзывы"])}</div></div></section>`+
  vsec("Обзор","О сайте",`<div class="vel-about rv"><div><p class="vel-lead">Сайт кофейни MERÀ на Пушкина 45 в Астане. Тёплый и уютный: помогает гостям быстро найти меню, адрес и акции</p><p class="vel-sub">MERÀ про паузу среди большого города. Сайт передаёт это фотографиями, изящным антиквенным шрифтом и тёплыми медными акцентами, а главное, меню и адрес, всегда в один клик</p><div class="vel-tags"><span>Figma</span><span>Claude Code</span><span>VS Code</span><span>Vercel</span><span>Тёмный первый экран</span></div></div><div class="vel-stats"><div><b>6</b><span>разделов сайта</span></div><div><b>3</b><span>любимые позиции</span></div><div><b>2</b><span>кнопки на первом экране</span></div><div><b>3</b><span>размера экрана</span></div></div></div><div class="vc-shot rv" style="margin-top:56px"><picture><source media="(max-width:700px)" srcset="assets/mera-pad.jpg"><img src="assets/mera.jpg" alt=""></picture></div>`)+
- vsec("Задача","Что нужно было сделать",two("Задача","Кофейне нужен был сайт, который передаёт уют и помогает гостям быстро найти меню, адрес и акции","Как я это решила","Проанализировала гостей и поняла, что они ищут: меню, адрес и атмосферу. Определила главное: меню и адрес должны быть в один клик. Собрала прототип и продумала путь от первого экрана до маршрута. Нарисовала дизайн в Figma: экраны, цвета, шрифты и компоненты. Собрала тёмный фотографический первый экран и тёплые разделы с медными акцентами. Написала код с помощью Claude Code в VS Code, хранила его на GitHub и опубликовала на Vercel"))+
- vsec("Сложность","Что было непросто",two("Сложность","Сохранить тёплую атмосферу и сделать главное, меню и адрес, доступными в один клик","Что я сделала","Сделала тёмный фотографический первый экран с двумя главными кнопками. Подобрала изящный антиквенный шрифт и тёплые медные акценты. Вынесла меню, фаворитов и контакты в отдельные понятные разделы"))+
- vsec("Исследование и направление","Как я искала решение",`<div class="vel-four rv"><div class="vel-c"><b>01</b><h3>Исследование</h3><p>Я изучила, как кофейни показывают меню, атмосферу и адрес и как гости ищут место для кофе с телефона</p></div><div class="vel-c"><b>02</b><h3>Аудитория</h3><p>Те, кто ищет уютное место для кофе, работы или встречи. Им важно быстро увидеть меню, цены и понять, как добраться</p></div><div class="vel-c"><b>03</b><h3>Целевое действие</h3><p>Найти кофейню: открыть меню или построить маршрут. Обе кнопки видны уже на первом экране</p></div><div class="vel-c"><b>04</b><h3>Структура и айдентика</h3><p>Меню, О кофейне, Фавориты, Галерея, Отзывы, Контакты. Тёплые бежевые тона, медь и изящная антиква</p></div></div>`)+
+ vsec("Задача","Что нужно было сделать",two("Задача","Кофейне нужен был сайт, который передаёт уют и помогает гостям быстро найти меню, адрес и акции","Как я это решила","Проанализировала гостей и поняла, что они ищут: меню, адрес и атмосферу. Определила главное: меню и адрес должны быть в один клик. Собрала прототип и продумала путь от первого экрана до маршрута. Нарисовала дизайн в Figma: экраны, цвета, шрифты и компоненты. Собрала тёмный фотографический первый экран и тёплые разделы с медными акцентами. Написала код с помощью Claude Code в VS Code, хранила его на GitHub и опубликовала на Vercel",`<p>Кофейня живёт атмосферой, и сайт должен передавать её ещё до первого визита. Гость за пару секунд должен почувствовать тепло, уют и вкус этого места, а не увидеть сухой список напитков</p><p>Человек заходит на сайт с телефона по пути: посмотреть меню, узнать адрес, понять, что сегодня по акции. Поэтому всё главное лежит на виду и в один клик, без лишнего поиска</p><dl class="vc-brief"><div><dt>Для кого</dt><dd>Гости кофейни</dd></div><div><dt>Главное действие</dt><dd>Найти адрес и прийти</dd></div><div><dt>Что важно</dt><dd>Уют и скорость</dd></div></dl>`))+
+ vsec("Сложность","Что было непросто",chal("Уют кофейни и всё важное <em>в один клик</em>: меню, адрес, контакты",[["screen","Первый экран","Тёмный фотографический экран с двумя главными кнопками"],["type","Шрифт и цвет","Изящная антиква и тёплые медные акценты"],["grid","Разделы","Меню, фавориты и контакты вынесены в отдельные понятные разделы"]]))+
+ vsec("Исследование и направление","Как я искала решение",`<div class="vel-four rv"><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Исследование</h3><p>Я изучила, как кофейни показывают меню, атмосферу и адрес и как гости ищут место для кофе с телефона</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Аудитория</h3><p>Те, кто ищет уютное место для кофе, работы или встречи. Им важно быстро увидеть меню, цены и понять, как добраться</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Целевое действие</h3><p>Найти кофейню: открыть меню или построить маршрут. Обе кнопки видны уже на первом экране</p></div><div class="vel-c"><b class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b><h3>Структура и айдентика</h3><p>Меню, О кофейне, Фавориты, Галерея, Отзывы, Контакты. Тёплые бежевые тона, медь и изящная антиква</p></div></div>`)+
  vsec("Как это сделано","От макета до живого сайта",pipe)+
  vsec("Структура и UX","Иерархия и пути гостя",tree)+
  vsec("Визуальный стиль","Цвет и шрифт",`<div class="vc-pal rv"><div class="vc-sw" style="background:#120d0a;color:#f6efe4">Эспрессо<small>#120D0A</small></div><div class="vc-sw" style="background:#e9dcc8;color:#2a1d16">Бежевый<small>#E9DCC8</small></div><div class="vc-sw" style="background:#9a6a50;color:#fff">Какао<small>#9A6A50</small></div><div class="vc-sw" style="background:#e3c79b;color:#2a1d16">Золотистый<small>#E3C79B</small></div></div><div class="vc-type rv"><div class="aa" style="color:#7b5240">Aa</div><div>Антиква для заголовков,<br><em>гротеск для текста</em><small class="vel-gl">ABCDEFGHIJKLM<br>АБВГДЕЖЗИКЛМН<br>0123456789</small></div></div>`)+
- `<section class="vc-sec"><div class="wrap"><div class="rv"><span class="vc-eb">Дизайн</span><h2>Ключевые экраны</h2></div>${devTrio("assets/mera.jpg",`<div class="pn"><div class="sc">${mh}</div><div class="isl"></div></div>`)}</div></section>`+
+ `<section class="vc-sec"><div class="wrap"><div class="rv"><span class="vc-eb">Дизайн</span><h2>Ключевые экраны</h2></div>${devTrio("assets/mera.jpg",`<div class="pn"><div class="sc">${mh}</div><div class="isl"></div></div>`,1.6)}</div></section>`+
  vsec("Анимации и детали","Мягкое появление и переходы",`<p class="rv" style="margin-bottom:34px">Мягкое появление блоков и плавные переходы, которые направляют и не отвлекают</p><div class="vc-anim rv">${demo.map(a=>`<div class="vc-ac"><div class="demo">${a[1]}</div><div class="txt"><h3>${a[0]}</h3><p>${a[2]}</p></div></div>`).join("")}</div>`)+
- vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo">${ring("r1")}${ring("r2")}${ring("r3")}<div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Vercel</span></div></div><div class="vel-rt2 rv"><p class="vel-big">Полноценный сайт кофейни: от изучения гостей и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><b>01</b><div><h3>Меню и адрес в один клик</h3><p>Две главные кнопки видны уже на первом экране</p></div></li><li><b>02</b><div><h3>Тёплая атмосфера</h3><p>Живые фотографии, изящная антиква и медные акценты</p></div></li><li><b>03</b><div><h3>Понятные разделы</h3><p>Меню, О кофейне, Фавориты, Галерея, Отзывы и Контакты</p></div></li><li><b>04</b><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, код на GitHub, публикация на Vercel</p></div></li></ul></div></div>`,"vel-ressec")+
+ vsec("Результат","Что получилось",`${bub([[420,-120,-60],[300,1000,260,6]])}<div class="vel-res"><div class="vel-orbbox rv"><i class="vel-g"></i><div class="vo">${ring("r1")}${ring("r2")}${ring("r3")}<div class="vo-core"></div></div><div class="vel-o" style="--d:26s;inset:2%"><span>UX</span></div><div class="vel-o" style="--d:34s;inset:9%;animation-direction:reverse"><span>UI</span></div><div class="vel-o" style="--d:22s;inset:16%"><span>Figma</span></div><div class="vel-o" style="--d:40s;inset:-4%;animation-direction:reverse"><span>Vercel</span></div></div><div class="vel-rt2 rv"><p class="vel-big">Полноценный сайт кофейни: от изучения гостей и структуры до айдентики, адаптива и анимаций</p><ul class="vel-rl"><li><div><h3>Меню и адрес в один клик</h3><p>Две главные кнопки видны уже на первом экране</p></div></li><li><div><h3>Тёплая атмосфера</h3><p>Живые фотографии, изящная антиква и медные акценты</p></div></li><li><div><h3>Понятные разделы</h3><p>Меню, О кофейне, Фавориты, Галерея, Отзывы и Контакты</p></div></li><li><div><h3>Живой сайт</h3><p>Адаптив под компьютер, планшет и телефон, код на GitHub, публикация на Vercel</p></div></li></ul></div></div>`,"vel-ressec")+
  `<div class="wrap"><a class="next rv" href="#case-${nx.k}"><span class="eyebrow">Следующий проект</span><h2 style="color:#2a1d16">${nx.n} →</h2></a></div></div>`;
 };/* ===== Velora: презентация по главам ===== */
 const velCase2=(p,nx)=>{
@@ -1997,7 +2690,7 @@ const velCase2=(p,nx)=>{
   scr("Программы",950,`<div class="vs-glow" style="left:760px;top:-40px;width:520px;height:520px;color:rgba(255,60,180,.3)"></div><div class="vs-eb" style="left:34px;top:62px">— Программы —</div><h2 style="left:34px;top:98px">Найди<br>свою <em>силу</em></h2><p style="left:34px;top:330px;width:560px">Четыре направления — один результат: сила, гибкость и уверенность в собственном теле</p><div class="vs-btn" style="left:34px;top:440px">Посмотреть программы</div><div style="left:760px;top:30px;width:460px;height:420px;display:grid;place-items:center">${vOrb2(["Strength","Pilates","Functional","Sculpt"],400)}</div>`+crop("velora-cards.jpg",21,123,1238,380,21,530,"border-radius:0")),
   scr("Тарифы",890,`<div class="vs-glow" style="left:80px;top:300px;width:520px;height:420px;color:rgba(255,50,170,.28)"></div><div class="vs-glow" style="left:700px;top:260px;width:520px;height:420px;color:rgba(120,60,255,.3)"></div><div class="vs-eb" style="left:0;width:1280px;text-align:center;top:56px">— Тарифы —</div><h2 style="left:0;width:1280px;text-align:center;top:92px">Выбери свой формат</h2>`+[["BASIC","Групповые тренировки","11 000 ₸",["Доступ ко всем групповым тренировкам","Заморозка на 7 дней"],0,80,250,520],["UNLIMITED","Безлимитные тренировки","42 000 ₸",["Все групповые тренировки","Без ограничений","Заморозка на 14 дней","Приоритетная запись"],1,470,215,590],["PERSONAL","Персональные тренировки","25 000 ₸",["Индивидуальная программа","1-на-1 с тренером","Гибкий график"],0,860,250,520]].map(a=>`<div class="vs-tar${a[4]?" hot":""}" style="left:${a[5]}px;top:${a[6]}px;width:340px;height:${a[7]}px"><div class="tg">Популярный</div><h3>${a[0]}</h3><div class="sub">${a[1]}</div><div class="pr">${a[2]}</div><hr><ul>${a[3].map(x=>`<li>${x}</li>`).join("")}</ul><div class="sel">Выбрать</div></div>`).join("")),
   scr("Запись на пробное занятие",600,`<div class="vs-bub">${bub([[520,-140,-120],[420,880,200,7],[300,420,360,12]])}</div><div class="vs-eb" style="left:0;width:1280px;text-align:center;top:110px">— Начни сегодня —</div><h2 style="left:0;width:1280px;text-align:center;top:150px;font-size:76px">Твоя сильная версия<br><em>начинается здесь</em></h2><p style="left:0;width:1280px;text-align:center;top:360px;margin:0 auto;max-width:none">Первый шаг не должен быть идеальным.<br>Он просто должен быть сделан</p><div class="vs-btn" style="left:490px;top:450px;background:none;color:#ff5fc4;width:300px;justify-content:center;padding:0;font-size:12px">Записаться на пробное занятие</div>`)];
- const anim=[["Вращающаяся орбита",`<div class="vo2" style="--s:200px"><div class="vo2-core"></div><div class="vo2-orb" style="animation-delay:-0s"><span class="vo2-chip" style="font-size:9px;padding:6px 11px;animation-delay:-0s">Pilates</span></div><div class="vo2-orb" style="animation-delay:-8.5s"><span class="vo2-chip" style="font-size:9px;padding:6px 11px;animation-delay:-8.5s">Sculpt</span></div><div class="vo2-orb" style="animation-delay:-17s"><span class="vo2-chip" style="font-size:9px;padding:6px 11px;animation-delay:-17s">Strength</span></div><div class="vo2-orb" style="animation-delay:-25.5s"><span class="vo2-chip" style="font-size:9px;padding:6px 11px;animation-delay:-25.5s">Functional</span></div></div>`,"Направления плавно плывут по орбите вокруг светящегося шара"],["Подсветка при наведении",`<div class="gl">Начать путь</div>`,"Кнопки, карточки направлений и тарифы мягко загораются розовым при наведении"],["Плывущие круги",`<i class="bb" style="width:120px;height:120px;left:20px;top:30px"></i><i class="bb" style="width:80px;height:80px;right:30px;top:90px;animation-delay:-3s"></i><i class="bb" style="width:150px;height:150px;left:70px;top:70px;animation-delay:-5s"></i>`,"Светящиеся круги медленно движутся по фону и дают ощущение глубины"],["Бегущая лента и скролл",`<div class="rvp"><div class="rvp-t"><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i><span>Отзывы</span><i>✦</i></div></div>`,"Отзывы сами текут лентой, а блоки плавно появляются при прокрутке"]];
+ const anim=[["Орбита направлений",`${vOrb2(["Pilates","Sculpt","Strength","Functional"],200)}`,"Четыре направления студии вращаются вокруг светящегося шара"],["Свет по наведению",`<div class="gl">Начать путь</div>`,"Кнопки, карточки и тарифы загораются розовым при наведении курсора"],["Плавающий фон",`<i class="bb" style="width:120px;height:120px;left:20px;top:30px"></i><i class="bb" style="width:80px;height:80px;right:30px;top:90px;animation-delay:-3s"></i><i class="bb" style="width:150px;height:150px;left:70px;top:70px;animation-delay:-5s"></i>`,"Светящиеся круги медленно дрейфуют за контентом и добавляют глубину"],["Лента отзывов",`<div class="rvp"><div class="rvp-t"><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i><b>★★★★★</b><span>Анна, 24</span><i>✦</i><b>★★★★★</b><span>Асель, 32</span><i>✦</i></div></div>`,"Отзывы клиенток бегут лентой, остальные блоки плавно появляются при прокрутке"]];
  return `<div class="vc vp">
  <section class="vp-cover"><div class="vc-bub">${bub([[520,-160,-140],[360,1000,300,6],[240,640,500,11],[180,1180,40,3]])}</div>
   <div class="vp-bigword" data-l="1">VELORA</div>
@@ -2035,7 +2728,7 @@ const velCase2=(p,nx)=>{
   <a class="next rv" href="#case-${nx.k}" style="color:#fff;margin-top:80px;display:block"><span class="eyebrow" style="color:#ff5fc4">Следующий проект</span><h2 style="color:#fff">${nx.n} →</h2></a></div></section></div>`;
 };
 /* куски презентации Velora (главы 5–7) для основной версии */
-const vpParts=(p,nx)=>{const d=document.createElement("div");d.innerHTML=velCase2(p,nx);const stp=[["Изучила и продумала","Разобрала задачу, структуру и путь пользователя до записи"],["Нарисовала в Figma","Спроектировала все экраны, цвета, шрифты и компоненты"],["Собрала во Framer","Перенесла дизайн, настроила адаптивность, анимации и интерактив"]];d.querySelectorAll(".vp-pipe .vp-st").forEach((s,i)=>s.insertAdjacentHTML("beforeend",`<div class="vel-stp"><b>${i+1}</b><h3>${stp[i][0]}</h3><p>${stp[i][1]}</p></div>`));return{pipe:d.querySelector(".vp-pipe").outerHTML,reel:d.querySelector(".vp-reel").outerHTML,anim:d.querySelector(".vc-anim").innerHTML}};
+const vpParts=(p,nx)=>{const d=document.createElement("div");d.innerHTML=velCase2(p,nx);const stp=[["Сделала анализ сайта","Разобрала задачу, структуру и путь пользователя до записи"],["Нарисовала в Figma","Спроектировала все экраны, цвета, шрифты и компоненты"],["Собрала во Framer","Перенесла дизайн, настроила адаптивность, анимации и интерактив"]];d.querySelectorAll(".vp-pipe .vp-st").forEach((s,i)=>s.insertAdjacentHTML("beforeend",`<div class="vel-stp"><b class="stg">${["Анализ","Дизайн","Сборка"][i]}</b><h3>${stp[i][0]}</h3><p>${stp[i][1]}</p></div>`));return{pipe:d.querySelector(".vp-pipe").outerHTML,reel:d.querySelector(".vp-reel").outerHTML,anim:d.querySelector(".vc-anim").innerHTML}};
 /* ===== плавные анимации кейса Velora ===== */
 const velFx=root=>{
  const h=root.querySelector(".vel .vc-hero h1");if(h&&!h.querySelector(".vl"))h.innerHTML=[...h.textContent].map((c,i)=>`<span class="vl" style="--i:${i}">${c===" "?"&nbsp;":c}</span>`).join("");
@@ -2065,7 +2758,7 @@ let velRaf=0;addEventListener("scroll",()=>{if(velRaf)return;velRaf=requestAnima
  document.title=p.n+" — Валерия Сычугова";nb($("#case"));bindScroll($("#case"));
 }
 let io;
-function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv,.st").forEach(el=>io.observe(el))}
+function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv,.st,.pst").forEach(el=>io.observe(el))}
 function route(){
  const h=location.hash.slice(1),isCase=h.startsWith("case-");
  $("#home").style.display=isCase?"none":"";$("#case").style.display=isCase?"block":"none";
@@ -2095,6 +2788,83 @@ $("#f").onsubmit=e=>{e.preventDefault();const f=e.target,ok=$("#ok");
  if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)||!f.m.value.trim()){ok.textContent="Заполните все поля и укажите корректный email.";return}
  location.href="mailto:valeriasycugova792@gmail.com?subject="+encodeURIComponent("Заявка на проект от "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.e.value);
  ok.textContent="Открываю почтовую программу…"};
-</script>
-</body>
+
+/* ===== настоящий 3D-зуб (Three.js), подгружается отдельно; пока грузится, виден запасной вариант ===== */
+let threeP=null;
+function initTooth(box){
+  if(box.dataset.t)return;box.dataset.t="1";
+  (threeP=threeP||import("https://unpkg.com/three@0.160.0/build/three.module.js")).then(THREE=>{
+    if(!box.isConnected)return;
+    const cv=document.createElement("canvas");cv.className="tooth-gl";box.appendChild(cv);
+    const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+    R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
+    const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,50);C.position.set(0,0,11.5);
+    /* свет-окружение: мягкие «софтбоксы» для бликов */
+    const env=new THREE.Scene(),g=document.createElement("canvas");g.width=8;g.height=256;const x=g.getContext("2d"),gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,"#ffffff");gr.addColorStop(.5,"#bcdcf5");gr.addColorStop(1,"#5c9fd6");x.fillStyle=gr;x.fillRect(0,0,8,256);
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(g),side:THREE.BackSide})));
+    const sb=(w,h,px,py,pz,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:THREE.DoubleSide}));m.position.set(px,py,pz);m.lookAt(0,0,0);env.add(m)};
+    sb(10,4,-8,9,8,6);sb(3,12,10,0,6,4);sb(8,3,0,-9,8,2);
+    const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(env,.02).texture;
+    /* форма зуба */
+    const k=(a,b)=>[(a-50)*.032,(62-b)*.032],sh=new THREE.Shape();
+    const seg=[[50,8],[38,2,22,4,16,18],[10,32,16,46,20,58],[23,70,22,96,30,110],[33,118,38,113,40,102],[42,90,46,72,50,72],[54,72,58,90,60,102],[62,113,67,118,70,110],[78,96,77,70,80,58],[84,46,90,32,84,18],[78,4,62,2,50,8]];
+    sh.moveTo(...k(...seg[0]));for(let i=1;i<seg.length;i++){const s=seg[i];sh.bezierCurveTo(...k(s[0],s[1]),...k(s[2],s[3]),...k(s[4],s[5]))}
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:.45,bevelEnabled:true,bevelThickness:.42,bevelSize:.24,bevelOffset:-.24,bevelSegments:20,curveSegments:64});
+    geo.center();geo.computeVertexNormals();
+    const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.28,metalness:0,clearcoat:1,clearcoatRoughness:.06,sheen:1,sheenColor:new THREE.Color(0x9fd0f5),sheenRoughness:.4,envMapIntensity:1.15});
+    const m=new THREE.Mesh(geo,mat);S.add(m);
+    S.add(new THREE.HemisphereLight(0xffffff,0x8fc2ee,1.05));
+    const L=new THREE.DirectionalLight(0xffffff,2.2);L.position.set(-3,4,5);S.add(L);
+    const L2=new THREE.DirectionalLight(0x8fd0ff,1.6);L2.position.set(4,-1,-3);S.add(L2);
+    const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+    fit();new ResizeObserver(fit).observe(box);box.classList.add("real");
+    let ry=-.5,rx=-.05,vy=0,drag=false,lx=0,ly=0,idle=0,tl=performance.now();
+    cv.style.touchAction="pan-y";cv.style.cursor="grab";
+    cv.addEventListener("pointerdown",ev=>{drag=true;lx=ev.clientX;ly=ev.clientY;vy=0;idle=0;cv.setPointerCapture(ev.pointerId);cv.style.cursor="grabbing"});
+    cv.addEventListener("pointermove",ev=>{if(!drag)return;const dx=ev.clientX-lx,dy=ev.clientY-ly;lx=ev.clientX;ly=ev.clientY;vy=dx*.012;ry+=dx*.012;rx=Math.max(-.7,Math.min(.7,rx+dy*.008));idle=0});
+    const up=()=>{drag=false;cv.style.cursor="grab"};
+    cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+    (function loop(){if(!box.isConnected){R.dispose();return}
+      const now=performance.now(),dt=Math.min((now-tl)/1000,.05);tl=now;idle+=dt;
+      if(!drag){ry+=vy;vy*=.94;if(idle>2){ry+=dt*.55;rx+=(-.05-rx)*dt*1.5}}
+      m.rotation.y=ry;m.rotation.x=rx;m.position.y=Math.sin(now/900)*.07;
+      R.render(S,C);requestAnimationFrame(loop)})();
+  }).catch(()=>{});
+}
+new MutationObserver(()=>document.querySelectorAll(".tooth3d:not([data-t])").forEach(initTooth)).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll(".tooth3d:not([data-t])").forEach(initTooth);</script>
+<script>
+/* плавное «уходящее вглубь» поведение карточек стопки в «Мой подход» */
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.pst'));if(!cards.length)return;
+ var cur=cards.map(function(){return{p:0}});var tgt=cards.map(function(){return 0});var run=false;
+ function calc(){
+  var vh=innerHeight,mob=innerWidth<=900;
+  cards.forEach(function(c,i){
+   if(mob){tgt[i]=0;ent[i]=1;return}
+   var n=cards[i+1],stop=92+i*52;
+   if(n){var nt=n.getBoundingClientRect().top,ns=92+(i+1)*52;tgt[i]=Math.max(0,Math.min(1,(vh-nt)/(vh-ns)))}else tgt[i]=0;
+   var t=c.getBoundingClientRect().top;
+   ent[i]=i===0?1:Math.max(0,Math.min(1,1-(t-stop)/(vh*.75)));
+  });
+  if(!run){run=true;requestAnimationFrame(step)}
+ }
+ var ent=cards.map(function(){return 1}),ce=cards.map(function(){return 1});
+ function step(){
+  var moving=false;
+  cards.forEach(function(c,i){
+   var d=tgt[i]-cur[i].p;
+   if(Math.abs(d)>.001){cur[i].p+=d*.12;moving=true}else cur[i].p=tgt[i];
+   var e=ent[i]-ce[i];
+   if(Math.abs(e)>.001){ce[i]+=e*.12;moving=true}else ce[i]=ent[i];
+   var p=cur[i].p,en=ce[i];
+   c.style.setProperty('--sc',(1-p*.04).toFixed(4));
+   
+   c.style.setProperty('--dim',(p*.3).toFixed(3));c.style.setProperty('--p',p.toFixed(3));
+  });
+  if(moving)requestAnimationFrame(step);else run=false;
+ }
+ addEventListener('scroll',calc,{passive:true});addEventListener('resize',calc);calc();
+})();
+</script></body>
 </html>
