@@ -2657,6 +2657,7 @@ background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(214,194,246,.0
 .vo2 .cu3d,.vel-orbbox .cu3d{position:absolute;left:19%;right:19%;top:19%;bottom:19%;width:auto;aspect-ratio:auto;z-index:2;pointer-events:auto}
 .vel-orbbox .cu3d{left:23%;right:23%;top:23%;bottom:23%}
 .vo2 .cu3d::before,.vel-orbbox .cu3d::before{inset:24%}.facts div:hover{transform:none!important;translate:none!important;box-shadow:none!important;border-color:inherit!important;filter:none!important}
+.send{display:flex;gap:12px;flex-wrap:wrap}.send .btn{flex:1 1 200px;justify-content:center;white-space:nowrap}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
@@ -2857,7 +2858,7 @@ background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(214,194,246,.0
 <div><label for="n">Имя</label><input id="n" name="n" autocomplete="name" placeholder="Как к вам обращаться" required></div>
 <div><label for="e">Email</label><input id="e" name="e" type="email" autocomplete="email" placeholder="name@mail.com" required></div>
 <div><label for="m">Проект</label><textarea id="m" name="m" placeholder="Коротко о вашей задаче…" required></textarea></div>
-<button class="btn fill" type="submit">Начать проект</button><div class="ok" id="ok" role="status"></div>
+<button class="btn fill" type="submit">Отправить</button><div class="ok" id="ok" role="status"></div>
 </form></div></div></section>
 </main>
 
@@ -3096,9 +3097,10 @@ $(".burger").onclick=e=>{const o=$("#menu").classList.toggle("open");e.target.se
 $("#f").onsubmit=e=>{e.preventDefault();const f=e.target,ok=$("#ok");
  if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)||!f.m.value.trim()){ok.textContent="Заполните все поля и укажите корректный email.";return}
  const msg="Заявка с сайта-портфолио\n\nИмя: "+f.n.value.trim()+"\nEmail: "+f.e.value.trim()+"\n\nПроект: "+f.m.value.trim();
- const w=window.open("https://t.me/Valeria18100?text="+encodeURIComponent(msg),"_blank","noopener");
- if(!w)location.href="https://t.me/Valeria18100?text="+encodeURIComponent(msg);
- ok.textContent="Открываю Telegram: нажмите «Отправить» в чате, и заявка придёт мне"};
+ const url="https://wa.me/77081910407?text="+encodeURIComponent(msg);
+ const w=window.open(url,"_blank","noopener");
+ if(!w)location.href=url;
+ ok.textContent="Открываю WhatsApp: нажмите «Отправить» в чате, и заявка придёт мне"};
 
 
 /* ===== настоящий 3D-зуб (Three.js), подгружается отдельно; пока грузится, виден запасной вариант ===== */
