@@ -2658,6 +2658,15 @@ background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(214,194,246,.0
 .vel-orbbox .cu3d{left:23%;right:23%;top:23%;bottom:23%}
 .vo2 .cu3d::before,.vel-orbbox .cu3d::before{inset:24%}.facts div:hover{transform:none!important;translate:none!important;box-shadow:none!important;border-color:inherit!important;filter:none!important}
 .send{display:flex;gap:12px;flex-wrap:wrap}.send .btn{flex:1 1 200px;justify-content:center;white-space:nowrap}
+/* мобильная версия: главный экран, лёгкие плашки и крупнее шар */
+@media(max-width:900px){
+.hero .orb{width:min(66vw,270px)!important;max-width:270px!important;margin:30px auto 6px!important}
+.hero .orb .tg{font:500 3.5cqw/1 Montserrat,sans-serif!important;letter-spacing:.04em!important;text-transform:none!important;padding:1.5cqw 3.8cqw!important;background:rgba(255,255,255,.55)!important;color:#4a3b66!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 1.6cqw 3.2cqw -1.8cqw rgba(87,62,130,.4)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .orb .tg.dk{background:rgba(66,52,92,.78)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+}
+/* кнопка в конце «Моего подхода»: без тени, чтобы не было линии на стыке экранов */
+#process .pr-end .btn,#process .pr-end .btn:hover{box-shadow:none!important}
+@media(max-width:900px){#process{padding-bottom:36px!important}}@media(max-width:900px){.hero .btns{max-width:270px!important;gap:10px!important}.hero .btns .btn{padding:14px 22px!important;font-size:15px!important;box-shadow:0 10px 22px -14px rgba(41,35,48,.5)!important}}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
