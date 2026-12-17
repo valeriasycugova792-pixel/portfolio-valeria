@@ -2852,7 +2852,7 @@ background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(214,194,246,.0
 <h2 class="rv">Мои <em>контакты</em></h2>
 <p class="lead rv" style="color:var(--ink)">Выберите удобный способ связи, отвечу в течение дня</p>
 <div class="cg">
-<div class="links rv"><a href="https://t.me/your_telegram" rel="noopener"><span>Telegram</span><span>↗</span></a><a href="mailto:valeriasycugova792@gmail.com"><span>valeriasycugova792@gmail.com</span><span>↗</span></a></div>
+<div class="links rv"><a href="https://t.me/Valeria18100" rel="noopener"><span>Telegram</span><span>↗</span></a><a href="https://e.mail.ru/compose/?to=valeriasycugova792@mail.ru&amp;subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0-%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE" target="_blank" rel="noopener"><span>valeriasycugova792@mail.ru</span><span>↗</span></a></div>
 <form id="f" class="rv" novalidate>
 <div><label for="n">Имя</label><input id="n" name="n" autocomplete="name" placeholder="Как к вам обращаться" required></div>
 <div><label for="e">Email</label><input id="e" name="e" type="email" autocomplete="email" placeholder="name@mail.com" required></div>
@@ -2865,7 +2865,7 @@ background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(214,194,246,.0
 
 <footer><div class="wrap">
 <div class="fg"><div><div class="m" style="font-size:22px">Валерия Сычугова</div><p>Веб-дизайнер и Framer-разработчик</p></div>
-<nav aria-label="Футер"><a href="#work">Кейсы</a><a href="#about">О себе</a><a href="#services">Услуги</a><a href="#contact">Контакты</a><a href="https://t.me/your_telegram" rel="noopener">Telegram</a><a href="mailto:valeriasycugova792@gmail.com">Email</a></nav></div>
+<nav aria-label="Футер"><a href="#work">Кейсы</a><a href="#about">О себе</a><a href="#services">Услуги</a><a href="#contact">Контакты</a><a href="https://t.me/Valeria18100" rel="noopener">Telegram</a><a href="https://e.mail.ru/compose/?to=valeriasycugova792@mail.ru&amp;subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0-%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE" target="_blank" rel="noopener">Email</a></nav></div>
 <div class="copy">© 2026 Валерия Сычугова</div></div></footer>
 
 <script>
@@ -3095,8 +3095,11 @@ addEventListener("hashchange",route);route();
 $(".burger").onclick=e=>{const o=$("#menu").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
 $("#f").onsubmit=e=>{e.preventDefault();const f=e.target,ok=$("#ok");
  if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)||!f.m.value.trim()){ok.textContent="Заполните все поля и укажите корректный email.";return}
- location.href="mailto:valeriasycugova792@gmail.com?subject="+encodeURIComponent("Заявка на проект от "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.e.value);
- ok.textContent="Открываю почтовую программу…"};
+ const msg="Заявка с сайта-портфолио\n\nИмя: "+f.n.value.trim()+"\nEmail: "+f.e.value.trim()+"\n\nПроект: "+f.m.value.trim();
+ const w=window.open("https://t.me/Valeria18100?text="+encodeURIComponent(msg),"_blank","noopener");
+ if(!w)location.href="https://t.me/Valeria18100?text="+encodeURIComponent(msg);
+ ok.textContent="Открываю Telegram: нажмите «Отправить» в чате, и заявка придёт мне"};
+
 
 /* ===== настоящий 3D-зуб (Three.js), подгружается отдельно; пока грузится, виден запасной вариант ===== */
 let threeP=null;
