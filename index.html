@@ -2391,7 +2391,7 @@ body{font-weight:500}
 }/* ===== Телефон, «Кейсы работ»: название + сфера вместе, описание отдельно ===== */
 @media(max-width:900px){
  .works{gap:0!important}
- .w{gap:0!important;padding:44px 0;border-top:1px solid rgba(90,70,140,.2)}
+ .w{gap:0!important;padding:32px 0;border-top:0}
  .w:first-child{border-top:0;padding-top:8px}
  .w h3{font-size:28px!important;line-height:1.1!important;margin:0!important}
  .w small{font-size:14px!important;line-height:1.5!important;font-weight:600!important;color:#6a559b!important;margin:8px 0 0!important}
@@ -2736,7 +2736,7 @@ body .vm .v-ft small,body .vm .v-ft small *{color:#fff!important;opacity:1!impor
 .vc.alt .vel-rl h3,.vc.mera .vel-rl h3,.vc.alt .vel-rl h3 em,.vc.mera .vel-rl h3 em{font-style:normal!important}
 .pv5 .pg{height:290px!important}
 .pv5 .rs{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:12px;background:linear-gradient(160deg,#2a1c47,#1b1230);opacity:0;pointer-events:none;animation:prrs 10s ease-in-out infinite}
-@keyframes prrs{0%,54%{opacity:0;transform:translateY(8px)}58%,88%{opacity:1;transform:none}94%,100%{opacity:0}}
+@keyframes prrs{0%,55%{opacity:0;transform:translateY(6px)}57.5%,88%{opacity:1;transform:none}92%,100%{opacity:0}}
 .pv5 .rs-nv{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pv5 .rs-nv>b{display:flex;align-items:center;gap:6px;font:700 12px/1 Montserrat,sans-serif;color:#fff;letter-spacing:.02em}
 .pv5 .rs-nv>b i{display:block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#ff9bdc,#8b5cff)}
@@ -2791,6 +2791,30 @@ body .vm .v-ft small,body .vm .v-ft small *{color:#fff!important;opacity:1!impor
 .pv5 .rs-ph{left:22px}
 .pv5 .rs-cd>div{padding:9px 10px 10px}
 .pv5 .rs-cd span{margin-bottom:5px}
+/* Lumina — телефон */
+@media(max-width:700px){
+ .pv5 .pg{height:262px}
+ .pv5 .rs{gap:10px;padding:12px;overflow:hidden}
+ .pv5 .rs-nv nav{display:none}
+ .pv5 .rs-nv>b{font-size:11px}
+ .pv5 .rs-hr{grid-template-columns:1fr 112px;gap:10px;align-items:start}
+ .pv5 .rs-hr h4{font-size:15px;line-height:1.2;margin-bottom:6px}
+ .pv5 .rs-hr p{font-size:8.5px;margin-bottom:8px}
+ .pv5 .rs-hr u{padding:7px 12px;font-size:9px}
+ .pv5 .rs-im{height:100px;min-width:0}
+ .pv5 .rs-ph{left:8px;width:40px;top:12px;height:100px;padding:6px 5px}
+ .pv5 .rs-ph i:first-child{height:18px}
+ .pv5 .rs-st{width:56px;right:6px;top:8px;padding:5px 6px}
+ .pv5 .rs-st strong{font-size:12px;margin-top:3px}
+ .pv5 .rs-st small{font-size:6px}
+ .pv5 .rs-ch{width:56px;height:24px;right:6px;bottom:8px;gap:3px}
+ .pv5 .rs-cd{gap:7px}
+ .pv5 .rs-cd>div{padding:8px 7px 10px;border-radius:12px}
+ .pv5 .rs-cd span{width:20px;height:20px;margin-bottom:5px}
+ .pv5 .rs-cd span svg{width:10px;height:10px}
+ .pv5 .rs-cd b{font-size:8px;line-height:1.2}
+ .pv5 .rs-cd small{display:none}
+}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
