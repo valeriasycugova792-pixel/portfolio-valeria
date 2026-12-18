@@ -2815,6 +2815,9 @@ body .vm .v-ft small,body .vm .v-ft small *{color:#fff!important;opacity:1!impor
  .pv5 .rs-cd b{font-size:8px;line-height:1.2}
  .pv5 .rs-cd small{display:none}
 }
+/* каркас: полоски внутри плашек */
+.pv5 .qcd .qw{height:86px!important;overflow:hidden}
+.pv5 .qcd .qw::after{top:44px;width:64%;box-shadow:0 13px 0 -1px rgba(255,255,255,.5),0 24px 0 -2px rgba(255,255,255,.3)}
 .vp{--ac:#ff5fc4;--vi:#8b3cff}
 .vp-cover{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:radial-gradient(900px 640px at 80% 20%,rgba(255,80,190,.26),transparent 70%),radial-gradient(760px 560px at 0 100%,rgba(120,60,255,.34),transparent 70%),#06020a}
 .vp-bigword{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--mx,0)*-30px),calc(-50% + var(--my,0)*-18px));font:600 27vw/1 Montserrat,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;transition:transform .5s ease-out}
